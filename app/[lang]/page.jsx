@@ -398,7 +398,7 @@ export default async function Home({ params }) {
               {TESTIMONIALS.map((x, i) => (
                 <li key={x[lang].name} className="card hover-lift rise p-6" style={{ '--i': i }}>
                   <p className="mt-1 text-[15.5px] leading-[1.85]" style={{ color: 'var(--ink-2)' }}>{x[lang].quote}</p>
-                  <p className="mt-5 text-[14.5px] font-extrabold">{x[lang].name}</p>
+                  <p className="mt-5 text-[14.5px] font-bold">{x[lang].name}</p>
                   <p className="text-[12.5px]" style={{ color: 'var(--ink-3)' }}>{x[lang].role}</p>
                 </li>
               ))}

@@ -143,7 +143,7 @@ export default function Gallery({ lang, project, data, collapsible = false }) {
                   <span className="veil"><span><Icon name="maximize" size={15} />{t.fullPage}</span></span>
                 </span>
                 <span className="flex items-center justify-between gap-3 px-4 py-3">
-                  <span className="text-[14.5px] font-extrabold">{label(s)}</span>
+                  <span className="text-[14.5px] font-bold">{label(s)}</span>
                   <span className="chip px-2 py-0.5 text-[11px]">{rtl ? groups[s.group]?.ar : groups[s.group]?.en}</span>
                 </span>
               </button>
@@ -160,7 +160,7 @@ export default function Gallery({ lang, project, data, collapsible = false }) {
                     <img src={src(s.thumb)} alt={label(s)} width={s.tw} height={s.th} loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
                   </span>
                 </span>
-                <span className="mt-3 block text-center text-[13.5px] font-extrabold">{label(s)}</span>
+                <span className="mt-3 block text-center text-[13.5px] font-bold">{label(s)}</span>
                 <span className="lat block text-center text-[11px]" style={{ color: 'var(--ink-3)' }}>{s.path}</span>
               </button>
             </li>
@@ -176,7 +176,7 @@ export default function Gallery({ lang, project, data, collapsible = false }) {
           <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <div key={cur.file} className="lb-fade min-w-0">
-                <p className="truncate text-[15px] font-extrabold">{label(cur)}</p>
+                <p className="truncate text-[15px] font-bold">{label(cur)}</p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px]" style={{ color: 'var(--ink-3)' }}>
                   <span>{rtl ? groups[cur.group]?.ar : groups[cur.group]?.en}</span>
                   <span>·</span>

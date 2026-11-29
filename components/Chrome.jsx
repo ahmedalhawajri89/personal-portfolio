@@ -775,7 +775,7 @@ export function ContactForm({ lang, to }) {
         <span className="on-accent grid h-16 w-16 place-items-center rounded-full">
           <Icon name="check" size={28} />
         </span>
-        <p className="mt-5 text-[22px] font-extrabold">{f.sentH}</p>
+        <p className="mt-5 text-[22px] font-bold">{f.sentH}</p>
         <p className="mt-2 max-w-[38ch] text-[15px] leading-[1.8]" style={{ color: 'var(--ink-2)' }}>{f.sentB}</p>
         <button type="button" onClick={reset} className="btn btn-ghost mt-6" style={{ padding: '10px 18px', fontSize: 13.5 }}>{f.again}</button>
       </div>
@@ -996,7 +996,7 @@ export function Footer({ lang, links, home = false }) {
         });
 
         // Weight, on the face's own axis: full at rest, thinner when touched.
-        const FULL = ar ? 900 : 800, THIN = ar ? 480 : 320;
+        const FULL = 700, THIN = ar ? 420 : 320;
         const lock = () => parts.forEach((u) => { u.style.width = ''; u.style.width = `${u.getBoundingClientRect().width}px`; });
         const breathe = () => gsap.to(parts, {
           '--w': THIN, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1,
