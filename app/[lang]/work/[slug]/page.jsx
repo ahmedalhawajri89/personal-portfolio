@@ -168,9 +168,6 @@ export default async function Project({ params }) {
             <div className="cs-copy">
               <h1 className="cs-name"><span className="cs-mask"><span className="cs-rise">{c.name}</span></span></h1>
               <p className="cs-hook cs-in" style={{ '--d': '.18s' }}>{b?.hook || c.tagline}</p>
-              <ul className="cs-stack cs-in" style={{ '--d': '.3s' }}>
-                {p.stack.map((x) => <li key={x} className="lat">{x}</li>)}
-              </ul>
               <div className="cs-ctas cs-in" style={{ '--d': '.4s' }}>
                 {p.demo && (
                   <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary" data-magnetic>
@@ -181,6 +178,30 @@ export default async function Project({ params }) {
                   <Icon name="github" size={16} /> {d.code}
                 </a>
               </div>
+              {/* The case in two lines, for a client who reads only this: what
+                  was wrong, and what the product does about it -- both from
+                  the brief -- then the figures that are true of it. */}
+              {b && (
+                <section className="cs-sum cs-in" style={{ '--d': '.26s' }} aria-label={d.sum.label}>
+                  <div className="cs-sum-row is-before">
+                    <p className="cs-sum-k">{d.sum.before}</p>
+                    <p className="cs-sum-t">{b.problem}</p>
+                  </div>
+                  <span className="cs-sum-arrow" aria-hidden="true"><Icon name={ar ? 'arrowLeft' : 'arrowRight'} size={18} /></span>
+                  <div className="cs-sum-row is-after">
+                    <p className="cs-sum-k">{d.sum.after}</p>
+                    <p className="cs-sum-t">{b.does}</p>
+                  </div>
+                  <ul className="cs-sum-figs">
+                    {BRIEFS[p.slug]?.tests > 0 && <li><b className="lat">{BRIEFS[p.slug].tests.toLocaleString('en-US')}</b>{d.outcome.tests}</li>}
+                    <li><b className="lat">{pagesOf(p.shots)}</b>{d.outcome.pages}</li>
+                    <li><b className="lat">2</b>{d.outcome.langs}</li>
+                  </ul>
+                </section>
+              )}
+              <ul className="cs-stack cs-in" style={{ '--d': '.3s' }}>
+                {p.stack.slice(0, 6).map((x) => <li key={x} className="lat">{x}</li>)}
+              </ul>
             </div>
 
             <div className="cs-art cs-in" style={{ '--d': '.12s' }}>

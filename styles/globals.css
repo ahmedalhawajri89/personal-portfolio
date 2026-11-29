@@ -2343,3 +2343,19 @@ html[lang="en"] .hw-h{max-width:16em}
 .ab2-figs li{position:relative}
 .ab2-sx{--sx:46px;margin-bottom:6px}
 @media (min-width:1024px){.ab2-sx{--sx:58px}}
+
+/* ---- the case in two lines (work/[slug]/page.jsx) ---- */
+.cs-sum{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:clamp(18px,2.6vh,26px) 0 0;max-width:60ch}
+.cs-sum-row{padding:14px 16px;border:1px solid var(--line-2);border-radius:14px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.cs-sum-row.is-before{border-inline-start:3px solid var(--bad)}
+.cs-sum-row.is-after{border-inline-start:3px solid var(--h-test);background:color-mix(in srgb,var(--h-test) 6%,var(--card))}
+.cs-sum-k{margin:0 0 4px;font-size:12.5px;font-weight:800;color:var(--ink-3)}
+.is-before .cs-sum-k{color:var(--bad)}
+.is-after .cs-sum-k{color:var(--h-test)}
+.cs-sum-t{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.cs-sum-arrow{display:grid;place-items:center;justify-self:center;width:30px;height:30px;margin:-4px 0;border-radius:50%;background:var(--card);border:1px solid var(--line-2);color:var(--ink-3);transform:rotate(90deg)}
+[dir="rtl"] .cs-sum-arrow{transform:rotate(-90deg)}
+.cs-sum-figs{display:flex;flex-wrap:wrap;gap:6px 20px;margin:6px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink-3)}
+.cs-sum-figs li{display:inline-flex;align-items:baseline;gap:6px}
+.cs-sum-figs b{font-family:'Bricolage',system-ui,sans-serif;font-size:20px;font-weight:700;color:var(--ink)}
+.cs-copy .cs-ctas{margin-top:clamp(16px,2.4vh,24px)}
