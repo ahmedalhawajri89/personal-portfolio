@@ -237,7 +237,7 @@ export default async function Home({ params }) {
             items={SERVICES.filter((sv) => sv.tier !== 'core').map((sv) => {
               const pr = PROJECTS.find((x) => x.slug === sv.proof);
               return {
-                key: sv.visual, phrase: sv[lang].phrase || sv[lang].h, b: sv[lang].b, hue: SV_HUE[sv.visual] || 'var(--accent)',
+                key: sv.visual, shape: SV_SHAPE[sv.visual], phrase: sv[lang].phrase || sv[lang].h, b: sv[lang].b, hue: SV_HUE[sv.visual] || 'var(--accent)',
                 proof: pr ? { href: `/${lang}/work/${pr.slug}/`, label: `${t.services.proof} ${pr[lang].name}`, hue: HUE[pr.slug] } : null,
                 note: !pr && sv.note ? { label: t.services.note, text: sv.note } : null,
               };
@@ -368,11 +368,12 @@ export default async function Home({ params }) {
                 counted from content/. The experience is said in words, not a
                 number of years. */}
             {[
-              [t.about.figs.yearsV, t.about.figs.years, 'var(--h-sec)'],
-              [PROJECTS.length, t.about.figs.projects, 'var(--h-ui)'],
-              [totalPages, t.about.figs.shots, 'var(--h-api)'],
-            ].map(([n, l, c]) => (
+              [t.about.figs.yearsV, t.about.figs.years, 'var(--h-sec)', 'ast'],
+              [PROJECTS.length, t.about.figs.projects, 'var(--h-ui)', 'layers'],
+              [totalPages, t.about.figs.shots, 'var(--h-api)', 'sel'],
+            ].map(([n, l, c, sh]) => (
               <li key={l} style={{ '--c': c }}>
+                <Shape name={sh} className="ab2-sx" />
                 {typeof n === 'number'
                   ? <span className="lat"><b data-m="count" data-to={n}>{n.toLocaleString('en-US')}</b></span>
                   : <span className="is-words">{n}</span>}

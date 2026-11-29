@@ -2334,3 +2334,12 @@ html[lang="en"] .hw-h{max-width:16em}
 }
 /* Project links under a rule: a touch target of at least 24px. */
 .rs-from a{min-height:24px;padding-block:2px}
+
+/* ---- one family across the page: the remaining marks in the same material ---- */
+.as-read:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:start}
+.as-read > :not(.as-sx){grid-column:2}
+.as-sx{grid-row:1 / span 3;--sx:72px}
+@media (min-width:1024px){.as-sx{--sx:92px}}
+.ab2-figs li{position:relative}
+.ab2-sx{--sx:46px;margin-bottom:6px}
+@media (min-width:1024px){.ab2-sx{--sx:58px}}

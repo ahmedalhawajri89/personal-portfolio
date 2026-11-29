@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Icon from './Icons';
+import { Shape } from './Shapes';
 
 // The services that are not the main offer, said as one sentence rather than
 // a row of cards: "I also take on A, B and C." Each one is a phrase that can
@@ -29,6 +30,7 @@ export default function AlsoSentence({ lead, and, items, arrow, rtl }) {
       </p>
       {items.map((it, k) => (
         <div key={it.key} id={`as-${it.key}`} className="as-read" hidden={k !== on} style={{ '--c': it.hue }}>
+          {it.shape && <Shape name={it.shape} className="as-sx" />}
           <p>{it.b}</p>
           {it.proof ? (
             <a href={it.proof.href} className="pill" style={{ '--c': it.proof.hue }}>
