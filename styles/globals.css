@@ -140,7 +140,7 @@ body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:'AlexAr','Instrument',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
 
@@ -2336,9 +2336,9 @@ html[lang="en"] .hw-h{font-family:'Bricolage','Instrument',system-ui,sans-serif}
 @media (max-width:767px){.hw-veil{background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 70%,transparent),color-mix(in srgb,var(--bg) 92%,transparent) 30%,color-mix(in srgb,var(--bg) 92%,transparent) 80%,var(--bg))}}
 html[lang="en"] .hw-h{font-size:clamp(42px,min(6vw,10.5svh),104px);max-width:13em}
 .hw-stats span{max-width:20ch}
-/* The wall spans the window, not the content column; 100% of the body, not
-   100vw, so a scrollbar never makes it wider than the page. */
+/* The wall spans the window, not the content column. The page clips it
+   sideways at the body with overflow-x:clip, which (unlike hidden) does not
+   make the body a scroll box, so sticky stages keep sticking to the window. */
 .hw-back{left:50%;width:100vw;margin-left:-50vw}
-html{overflow-x:clip}
 html[lang="en"] .hw-h{max-width:16em}
 .hw-in{max-width:min(1400px,100%)}
