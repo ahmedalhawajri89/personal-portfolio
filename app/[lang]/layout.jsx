@@ -99,7 +99,7 @@ export default async function RootLayout({ children, params }) {
               address: { '@type': 'PostalAddress', addressLocality: 'Gaza', addressCountry: 'PS' },
               knowsLanguage: ['ar', 'en'],
               knowsAbout: ['Laravel', 'PHP', 'Vue.js', 'MySQL', 'REST APIs', 'Automated testing', 'RTL interfaces'],
-              sameAs: [PROFILE.links.github, PROFILE.links.khamsat],
+              sameAs: [PROFILE.links.github, PROFILE.links.linkedin],
             }),
           }}
         />

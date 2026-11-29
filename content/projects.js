@@ -342,7 +342,7 @@ export const PROFILE = {
   },
   links: {
     github: 'https://github.com/ahmedalhawajri89',
-    khamsat: 'https://khamsat.com/user/ahmed12089',
+    linkedin: 'https://www.linkedin.com/in/ahmedalhawajri/',
     whatsapp: 'https://wa.me/972599520085',
     email: 'ahmedalhawajri89@gmail.com',
   },

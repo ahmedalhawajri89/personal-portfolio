@@ -146,7 +146,7 @@ html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
 
 /* The page itself is plain paper; the hero draws with type, a pen line
    and one plate of colour, so nothing sits behind it. */
-.ambient{display:none}
+
 
 ::selection{background:var(--accent);color:#fff}
 
@@ -169,16 +169,14 @@ html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
 
 /* Was three colour stops clipped to the glyphs. One colour says the same
    thing without asking the reader to look at the paint instead of the word. */
-.grad-text{color:var(--accent-ink)}
+
 /* Anything that has to read as *the* accent — buttons, active tabs, numbered
    marks, the monogram — is this one surface, so they stay in step. */
 .on-accent{background:var(--accent-solid);color:var(--on-accent)}
 
-.link-underline{position:relative}
-.link-underline::after{content:'';position:absolute;inset-inline-start:0;bottom:-2px;height:1.5px;
-  width:100%;background:currentColor;transform:scaleX(0);transform-origin:inline-end;
-  transition:transform .32s cubic-bezier(.22,1,.36,1)}
-.link-underline:hover::after{transform:scaleX(1);transform-origin:inline-start}
+
+
+
 
 /* surfaces */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -186,9 +184,9 @@ html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
   -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
   box-shadow:var(--shadow)}
 /* The arrow steps toward where the link goes, whichever way that is. */
-.arrow-slide{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.group:hover .arrow-slide{transform:translateX(-3px)}
-[dir="rtl"] .group:hover .arrow-slide{transform:translateX(3px)}
+
+
+
 
 .hover-lift{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .3s}
 .hover-lift:hover{transform:translateY(-4px);box-shadow:var(--glow);border-color:color-mix(in srgb, var(--ink) 22%, var(--line))}
@@ -209,8 +207,7 @@ html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
    observer in <Reveal>, and scoped under `.js` so a visitor without script
    still sees it move. Before this, the contact card's border repainted every
    frame from the moment the page loaded, eleven screens below the reader. */
-.js .gradient-border:not(.in-view)::before,
-.js .pipe:not(.in-view) .wire::after{animation-play-state:paused}
+.js .gradient-border:not(.in-view)::before{animation-play-state:paused}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-ctl);
@@ -228,12 +225,11 @@ html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
 /* chips */
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-chip);padding:6px 12px;
   font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--card-2);border:1px solid var(--line)}
-.chip-accent{color:var(--accent-ink);background:var(--accent-soft);border-color:color-mix(in srgb, var(--accent) 30%, transparent)}
+
 
 /* icon tile */
 /* Neutral on purpose: an icon labels a card, it is not a signal. */
-.icon-tile{display:grid;place-items:center;width:46px;height:46px;border-radius:var(--r-ctl);color:var(--ink);
-  background:var(--card-2);border:1px solid var(--line)}
+
 
 /* Entrance: opacity only, and ONLY below the fold. Content is never
    invisible on first paint. `no-js` and reduced-motion both leave it visible. */
@@ -256,9 +252,8 @@ html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
 .frame .bar i:nth-child(1){background:#FF5F57}.frame .bar i:nth-child(2){background:#FEBC2E}.frame .bar i:nth-child(3){background:#28C840}
 .frame img{display:block;width:100%;height:auto}
 
-.tint{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb, var(--ink) 45%, transparent));
-  opacity:0;transition:opacity .35s}
-a:hover .tint,button:hover .tint{opacity:1}
+
+
 .zoom img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
 .zoom:hover img{transform:scale(1.03)}
 
@@ -347,13 +342,12 @@ a.cvx-fact:hover .cvx-go{color:var(--accent);transform:translate(2px,-2px)}
 .chip-x:hover{background:rgba(255,255,255,.4)}
 
 /* ------------------------------------------------------- social pill */
-.social-pill{display:inline-flex;align-items:stretch;height:44px;border-radius:var(--r-ctl);overflow:hidden;
-  background:var(--glass);border:1px solid var(--line-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.social-pill a{display:grid;place-items:center;width:46px;color:var(--ink-2);transition:background .25s,color .25s}
-.social-pill a + a{border-inline-start:1px solid var(--line)}
-.social-pill a:hover{background:var(--card-2);color:var(--accent-ink)}
-.social-pill a:hover svg{transform:scale(1.1)}
-.social-pill svg{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+
+
+
+
+
+
 
 /* --------------------------------------------------------------- footer */
 /* Plain paper under a hairline: no glass, no glow, no grid. The weight of
@@ -421,15 +415,11 @@ html[lang="ar"] .fm-u{--w:900}
   -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
   transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}
 .dock.is-hidden{transform:translate(-50%,120%);opacity:0;pointer-events:none}
-.dock-item{display:flex;align-items:center;gap:7px;height:42px;padding:0 12px;border-radius:999px;
-  color:var(--ink-2);text-decoration:none;white-space:nowrap;
-  transition:background .35s,color .35s,padding .45s cubic-bezier(.22,1,.36,1)}
-.dock-item .dock-label{font-size:12.5px;font-weight:800;max-width:0;opacity:0;overflow:hidden;
-  transition:max-width .45s cubic-bezier(.22,1,.36,1),opacity .3s}
-.dock-item[aria-current="true"]{color:var(--on-accent);padding:0 14px;background:var(--accent-solid);
-  box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
-.dock-item[aria-current="true"] .dock-label{max-width:120px;opacity:1}
-.dock-item:active{transform:scale(.94)}
+
+
+
+
+
 /* The same item language inside the desktop header: a row of icons whose
    names unfold on hover, with the active one held open. */
 /* ------------------------------------------------------------ header pill */
@@ -437,9 +427,9 @@ html[lang="ar"] .fm-u{--w:900}
    while a media query can still take the whole rule away. With the rail
    carrying the sections, the pill has only identity and utilities left to
    hold, so it stops spanning the page and shrinks to its contents. */
-.hdr-wrap{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
-.hdr-wrap.is-away{transform:translateY(-140%);opacity:0}
-.hdr-wrap.is-away .hdr{pointer-events:none!important}
+
+
+
 /* Sized by its contents at every width and on every page. The variable is
    kept for the scroll shrink, as an upper bound rather than a target. */
 .hdr{width:auto;max-width:min(var(--hdr-max),100%);
@@ -448,7 +438,7 @@ html[lang="ar"] .fm-u{--w:900}
    bar earns its height at the top of the page and gives it back after. */
 .brand-role{max-height:14px;opacity:1;overflow:hidden;
   transition:max-height .3s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
-.hdr-tight .brand-role{max-height:0;opacity:0}
+
 
 /* The bar's contents. Identity, a hairline, the location, then the utilities —
    four groups rather than a row of look-alike circles. The utilities lose
@@ -466,22 +456,18 @@ html[lang="ar"] .fm-u{--w:900}
 /* Where you are, in the field the gallery frames use for a page URL: inset,
    monospaced, quiet. The name crossfades when the section changes — the one
    moving thing in the bar, and it moves because the fact under it changed. */
-.hdr-loc{display:none;align-items:center;gap:5px;height:26px;padding-inline:10px;
-  border-radius:8px;background:var(--bg);border:1px solid var(--line);
-  max-width:12rem;overflow:hidden;flex:none}
-.hdr-loc-slash{font-family:var(--mono-stack,'GeistMono',ui-monospace,monospace);
-  font-size:12px;font-weight:700;color:var(--accent-ink);opacity:.75}
-.hdr-loc-text{font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;animation:loc-in .26s cubic-bezier(.2,.8,.2,1)}
+
+
+
 @keyframes loc-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* The bar carries exactly one section-related element, and which one depends
    on the width: below 768 none of them fit, from 768 the four section icons
    do the job, and from 1280 the rail takes that job over and the bar shows
    the location instead. Two of them at once is how it got to 741px on a
    768px screen. */
-.hdr-sep-loc{display:none}
-@media (min-width:1280px){.hdr-loc,.hdr-sep-loc{display:flex}}
-@media (prefers-reduced-motion:reduce){.hdr-loc-text{animation:none}}
+
+
+
 .brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;
   color:var(--on-accent);font-size:13px;font-weight:800;background:var(--accent-solid);
   box-shadow:0 1px 3px rgba(0,0,0,.2);
@@ -494,14 +480,12 @@ html[lang="ar"] .fm-u{--w:900}
    viewport and gave the whole page a horizontal scroll — measured at 320px.
    Everywhere from 360 up it stays, because a phone is exactly where a client
    wants the one button that starts a conversation. */
-.hdr-cta{display:none;align-items:center;height:34px;padding:0 14px;border-radius:999px;
-  background:var(--accent-solid);color:var(--on-accent);font-size:13px;font-weight:800;
-  white-space:nowrap;transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s ease}
-.hdr-cta:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.hdr-cta:active{transform:translateY(0) scale(.97)}
-@media (min-width:360px){.hdr-cta{display:inline-flex}}
 
-.hdr-sep{width:1px;height:20px;background:var(--line-2);margin-inline:5px 3px;flex:none}
+
+
+
+
+
 
 .icon-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;flex:none;
   color:var(--ink-2);background:transparent;border:0;cursor:pointer;
@@ -554,33 +538,23 @@ html[lang="ar"] .fm-u{--w:900}
    --rail-step is the item pitch, and the marker's transform is a multiple of
    it, so the two cannot drift apart. */
 .rail{--rail-step:36px}
-.rail-track{position:absolute;inset-block:2px;inset-inline-start:-9px;width:1px;background:var(--line-2)}
-.rail-fill{position:absolute;inset-block:2px;inset-inline-start:-9px;width:1px;background:var(--ink-3);
-  transform:scaleY(var(--p,0));transform-origin:top;opacity:.6}
-.rail-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
-  gap:calc(var(--rail-step) - 28px)}
 
-.rail-thumb{position:absolute;top:14px;inset-inline-start:3px;width:28px;height:28px;border-radius:10px;
-  background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent);
-  transform:translateY(calc(var(--i) * var(--rail-step)));
-  transition:transform .24s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 
-.rail-item{position:relative;display:grid;place-items:center;width:28px;height:28px;
-  border-radius:10px;-webkit-tap-highlight-color:transparent}
+
+
+
+
+
 /* The glyph is 28px because that is what the gutter can carry; the thing you
    can hit is larger, and invisible, so the column stays 34px wide. */
-.rail-item::after{content:'';position:absolute;inset:-5px -7px}
-.rail-ico{display:grid;place-items:center;color:var(--ink-3);
-  transition:color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1)}
-.rail-item:hover .rail-ico,.rail-item:focus-visible .rail-ico{color:var(--ink-2);transform:scale(1.08)}
-.rail-item[aria-current="location"] .rail-ico{color:var(--accent-solid)}
-.rail-item:focus-visible{outline:2px solid var(--accent-solid);outline-offset:3px}
 
-.rail-label{position:absolute;inset-inline-start:36px;white-space:nowrap;
-  font-size:12.5px;font-weight:700;line-height:1;color:var(--ink-3);
-  opacity:0;transform:translateY(1px);pointer-events:none;
-  transition:opacity .18s ease,color .18s ease,transform .18s ease}
-.rail-item:hover .rail-label,.rail-item:focus-visible .rail-label{opacity:1;color:var(--ink);transform:none}
+
+
+
+
+
+
+
 /* Only the item under the pointer or the keyboard says its name. A label
    parked on the active item turned the rail into a caption that follows the
    reader down the page; the accent glyph and the marker already say which
@@ -594,20 +568,20 @@ html[lang="ar"] .fm-u{--w:900}
 [dir="rtl"] .rail.is-done{--rail-exit:8px}
 
 @media (prefers-reduced-motion:reduce){
-  .rail,.rail-ico,.rail-label,.rail-thumb{transition:none}
+  .rail{transition:none}
   .rail.is-done{transform:translateY(-50%)}
 }
 /* Two progress readouts on one screen is one too many: where the rail is
    drawn, the hairline at the top of the window stands down. */
 @media (min-width:1280px){body:has(.rail) .progress{opacity:0}}
 
-.nav-dock{align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--card-2);border:1px solid var(--line)}
-.nav-dock .dock-item{height:36px;padding:0 10px;color:var(--ink-2)}
-.nav-dock .dock-item:hover{background:var(--card);color:var(--ink)}
-.nav-dock .dock-item:hover .dock-label,.nav-dock .dock-item:focus-visible .dock-label{max-width:120px;opacity:1}
-.nav-dock .dock-item:hover,.nav-dock .dock-item:focus-visible{padding:0 12px}
-.nav-dock .dock-item[aria-current="true"]{color:var(--on-accent);background:var(--accent-solid)}
-.nav-dock .dock-item[aria-current="true"]:hover{color:#fff}
+
+
+
+
+
+
+
 
 /* Keep the back-to-top button clear of the dock on phones. */
 .to-top{bottom:20px}
@@ -615,16 +589,15 @@ html[lang="ar"] .fm-u{--w:900}
 
 
 /* ---------------------------------------------------------- bento tiles */
-.tile{position:relative;overflow:hidden;padding:20px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);
-  box-shadow:var(--shadow);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .3s}
-.tile:hover{transform:translateY(-3px);box-shadow:var(--glow);border-color:color-mix(in srgb, var(--ink) 22%, var(--line))}
-.tile-k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+
+
 
 /* Pipeline: DB → API → UI, with a dash of light travelling along the wires. */
 .pipe{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:10px;margin-top:14px}
 .pipe .node{display:grid;place-items:center;gap:6px;text-align:center}
 .pipe .node span{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.pipe .wire{position:relative;height:2px;min-width:40px;margin-bottom:22px;background:var(--line-2);border-radius:2px;overflow:hidden}
+
 /* The dot travels on `transform`, not `inset-inline-start`. Animating an inset
    re-ran layout on every frame, forever, which Lighthouse listed as a
    non-composited animation; a translate runs on the compositor and costs the
@@ -632,14 +605,12 @@ html[lang="ar"] .fm-u{--w:900}
    (it is 38% of the wire): -40% of the wire is -105%, 100% of it is 263%.
    RTL gets its own keyframes rather than a variable inside them, so the
    compositor never has to resolve anything at runtime. */
-.pipe .wire::after{content:'';position:absolute;top:0;bottom:0;inset-inline-start:0;width:38%;border-radius:2px;
-  background:linear-gradient(90deg,transparent,var(--accent-solid),transparent);animation:wire 2.2s linear infinite}
-.pipe .wire:nth-of-type(4)::after{animation-delay:1.1s}
+
+
 @keyframes wire{from{transform:translateX(-105%)}to{transform:translateX(263%)}}
 @keyframes wire-rtl{from{transform:translateX(105%)}to{transform:translateX(-263%)}}
-[dir="rtl"] .pipe .wire::after{animation-name:wire-rtl;background:linear-gradient(270deg,transparent,var(--accent-solid),transparent)}
-@media (prefers-reduced-motion:reduce){.pipe .wire::after{animation:none;transform:translateX(82%)}
-  [dir="rtl"] .pipe .wire::after{transform:translateX(-82%)}}
+
+
 
 /* Code tile */
 .code{margin:12px 0 0;padding:14px 16px;border-radius:var(--r-card);direction:ltr;text-align:left;overflow:auto;
@@ -650,16 +621,16 @@ html[lang="ar"] .fm-u{--w:900}
 .clock{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 
 /* Direction demo lines */
-.dir-demo{display:grid;gap:6px;margin-top:12px}
-.dir-demo i{display:block;height:8px;border-radius:999px;background:var(--line-2)}
-.dir-demo i.a{background:var(--accent-solid)}
+
+
+
 
 /* ---------------------------------------------------------- skill bars */
 .bar{height:8px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:999px;width:var(--w,0%);
   background:var(--accent-solid);transform:scaleX(0);transform-origin:inline-start;
   transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
-.seen .bar i,.no-anim .bar i{transform:none}
+.seen .bar i{transform:none}
 @media (prefers-reduced-motion:reduce){.bar i{transform:none}}
 
 /* --------------------------------------------------------------- gallery */
@@ -780,8 +751,8 @@ html[lang="ar"] .fm-u{--w:900}
 
 /* ------------------------------------------------------ work card bar */
 /* The address bar above each project screen: one line of mono, no dots. */
-.card-bar{display:flex;align-items:center;height:26px;padding-inline:10px;background:var(--card-2);border-bottom:1px solid var(--line)}
-.card-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'GeistMono',ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink-3)}
+
+
 
 /* ------------------------------------------------------------ contact */
 .ct-h{margin:34px 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
@@ -794,27 +765,27 @@ html[lang="ar"] .fm-u{--w:900}
 .ct-steps li:first-child .ct-n{color:var(--on-accent);background:var(--accent-solid);border-color:var(--accent-solid)}
 .ct-steps b{display:block;font-size:15.5px;font-weight:800;color:var(--ink)}
 .ct-steps li > span:last-child > span{display:block;margin-top:2px;font-size:14px;line-height:1.7;color:var(--ink-2)}
-.ct-direct{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0}
-.ct-direct a{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none}
-.ct-direct a span.lat{font-family:'GeistMono',ui-monospace,monospace;font-size:13.5px;font-weight:500}
-.ct-direct a:hover{text-decoration:underline;text-underline-offset:3px}
-.ct-direct svg{color:var(--ink-3)}
+
+
+
+
+
 
 /* ------------------------------------------------------------ about */
-.ab-quote{margin:36px 0 0;padding:0;max-width:22ch;font-size:clamp(24px,3.2vw,36px);font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
-[dir="rtl"] .ab-quote{letter-spacing:0;max-width:18ch}
-.ab-quote::before{content:'';display:block;width:36px;height:2px;margin-bottom:22px;background:var(--accent)}
-.ab-prose{display:grid;gap:18px;margin-top:28px;max-width:60ch}
-.ab-prose p{margin:0;font-size:16.5px;line-height:1.9;color:var(--ink-2)}
-.ab-facts{margin:0;border-top:1px solid var(--ink)}
-.ab-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding-block:15px;border-bottom:1px solid var(--line)}
-.ab-row dt{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
-[dir="rtl"] .ab-row dt{letter-spacing:0;text-transform:none;font-size:13.5px}
-.ab-row dd{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
-.ab-code{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-top:18px;font-size:14.5px;font-weight:700;color:var(--accent-ink);text-decoration:none}
-.ab-code:hover{text-decoration:underline;text-underline-offset:3px}
+
+
+
+
+
+
+
+
+
+
+
+
 /* Latin values (the stack) keep LTR shaping but sit on the RTL column edge. */
-[dir="rtl"] .ab-row dd.lat{text-align:right}
+
 
 /* ------------------------------------------------------------ section entrance */
 /* A heading rises from behind a mask: clipped from the bottom and 24px low,
@@ -829,25 +800,25 @@ html[lang="ar"] .fm-u{--w:900}
 @media (prefers-reduced-motion:reduce){.js .mask-rise{clip-path:none;transform:none}}
 
 /* ------------------------------------------------------------ evidence matrix */
-.mx-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-card);box-shadow:var(--shadow)}
+
 .mx{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed;font-size:14px}
-.mx-c-tool{width:24%}
+
 .mx th,.mx td{padding:0;text-align:center}
 .mx thead th{padding:18px 10px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);border-bottom:1px solid var(--line-2);vertical-align:bottom}
 .mx thead th a{color:inherit;text-decoration:none}
 .mx thead th a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .mx tbody th[scope="row"]{padding:11px 20px;text-align:start;font-family:'GeistMono',ui-monospace,monospace;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}
 .mx tbody td{padding:11px 10px;border-inline-start:1px solid var(--line)}
-.mx tbody tr:not(.mx-group){border-top:1px solid var(--line);transition:background .2s}
-.mx tbody tr:not(.mx-group):hover{background:var(--card-2)}
-.mx-group th{padding:22px 20px 8px;text-align:start;border-top:1px solid var(--line-2)}
-.mx tbody:first-of-type .mx-group th{border-top:0}
-.mx-group span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-[dir="rtl"] .mx-group span{letter-spacing:0;text-transform:none;font-size:13px}
-.mx-group small{margin-inline-start:12px;font-size:12.5px;font-weight:400;color:var(--ink-3)}
-.mx-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.mx tbody tr:hover .mx-dot{background:var(--accent)}
-.mx-none{display:inline-block;width:10px;height:1px;background:var(--line-2);vertical-align:middle}
+
+
+
+
+
+
+
+
+
+
 /* the tool column stays in view while the projects scroll sideways on a phone */
 @media (max-width:767px){.mx tbody th[scope="row"],.mx thead th:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}}
 
@@ -994,12 +965,12 @@ html.intro .tb-in > *,html.intro .logo-a,html.intro .logo-check{animation-play-s
 .hx-cta{padding-inline:22px}
 
 /* the figures, as one ruled line across the foot of the opening */
-.hx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
-@media (min-width:768px){.hx-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.hx-stats li{display:flex;align-items:baseline;gap:10px;padding:18px 0}
-@media (min-width:768px){.hx-stats li + li{padding-inline-start:24px;border-inline-start:1px solid var(--line)}}
-.hx-stats span{font-size:clamp(28px,2.8vw,40px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
-.hx-stats small{font-size:13px;font-weight:700;color:var(--ink-3)}
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce){
   .hx-live::after{animation:none}
@@ -1186,38 +1157,37 @@ html.curtain-in[data-curtain="lines"] .lfx-tag{opacity:1}
 /* ------------------------------------------------------------ kinetic hero */
 .hero{padding-top:clamp(110px,15vh,160px);padding-bottom:clamp(28px,4vw,44px)}
 .kh{display:flex;flex-direction:column;gap:clamp(28px,4vw,48px);min-height:calc(100svh - 150px)}
-.kh-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-.kh-role{margin:0;font-family:'GeistMono',ui-monospace,monospace;font-size:12.5px;color:var(--ink-3)}
-.kh-h{margin:auto 0 0;font-size:clamp(48px,8.4vw,146px);font-weight:800;line-height:.98;letter-spacing:-.03em;word-spacing:.06em;color:var(--ink)}
-[dir="rtl"] .kh-h{letter-spacing:0;line-height:1.22;font-size:clamp(44px,7.6vw,128px)}
-.kh-line{display:block}
-.kh-line.is-soft{color:var(--ink-3)}
+
+
+
+
+
+
 /* a bar under the sentence, in the colour of the part that is lit */
-.kh-h::after{content:'';display:block;width:min(260px,36%);height:7px;margin-top:.22em;border-radius:4px;background:var(--hue,var(--accent));transition:background-color .6s ease}
-.kh-u{display:inline-block}
+
+
 /* The English headline in Bricolage Grotesque, its two lines set against
    each other on the font's own axes: the claim heavy and wide, the promise
    light and narrow. Each letter reads its weight and width from --w and --s,
    so the motion (components/Hero.jsx) can move them one letter at a time. */
-html[lang="en"] .kh-h{font-family:'Bricolage','Instrument',system-ui,sans-serif;font-weight:800;letter-spacing:-.04em;word-spacing:0;line-height:.94}
-html[lang="en"] .kh-line{--w:800;--s:100}
-html[lang="en"] .kh-line.is-soft{--w:300;--s:80}
-html[lang="en"] .kh-line,html[lang="en"] .kh-u{font-variation-settings:"wght" var(--w),"wdth" var(--s)}
+
+
+
+
 /* The Arabic headline in Alexandria: the claim at its full
    900, the promise at 400, and the motion on its weight axis; its pieces are
    whole words, so letters stay joined. Licence: public/fonts/OFL-alexandria.txt. */
-html[lang="ar"] .kh-h{font-family:'AlexAr','AlexLat',system-ui,sans-serif;font-weight:900;line-height:1.36}
-html[lang="ar"] .kh-line{--w:900}
-html[lang="ar"] .kh-line.is-soft{--w:400}
-html[lang="ar"] .kh-line,html[lang="ar"] .kh-u{font-variation-settings:"wght" var(--w)}
-.kh-foot{display:grid;gap:28px}
-@media (min-width:1024px){.kh-foot{gap:clamp(22px,3.4svh,36px)}}
-.kh-parts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.kh-parts li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;
-  font-size:13.5px;font-weight:700;color:var(--ink-3);transition:color .4s,border-color .4s,background-color .4s}
-.kh-parts i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.kh-parts li.is-on{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
-.kh-lede{max-width:58ch;margin:0;font-size:clamp(16px,1.3vw,18.5px);line-height:1.8;color:var(--ink-2)}
+
+
+
+
+
+
+
+
+
+
+
 .kh .hx-ctas{margin-top:22px}
 /* On a laptop or desktop the whole opening fits the first screen: the
    headline is sized by the height as well as the width, so a wide, short
@@ -1225,20 +1195,20 @@ html[lang="ar"] .kh-line,html[lang="ar"] .kh-u{font-variation-settings:"wght" va
 @media (min-width:1024px){
   .hero{display:flex;flex-direction:column;min-height:100svh;padding-top:clamp(92px,12svh,150px);padding-bottom:clamp(20px,3.4svh,40px)}
   .kh{flex:1;min-height:0;justify-content:center;gap:clamp(18px,3.2svh,40px)}
-  .kh-h{margin-top:0}
+  
   /* The supporting type steps up with the headline, so the opening reads as
      one scale rather than a giant line over small print. */
   .kh .hx-status{gap:10px;padding:8px 16px;font-size:15px}
   .kh .hx-live{width:9px;height:9px}
-  .kh-role{font-size:14.5px}
-  .kh-lede{max-width:52ch;font-size:clamp(18px,1.45vw,22px);line-height:1.7;color:var(--ink-2)}
+  
+  
   .kh .hx-ctas{gap:14px}
   .kh .hx-ctas .btn{padding:16px 28px;font-size:16.5px}
-  .kh-parts{gap:10px}
-  .kh-parts li{gap:9px;padding:10px 18px;font-size:15px}
-  .kh-parts i{width:10px;height:10px}
-  .kh-h{font-size:clamp(48px,min(8vw,14svh),128px)}
-  [dir="rtl"] .kh-h{font-size:clamp(44px,min(7.9vw,12.8svh),136px)}
+  
+  
+  
+  
+  
 }
 
 /* ------------------------------------------------------------ why */
@@ -2011,94 +1981,85 @@ html.curtain-in .cs-in{animation-delay:calc(var(--d,0s) + .9s)}
 /* The narrowest phones keep the mark alone once the bar is islands. */
 @media (max-width:400px){.tb.is-scrolled .tb-id{max-width:0;opacity:0}.tb.is-scrolled .tb-brand{padding-inline:6px}}
 
-.kh-main{display:flex;flex-direction:column;gap:inherit;min-width:0}
+
 @media (min-width:1024px){
   .kh{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;column-gap:clamp(24px,3vw,56px)}
-  .kh-main{justify-content:center}
-  .kh-h{font-size:clamp(44px,min(5.4vw,11svh),96px)}
-  [dir="rtl"] .kh-h{font-size:clamp(40px,min(5.2vw,10.5svh),100px)}
+  
+  
+  
 }
 /* The hero spills to the window edges; the page (body) clips sideways. */
 
 /* ---- hero foot: who says it, what to do, what plays ---- */
-.kh-say{display:flex;align-items:flex-start;gap:16px}
-.kh-face{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line-2),0 10px 24px -14px rgba(0,0,0,.5);margin-top:4px}
-.kh .kh-say .kh-lede{margin:0}
+
+
+
 .btn-quiet{display:inline-flex;align-items:center;gap:8px;padding:12px 6px;border:0;background:none;color:var(--ink-2);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:6px;transition:color .2s,text-decoration-color .2s}
 .btn-quiet:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .kh .hx-ctas .btn-quiet{padding:12px 6px}
-.kh-play{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.kh .kh-parts{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border:1px solid var(--line-2);border-radius:999px;background:color-mix(in srgb,var(--card) 55%,transparent)}
-.kh .kh-parts li{padding:0;border:0;background:none;border-radius:999px;position:relative;overflow:hidden}
-.kh .kh-parts li.is-on{background:color-mix(in srgb,var(--c) 15%,transparent)}
-.kh-parts button{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:0;border-radius:999px;background:none;color:var(--ink-3);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:color .25s}
-.kh-parts button:hover{color:var(--ink)}
-.kh-parts li.is-on button{color:var(--ink)}
-.kh-parts button:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
-.kh-parts li::after{content:'';position:absolute;inset-inline:14px;bottom:3px;height:2px;border-radius:2px;background:var(--c);transform:scaleX(0);transform-origin:left;opacity:0}
-[dir="rtl"] .kh-parts li::after{transform-origin:right}
-.kh-parts li.is-on::after{opacity:1;transform:scaleX(var(--p,1))}
-.kh-pause{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-2);border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;transition:color .2s,border-color .2s}
-.kh-pause:hover{color:var(--ink);border-color:var(--ink-3)}
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media (min-width:1024px){
-  .kh .kh-parts li{padding:0}
-  .kh-parts button{padding:10px 16px;font-size:15px}
+  
+  
   .kh .hx-ctas .btn-quiet{padding:16px 8px;font-size:16.5px}
 }
-@media (max-width:767px){.kh-face{width:44px;height:44px}.kh-say{gap:12px}}
 
-@media (max-width:767px){
-  .kh .kh-parts{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:999px}
-  .kh .kh-parts::-webkit-scrollbar{display:none}
-  .kh-parts li{flex:none}
-  .kh-parts button{padding:8px 13px;font-size:14px;white-space:nowrap}
-}
-.kh-say .kh-lede{flex:1;min-width:0}
-.kh-copy{min-width:0}
-.kh-foot{grid-template-columns:minmax(0,1fr)}
-.kh-play{min-width:0}
+
+
+
+
+
+
 
 
 
 /* ---- the headline at work (components/Hero.jsx) ---- */
-@media (min-width:1024px){
-  .kh.kh-words{display:flex;flex-direction:column}
-  .kh-words .kh-h{font-size:clamp(52px,min(7vw,12.5svh),120px)}
-  [dir="rtl"] .kh-words .kh-h{font-size:clamp(48px,min(6.4vw,11.5svh),116px)}
-}
-.kh-words{position:relative}
+
+
 .kw{position:relative;display:inline-block;isolation:isolate;--on:1}
-.kw-t{position:relative;display:inline-block}
-.kw-btn{padding:0 .26em .04em;border:.04em solid currentColor;border-radius:.28em;line-height:1;overflow:hidden;vertical-align:.04em}
-.kw-fill{position:absolute;inset:0;z-index:-1;background:var(--accent);transform-origin:left}
-[dir="rtl"] .kw-fill{transform-origin:right}
-.kw-rip{position:absolute;left:50%;top:50%;width:.6em;height:.6em;margin:-.3em 0 0 -.3em;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);z-index:-1}
-.kw-btn .kw-t,.kw-sys .kw-t{color:color-mix(in srgb,var(--bg) calc(var(--on) * 100%),currentColor)}
-.kw-l{position:absolute;left:-.06em;right:-.06em;height:.26em;border-radius:.06em;z-index:-1;transform-origin:left}
-[dir="rtl"] .kw-l{transform-origin:right}
-.kw-l1{bottom:.06em;background:var(--h-db)}
-.kw-l2{bottom:.34em;background:var(--h-api)}
-.kw-l3{bottom:.62em;background:var(--h-ui)}
-[dir="rtl"] .kw-l{height:.3em}
-[dir="rtl"] .kw-l1{bottom:.12em}[dir="rtl"] .kw-l2{bottom:.44em}[dir="rtl"] .kw-l3{bottom:.76em}
-.kw-lines{position:absolute;left:0;bottom:-.1em;width:100%;height:.28em;overflow:visible}
-.kw-sq{fill:none;stroke:var(--bad);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.kw-ok{fill:none;stroke:var(--h-test);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.kw-badge{position:absolute;inset-inline-end:-.44em;top:-.06em;display:grid;place-items:center;width:.42em;height:.42em;border-radius:50%;background:var(--h-test);color:#141414;font-style:normal;font-weight:800;font-size:.24em;line-height:1}
-.kw-badge{width:1.75em;height:1.75em}
-.kw-sel{position:absolute;inset:.1em -.04em .04em;z-index:-1;background:color-mix(in srgb,var(--h-ui) 38%,transparent);transform-origin:left}
-[dir="rtl"] .kw-sel{transform-origin:right}
-.kh-caret{display:inline-block;width:.07em;height:.8em;margin-inline-start:.06em;vertical-align:-.04em;background:var(--accent);animation:kh-blink 1s steps(1) infinite}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @keyframes kh-blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.kh-caret{animation:none}}
-.kh-cur{position:absolute;left:0;top:0;width:30px;height:30px;z-index:5;pointer-events:none;opacity:0}
-.kh-cur path{fill:var(--ink);stroke:var(--bg);stroke-width:1.6;stroke-linejoin:round}
-.kh.kh-words{align-items:stretch}
-.kh-words .kw-l{height:auto;bottom:auto;left:-.07em;right:-.07em;border-radius:.05em}
-.kh-words .kw-l3{top:.02em;height:calc(33.4% - .02em)}
-.kh-words .kw-l2{top:33.3%;height:33.4%}
-.kh-words .kw-l1{top:66.6%;height:calc(33.4% - .02em)}
-[dir="rtl"] .kh-words .kw-l1,[dir="rtl"] .kh-words .kw-l2,[dir="rtl"] .kh-words .kw-l3{bottom:auto}
+
+
+
+
+
+
+
+
+
 
 /* ---- the phone's one bar (Dock in components/Chrome.jsx) ---- */
 @media (max-width:767px){
@@ -2150,7 +2111,7 @@ html.curtain-in .cs-in{animation-delay:calc(var(--d,0s) + .9s)}
 html.isl-open,html.isl-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.isl,.isl *,.isl-shade{transition:none!important;animation:none!important}}
 
-.kw-badge::before{content:'\2713'}
+
 
 /* ---- the work, switched on as it is reached (components/WorkMotion.jsx) ---- */
 .pc-copy{position:relative}
@@ -2204,8 +2165,8 @@ html.isl-open,html.isl-open body{overflow:hidden}
 .wt-acts .btn{display:inline-flex;align-items:center;gap:8px}
 
 /* ---- Alexandria tuning ---- */
-html[lang="ar"] .kh-line.is-soft{--w:300}
-html[lang="ar"] .kh-h{line-height:1.3}
+
+
 
 /* ---- the shape family (components/Shapes.jsx) ---- */
 .sx{display:inline-block;width:var(--sx,120px);height:var(--sx,120px);flex:none;line-height:0}
@@ -2312,7 +2273,7 @@ html[lang="ar"] .wm-word{font-family:'AlexAr','AlexLat',system-ui,sans-serif;fon
 .hw-h{margin:clamp(18px,3vh,28px) 0 0;font-size:clamp(46px,min(7.6vw,13svh),132px);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
 html[lang="ar"] .hw-h{font-family:'AlexAr','AlexLat',system-ui,sans-serif;font-weight:900;letter-spacing:0;line-height:1.25}
 html[lang="en"] .hw-h{font-family:'Bricolage','Instrument',system-ui,sans-serif}
-.hw-line{display:block}
+.hw-line{display:inline-block}
 .hw-acc{font-style:normal;color:var(--accent)}
 .hw-lede{max-width:52ch;margin:clamp(14px,2.4vh,22px) 0 0;font-size:clamp(16px,1.35vw,20px);line-height:1.75;color:var(--ink-2)}
 .hw-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px clamp(26px,3.6vw,52px);margin:clamp(18px,3vh,30px) 0 0;padding:0;list-style:none}
@@ -2342,3 +2303,34 @@ html[lang="en"] .hw-h{font-size:clamp(42px,min(6vw,10.5svh),104px);max-width:13e
 .hw-back{left:50%;width:100vw;margin-left:-50vw}
 html[lang="en"] .hw-h{max-width:16em}
 .hw-in{max-width:min(1400px,100%)}
+
+/* ---- contact channels with their official marks (components/BrandIcon.jsx) ---- */
+:root{--brand-gmail:#EA4335;--brand-whatsapp:#25D366;--brand-linkedin:#0A66C2;--brand-github:#181717}
+:root[data-theme="dark"]{--brand-github:#F4EFE3;--brand-linkedin:#3B8FE0}
+.ch-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ch{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line-2);border-radius:14px;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);text-decoration:none;
+  transition:border-color .25s,background-color .25s,transform .25s}
+.ch:hover{border-color:color-mix(in srgb,var(--b) 55%,transparent);background:color-mix(in srgb,var(--b) 8%,var(--card));transform:translateY(-2px)}
+.ch:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.ch-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--b) 14%,transparent);color:var(--b)}
+.ch-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ch-t b{font-size:14.5px;font-weight:800}
+.ch-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'GeistMono',ui-monospace,monospace;font-size:12px;color:var(--ink-3);direction:ltr;text-align:start}
+.ch > svg{flex:none;color:var(--ink-3)}
+@media (max-width:520px){.ch-list{grid-template-columns:minmax(0,1fr)}}
+.foot-ch{display:inline-flex;align-items:center;gap:9px}
+.foot-ch .brand{flex:none;color:var(--b)}
+.band{--brand-github:#181717;--brand-linkedin:#0A66C2}
+/* On a phone nothing moves the lines, so they are plain inline text: one
+   headline block, the page's largest element and painted first. */
+@media (max-width:767px),(prefers-reduced-motion:reduce){.hw-line{display:inline}}
+/* On a phone the wall is four narrow columns: denser, and no screen in it
+   outweighs the headline. */
+@media (max-width:767px){
+  .hw-wall{inset:-18% -38%;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .hw-col{gap:10px}
+  .hw-col:nth-child(4){display:flex}
+  .hw-card{border-radius:8px}
+}
+/* Project links under a rule: a touch target of at least 24px. */
+.rs-from a{min-height:24px;padding-block:2px}

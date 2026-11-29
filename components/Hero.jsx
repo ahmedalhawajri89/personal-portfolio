@@ -124,7 +124,10 @@ export default function Hero({ rtl, status, place, line1, line2, lede, cta1, cta
         </p>
 
         <h1 className="hw-h" aria-label={`${line1} ${line2}`}>
-          <span className="hw-line" aria-hidden="true"><Line text={line1} accent={accent} /></span>
+          {/* Two lines in one block of text, broken by a <br>: one paint, so
+              the headline -- not a picture behind it -- is the page's largest
+              element, and it is there at first paint. */}
+          <span className="hw-line" aria-hidden="true"><Line text={line1} accent={accent} /></span><br />
           <span className="hw-line" aria-hidden="true"><Line text={line2} accent={accent} /></span>
         </h1>
 

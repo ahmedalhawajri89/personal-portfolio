@@ -8,6 +8,7 @@ import Intro from '../../components/Intro';
 import Hero from '../../components/Hero';
 import WorkMotion from '../../components/WorkMotion';
 import Together from '../../components/Together';
+import BrandIcon from '../../components/BrandIcon';
 import { ShapeDefs, Shape, WorkMark } from '../../components/Shapes';
 import ShapeMotion from '../../components/ShapeMotion';
 import ProjectShot from '../../components/ProjectShot';
@@ -163,7 +164,7 @@ export default async function Home({ params }) {
         {/* ---------------------------------------------------------- work */}
         {/* The five projects, one row each: the project's own cover -- its
             idea as a small scene in its colour, playing while on screen
-            (components/Cover.jsx) -- beside the question it answered and the
+            (components/ProjectShot.jsx) -- beside the question it answered and the
             answer. The screenshots are the case study's proof. Diwan opens
             the list because its idea is the one a client grasps in a line. */}
         <section id="work" className="wrap scroll-mt-24 pt-28 sm:pt-36">
@@ -435,10 +436,22 @@ export default async function Home({ params }) {
                 </ol>
 
                 <p className="ct-h">{t.contact.direct}</p>
-                <p className="ct-direct">
-                  <a href={`mailto:${PROFILE.links.email}`}><Icon name="mail" size={15} /><span className="lat">{PROFILE.links.email}</span></a>
-                  <a href={PROFILE.links.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={15} />{t.contact.whatsapp}</a>
-                </p>
+                <ul className="ch-list">
+                  {[
+                    ['gmail', t.contact.email, PROFILE.links.email, `mailto:${PROFILE.links.email}`],
+                    ['whatsapp', t.contact.whatsapp, '+972 599 520 085', PROFILE.links.whatsapp],
+                    ['linkedin', t.contact.linkedin, 'in/ahmedalhawajri', PROFILE.links.linkedin],
+                    ['github', t.contact.github, 'ahmedalhawajri89', PROFILE.links.github],
+                  ].map(([key, label, sub, href]) => (
+                    <li key={key}>
+                      <a href={href} className="ch" style={{ '--b': `var(--brand-${key})` }} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                        <span className="ch-ic"><BrandIcon name={key} size={20} /></span>
+                        <span className="ch-t"><b>{label}</b><span className="lat">{sub}</span></span>
+                        <Icon name={key === 'gmail' ? arrow : 'external'} size={15} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <ContactForm lang={lang} to={PROFILE.links.email} />
             </div>

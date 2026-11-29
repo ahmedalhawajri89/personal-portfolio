@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { T, other } from '../lib/i18n';
 import { PROFILE, PROJECTS } from '../content/projects';
 import Icon, { P as ICON_PATHS } from './Icons';
+import BrandIcon from './BrandIcon';
 import LangFx from './LangFx';
 import { loadMotion, whenIdle, motionWanted } from '../lib/motion';
 
@@ -942,9 +943,9 @@ export function Footer({ lang, links, home = false }) {
     catch { window.location.href = `mailto:${links.email}`; }
   };
   const channels = links ? [
-    ['WhatsApp', links.whatsapp],
-    ['GitHub', links.github],
-    [ar ? 'خمسات' : 'Khamsat', links.khamsat],
+    ['whatsapp', ar ? 'واتساب' : 'WhatsApp', links.whatsapp],
+    ['linkedin', ar ? 'لينكد إن' : 'LinkedIn', links.linkedin],
+    ['github', 'GitHub', links.github],
   ] : [];
   const roll = (label) => <span className="roll" aria-hidden="true"><span className="roll-in" data-t={label}>{label}</span></span>;
 
@@ -1093,8 +1094,8 @@ export function Footer({ lang, links, home = false }) {
                   <button type="button" onClick={copy} className={`foot-copy${copied ? ' is-done' : ''}`} aria-live="polite">{copied ? f.copied : f.copy}</button>
                 </li>
               )}
-              {channels.map(([label, href]) => (
-                <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>{roll(label)} <span className="foot-arr" aria-hidden="true">↗</span></a></li>
+              {channels.map(([key, label, href]) => (
+                <li key={key}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="foot-ch" style={{ '--b': `var(--brand-${key})` }}><BrandIcon name={key} size={17} />{roll(label)} <span className="foot-arr" aria-hidden="true">↗</span></a></li>
               ))}
             </ul>
           </div>
