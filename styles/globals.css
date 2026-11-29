@@ -2359,3 +2359,38 @@ html[lang="en"] .hw-h{max-width:16em}
 .cs-sum-figs li{display:inline-flex;align-items:baseline;gap:6px}
 .cs-sum-figs b{font-family:'Bricolage',system-ui,sans-serif;font-size:20px;font-weight:700;color:var(--ink)}
 .cs-copy .cs-ctas{margin-top:clamp(16px,2.4vh,24px)}
+
+/* ---- the case in two lines, read as a diff ---- */
+.cs-sum{display:block;max-width:62ch}
+.cs-diff{overflow:hidden;border:1px solid var(--line-2);border-radius:16px;background:color-mix(in srgb,var(--card) 85%,transparent);box-shadow:0 30px 60px -40px rgba(0,0,0,.5)}
+.cs-diff-file{display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px;border-bottom:1px solid var(--line);font:500 12px 'GeistMono',ui-monospace,monospace;color:var(--ink-3);direction:ltr}
+.cs-diff-dots{display:inline-flex;gap:5px}.cs-diff-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.cs-diff-stat{margin-left:auto;display:inline-flex;gap:8px}
+.cs-diff-stat b{color:var(--h-test);font-weight:600}.cs-diff-stat s{color:var(--bad);text-decoration:none}
+.cs-diff-line{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start}
+.cs-diff-g{align-self:stretch;display:grid;justify-items:center;padding-top:14px;font:600 16px 'GeistMono',ui-monospace,monospace}
+.cs-diff-line p{margin:0;padding:12px 16px 14px 4px;font-size:15px;line-height:1.75;color:var(--ink-2)}
+[dir="rtl"] .cs-diff-line p{padding:12px 4px 14px 16px}
+.cs-diff-k{display:block;margin-bottom:2px;font-size:12px;font-weight:800;letter-spacing:.01em}
+.cs-diff-line.is-del{background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.cs-diff-line.is-del .cs-diff-g{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.cs-diff-line.is-del .cs-diff-k{color:var(--bad)}
+.cs-diff-line.is-del .cs-diff-t{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 45%,transparent);text-decoration-thickness:1px}
+.cs-diff-line.is-add{background:color-mix(in srgb,var(--h-test) 10%,transparent)}
+.cs-diff-line.is-add .cs-diff-g{background:color-mix(in srgb,var(--h-test) 18%,transparent);color:var(--h-test)}
+.cs-diff-line.is-add .cs-diff-k{color:var(--h-test)}
+.cs-diff-line.is-add p{color:var(--ink)}
+.cs-checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:12px 16px;border-top:1px solid var(--line);list-style:none;font-size:13.5px;color:var(--ink-3)}
+.cs-checks li{display:inline-flex;align-items:center;gap:7px}
+.cs-checks i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--h-test);color:#141414;font-style:normal;font-size:11px;font-weight:900}
+.cs-checks b{font-family:'Bricolage',system-ui,sans-serif;font-size:16px;font-weight:700;color:var(--ink)}
+:root[data-theme="light"] .cs-diff-line.is-add .cs-diff-k,:root[data-theme="light"] .cs-diff-line.is-add .cs-diff-g,:root[data-theme="light"] .cs-diff-stat b{color:#3F7A08}
+/* Opening, once: the old line is struck through, then the new one slides in. */
+@media (prefers-reduced-motion:no-preference){
+  .js .cs-diff-line.is-del .cs-diff-t{text-decoration-color:transparent;animation:cs-strike .6s ease .9s forwards}
+  .js .cs-diff-line.is-add{animation:cs-add .7s cubic-bezier(.22,1,.36,1) 1.3s both}
+  .js .cs-checks li{animation:cs-add .5s cubic-bezier(.22,1,.36,1) both}
+  .js .cs-checks li:nth-child(1){animation-delay:1.7s}.js .cs-checks li:nth-child(2){animation-delay:1.8s}.js .cs-checks li:nth-child(3){animation-delay:1.9s}
+}
+@keyframes cs-strike{to{text-decoration-color:color-mix(in srgb,var(--bad) 45%,transparent)}}
+@keyframes cs-add{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

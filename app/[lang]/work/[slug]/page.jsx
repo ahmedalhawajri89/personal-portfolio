@@ -183,20 +183,27 @@ export default async function Project({ params }) {
                   the brief -- then the figures that are true of it. */}
               {b && (
                 <section className="cs-sum cs-in" style={{ '--d': '.26s' }} aria-label={d.sum.label}>
-                  <div className="cs-sum-row is-before">
-                    <p className="cs-sum-k">{d.sum.before}</p>
-                    <p className="cs-sum-t">{b.problem}</p>
+                  {/* Read as a change under review: what was there, removed;
+                      what replaced it, added; and the checks it passed. */}
+                  <div className="cs-diff">
+                    <p className="cs-diff-file lat" aria-hidden="true">
+                      <span className="cs-diff-dots"><i /><i /><i /></span>{p.slug}.diff
+                      <span className="cs-diff-stat"><b>+1</b> <s>−1</s></span>
+                    </p>
+                    <div className="cs-diff-line is-del">
+                      <span className="cs-diff-g lat" aria-hidden="true">−</span>
+                      <p><span className="cs-diff-k">{d.sum.before}</span><span className="cs-diff-t">{b.problem}</span></p>
+                    </div>
+                    <div className="cs-diff-line is-add">
+                      <span className="cs-diff-g lat" aria-hidden="true">+</span>
+                      <p><span className="cs-diff-k">{d.sum.after}</span><span className="cs-diff-t">{b.does}</span></p>
+                    </div>
+                    <ul className="cs-checks">
+                      {BRIEFS[p.slug]?.tests > 0 && <li><i aria-hidden="true">✓</i><b className="lat">{BRIEFS[p.slug].tests.toLocaleString('en-US')}</b>{d.outcome.tests}</li>}
+                      <li><i aria-hidden="true">✓</i><b className="lat">{pagesOf(p.shots)}</b>{d.outcome.pages}</li>
+                      <li><i aria-hidden="true">✓</i><b className="lat">2</b>{d.outcome.langs}</li>
+                    </ul>
                   </div>
-                  <span className="cs-sum-arrow" aria-hidden="true"><Icon name={ar ? 'arrowLeft' : 'arrowRight'} size={18} /></span>
-                  <div className="cs-sum-row is-after">
-                    <p className="cs-sum-k">{d.sum.after}</p>
-                    <p className="cs-sum-t">{b.does}</p>
-                  </div>
-                  <ul className="cs-sum-figs">
-                    {BRIEFS[p.slug]?.tests > 0 && <li><b className="lat">{BRIEFS[p.slug].tests.toLocaleString('en-US')}</b>{d.outcome.tests}</li>}
-                    <li><b className="lat">{pagesOf(p.shots)}</b>{d.outcome.pages}</li>
-                    <li><b className="lat">2</b>{d.outcome.langs}</li>
-                  </ul>
                 </section>
               )}
               <ul className="cs-stack cs-in" style={{ '--d': '.3s' }}>
