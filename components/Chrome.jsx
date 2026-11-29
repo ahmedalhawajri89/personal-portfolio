@@ -693,6 +693,26 @@ export function ContactForm({ lang, to }) {
     window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
   };
 
+  /* What reaches the inbox. Each provider turns every field it does not
+     know into a row of the email, so only the four a reader needs are sent
+     as fields -- name, email, project, message, in that order and named in
+     Arabic, the language Ahmed reads them in -- and everything else goes in
+     the provider's own keys, which it uses and does not print. Replying
+     goes straight to the visitor. */
+  const isW3F = !ENDPOINT || ENDPOINT.includes('web3forms');
+  const payload = () => {
+    const subject = `رسالة جديدة من موقعك: ${subjectLine()}`;
+    const fields = {
+      'الاسم': v.name,
+      'البريد': v.email,
+      'نوع المشروع': topics.join('، ') || 'لم يُحدَّد',
+      'الرسالة': v.msg,
+    };
+    return isW3F
+      ? { access_key: W3F_KEY, subject, from_name: `${v.name} · من موقعك`, replyto: v.email, ...fields }
+      : { _subject: subject, _replyto: v.email, _template: 'table', _captcha: 'false', ...fields };
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     if (gotcha) return;                      // a bot filled the hidden field
@@ -709,19 +729,7 @@ export function ContactForm({ lang, to }) {
       const r = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: v.name,
-          email: v.email,
-          message: v.msg,
-          topics: topics.join(', ') || '—',
-          language: lang,
-          access_key: W3F_KEY,                    // Web3Forms
-          subject: `[Portfolio] ${subjectLine()}`, // Web3Forms
-          from_name: v.name,                      // Web3Forms
-          _subject: `[Portfolio] ${subjectLine()}`, // FormSubmit
-          _template: 'table',                     // FormSubmit
-          _captcha: 'false',                      // FormSubmit
-        }),
+        body: JSON.stringify(payload()),
       });
       const data = await r.json().catch(() => null);
       // Providers disagree on the success flag: Web3Forms sends `success:
