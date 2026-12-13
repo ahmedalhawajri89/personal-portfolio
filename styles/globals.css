@@ -2394,3 +2394,29 @@ html[lang="en"] .hw-h{max-width:16em}
 }
 @keyframes cs-strike{to{text-decoration-color:color-mix(in srgb,var(--bad) 45%,transparent)}}
 @keyframes cs-add{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---- the hero's screens are windows on the products at work ---- */
+.hw-card{position:relative;margin:0;aspect-ratio:auto;display:flex;flex-direction:column;background:var(--card);
+  transition:box-shadow .6s,border-color .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.hw-card img{aspect-ratio:16/10;height:auto;transition:filter .8s}
+.hw-bar{display:flex;align-items:center;gap:5px;height:22px;padding:0 10px;border-bottom:1px solid var(--line-2);background:color-mix(in srgb,var(--card) 88%,var(--ink) 4%);direction:ltr}
+.hw-bar i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
+.hw-url{margin-inline-start:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:'GeistMono',ui-monospace,monospace;font-size:9.5px;color:var(--ink-3)}
+.hw-tag{position:absolute;inset-inline-start:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  background:var(--ink);color:var(--bg);font-size:13px;line-height:1.2;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.hw-tag b{font-weight:600}
+.hw-tag span{opacity:.7}
+.hw-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.hw-card.is-lit{border-color:color-mix(in srgb,var(--accent) 70%,transparent);transform:scale(1.04);z-index:1;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent),0 40px 80px -30px color-mix(in srgb,var(--accent) 45%,rgba(0,0,0,.6))}
+.hw-card.is-lit img{filter:none}
+.hw-card.is-lit .hw-bar i:first-child{background:#ff5f57}.hw-card.is-lit .hw-bar i:nth-child(2){background:#febc2e}.hw-card.is-lit .hw-bar i:nth-child(3){background:#28c840}
+.hw-card.is-lit .hw-tag{opacity:1;transform:none}
+@media (max-width:767px){.hw-bar{height:12px;padding:0 5px;gap:3px}.hw-bar i{width:3px;height:3px}.hw-url,.hw-tag{display:none}}
+
+/* Five columns: all twenty working screens, each small enough to read whole. */
+.hw-wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:767px){.hw-wall{grid-template-columns:repeat(4,minmax(0,1fr))}.hw-col:nth-child(5){display:none}}
+
+.hw-tag{inset-inline-start:auto;bottom:auto;top:34px;left:12px;right:auto}
+.hw-card.is-east .hw-tag{left:auto;right:12px}

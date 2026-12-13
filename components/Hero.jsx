@@ -90,14 +90,35 @@ export default function Hero({ rtl, status, place, line1, line2, lede, cta1, cta
           window.addEventListener('pointermove', move, { passive: true });
           off = () => window.removeEventListener('pointermove', move);
         }
-        return () => { off(); drift.forEach((d) => d.kill()); };
+        // One screen at a time comes forward -- out at the edges, never
+        // behind the words -- and names itself: which product, which page.
+        const cards = [...q('.hw-card')];
+        let lit = null, last = -1;
+        const light = () => {
+          const w = innerWidth, h = innerHeight;
+          const edge = cards.map((c, i) => [c.getBoundingClientRect(), i])
+            .filter(([b, i]) => i !== last
+              && (Math.min(b.right, w) - Math.max(b.left, 0)) * (Math.min(b.bottom, h) - Math.max(b.top, 70)) > b.width * b.height * 0.6
+              && Math.abs(b.left + b.width / 2 - w / 2) > w * 0.26);
+          if (!edge.length) return;
+          const [, i] = edge[Math.floor(Math.random() * edge.length)];
+          lit?.classList.remove('is-lit');
+          lit = cards[i]; last = i;
+          const bx = lit.getBoundingClientRect();
+          // The name goes on the card's outer corner, away from the words.
+          lit.classList.toggle('is-east', bx.left + bx.width / 2 > w / 2);
+          lit.classList.add('is-lit');
+        };
+        const tick = setInterval(() => { if (scrollY < innerHeight * 0.6 && !document.hidden) light(); }, 3200);
+        gsap.delayedCall(2.2, light);
+        return () => { off(); clearInterval(tick); lit?.classList.remove('is-lit'); drift.forEach((d) => d.kill()); };
       });
     })();
     return () => { gone = true; mm?.revert(); };
   }, [rtl]);
 
-  // Four columns of four, the screens taken in turn so neighbours differ.
-  const COLS = 4, PER = 4;
+  // Five columns of four, the screens taken in turn so neighbours differ.
+  const COLS = 5, PER = 4;
   const columns = Array.from({ length: COLS }, (_, c) =>
     Array.from({ length: PER }, (_, r) => wall.length ? wall[(c * PER + r) % wall.length] : null).filter(Boolean));
   const accent = ACCENT[rtl ? 'ar' : 'en'];
@@ -109,7 +130,11 @@ export default function Hero({ rtl, status, place, line1, line2, lede, cta1, cta
           {columns.map((col, c) => (
             <div key={c} className="hw-col">
               {col.map((s, r) => (
-                <div key={r} className="hw-card"><img src={s} alt="" width="960" height="600" decoding="async" fetchPriority="low" /></div>
+                <figure key={r} className="hw-card">
+                  <div className="hw-bar"><i /><i /><i /><span className="hw-url lat">{s.url}</span></div>
+                  <img src={s.src} alt="" width="960" height="600" decoding="async" fetchPriority="low" />
+                  <figcaption className="hw-tag"><b>{s.name}</b><span>{s.page}</span></figcaption>
+                </figure>
               ))}
             </div>
           ))}

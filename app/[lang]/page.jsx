@@ -1,7 +1,7 @@
 import { LANGS, T } from '../../lib/i18n';
 import { PROJECTS, PROFILE } from '../../content/projects';
 import { SERVICES, CAPABILITIES, PROCESS, TIMELINE, TESTIMONIALS, HERO_TESTS } from '../../content/site';
-import { shotsOf, pagesOf, coverOf, src as shotSrc } from '../../lib/shots';
+import { shotsOf, pagesOf, shotOf, src as shotSrc } from '../../lib/shots';
 import { Nav, Dock, Footer, Reveal, ScrollProgress, SmoothScroll, ContactForm, BackToTop, TimelineScroll, Logo } from '../../components/Chrome';
 import Motion from '../../components/Motion';
 import Intro from '../../components/Intro';
@@ -74,14 +74,30 @@ export default async function Home({ params }) {
   const arrow = ar ? 'arrowLeft' : 'arrowRight';
   const live = PROJECTS.filter((p) => shotsOf(p.shots).shots.length > 0);
   const totalPages = live.reduce((n, p) => n + pagesOf(p.shots), 0);
-  // The hero's wall: two real desktop screens of each project, in the page's
-  // language -- its cover first, then another of its pages.
-  const wall = live.flatMap((p) => {
-    const desk = shotsOf(p.shots).shots.filter((s) => s.device === 'desktop' && s.locale === lang);
-    const first = coverOf(p, lang);
-    const second = desk.find((s) => s.key !== first?.key && !['login', 'register'].includes(s.key));
-    return [first, second].filter(Boolean).map((s) => shotSrc(p.shots, s.thumb || s.file));
-  });
+  // The hero's wall: the products at work, not their front pages -- the
+  // dashboards, boards, orders and reports a client's staff would live in.
+  // Each one carries its project, its page name and its real address.
+  // [page key, short name in Arabic, in English]
+  const AT_WORK = {
+    diwan: [['adm-dash', 'لوحة الإدارة', 'Admin overview'], ['adm-orders', 'الطلبات', 'Orders'], ['checkout', 'إتمام الشراء', 'Checkout'], ['adm-order', 'تفاصيل طلب', 'An order']],
+    booking: [['board', 'لوحة اليوم', 'Today’s board'], ['calendar', 'التقويم', 'Calendar'], ['analytics', 'التحليلات', 'Analytics'], ['bookings', 'الحجوزات', 'Bookings']],
+    baydar: [['dashboard', 'لوحة المالك', 'Owner’s dashboard'], ['analytics', 'التحليلات', 'Analytics'], ['new-order', 'طلب جديد', 'New order'], ['cash', 'السيولة', 'Cash']],
+    takharruj: [['sup-plan', 'خطة المشروع', 'Project plan'], ['stu-dash', 'لوحة الطالب', 'Student board'], ['sup-project', 'متابعة المشرف', 'Supervisor view'], ['dash', 'لوحة الإدارة', 'Admin overview']],
+    lamma: [['adm-dash', 'لوحة الإدارة', 'Admin overview'], ['adm-payments', 'المدفوعات', 'Payments'], ['adm-reports', 'التقارير', 'Reports'], ['adm-sponsorships', 'الكفالات', 'Sponsorships']],
+  };
+  const host = (u) => { try { return new URL(u).host; } catch { return ''; } };
+  const rows = live.map((p) => (AT_WORK[p.slug] || []).map(([k, nAr, nEn]) => {
+    const s = shotOf(p.shots, k, lang);
+    return s && s.device === 'desktop' && {
+      src: shotSrc(p.shots, s.thumb || s.file),
+      name: p[lang].name,
+      page: ar ? nAr : nEn,
+      url: host(p.demo) + (s.path || ''),
+    };
+  }).filter(Boolean));
+  // Taken round-robin so neighbours come from different projects.
+  const wall = [];
+  for (let i = 0; rows.some((r) => r[i]); i++) rows.forEach((r) => r[i] && wall.push(r[i]));
   // A tool matches a project's stack on its leading word, so `Vue 3` finds
   // `Vue 3.5` and `Tailwind CSS` finds `Tailwind 4`. Used by the tools.
   const head = (x) => x.toLowerCase().split(/[\s.]/)[0];
