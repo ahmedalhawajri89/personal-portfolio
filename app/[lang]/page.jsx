@@ -8,6 +8,7 @@ import Intro from '../../components/Intro';
 import Hero from '../../components/Hero';
 import WorkMotion from '../../components/WorkMotion';
 import Together from '../../components/Together';
+import { AT_WORK } from '../../content/atwork';
 import BrandIcon from '../../components/BrandIcon';
 import { ShapeDefs, Shape, WorkMark } from '../../components/Shapes';
 import ShapeMotion from '../../components/ShapeMotion';
@@ -77,14 +78,6 @@ export default async function Home({ params }) {
   // The hero's wall: the products at work, not their front pages -- the
   // dashboards, boards, orders and reports a client's staff would live in.
   // Each one carries its project, its page name and its real address.
-  // [page key, short name in Arabic, in English]
-  const AT_WORK = {
-    diwan: [['adm-dash', 'لوحة الإدارة', 'Admin overview'], ['adm-orders', 'الطلبات', 'Orders'], ['checkout', 'إتمام الشراء', 'Checkout'], ['adm-order', 'تفاصيل طلب', 'An order']],
-    booking: [['board', 'لوحة اليوم', 'Today’s board'], ['calendar', 'التقويم', 'Calendar'], ['analytics', 'التحليلات', 'Analytics'], ['bookings', 'الحجوزات', 'Bookings']],
-    baydar: [['dashboard', 'لوحة المالك', 'Owner’s dashboard'], ['analytics', 'التحليلات', 'Analytics'], ['new-order', 'طلب جديد', 'New order'], ['cash', 'السيولة', 'Cash']],
-    takharruj: [['sup-plan', 'خطة المشروع', 'Project plan'], ['stu-dash', 'لوحة الطالب', 'Student board'], ['sup-project', 'متابعة المشرف', 'Supervisor view'], ['dash', 'لوحة الإدارة', 'Admin overview']],
-    lamma: [['adm-dash', 'لوحة الإدارة', 'Admin overview'], ['adm-payments', 'المدفوعات', 'Payments'], ['adm-reports', 'التقارير', 'Reports'], ['adm-sponsorships', 'الكفالات', 'Sponsorships']],
-  };
   const host = (u) => { try { return new URL(u).host; } catch { return ''; } };
   const rows = live.map((p) => (AT_WORK[p.slug] || []).map(([k, nAr, nEn]) => {
     const s = shotOf(p.shots, k, lang);

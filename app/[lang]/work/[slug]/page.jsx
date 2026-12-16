@@ -15,6 +15,8 @@ import Journey from '../../../../components/Journey';
 import Brief from '../../../../components/Brief';
 import Motion from '../../../../components/Motion';
 import ProjectShot from '../../../../components/ProjectShot';
+import Laptop from '../../../../components/Laptop';
+import { AT_WORK, MOBILE_WORK } from '../../../../content/atwork';
 import Scenes from '../../../../components/Scenes';
 import Curtain from '../../../../components/Curtain';
 import Pointer from '../../../../components/Pointer';
@@ -104,6 +106,32 @@ export default async function Project({ params }) {
   const more = brief?.tests ? brief.tests - held.length : 0;
   const src = (f) => `/shots/${p.shots}/${f}`;
   const arrow = ar ? 'arrowLeft' : 'arrowRight';
+
+  // The laptop's tour: the front page, then the pages the product is used
+  // in, each a whole-page capture with its own address.
+  const md = (f) => existsSync(join(process.cwd(), 'public', 'shots', p.shots, f.replace(/\.webp$/, '-md.webp'))) ? src(f.replace(/\.webp$/, '-md.webp')) : null;
+  const demoHost = (() => { try { return new URL(p.demo).host; } catch { return ''; } })();
+  // The page at the top of the case study is the cover; the tour starts
+  // after it, so the same screen is not shown twice in a row.
+  const tour = (AT_WORK[p.slug] || [])
+    .filter(([k]) => k !== cover.key)
+    .map(([k, a, e]) => {
+      const sh = shotOf(p.shots, k, lang);
+      const name = ar ? a : e;
+      return sh && sh.device === 'desktop' && {
+        name, src: src(sh.file), md: md(sh.file), w: sh.w, h: sh.h,
+        url: demoHost + (sh.path || ''), alt: `${c.name}: ${name}`,
+      };
+    })
+    .filter(Boolean)
+    .slice(0, 4);
+  // A phone's tour: the product's own small-screen pages, top of each.
+  const phoneTour = (MOBILE_WORK[p.slug] || []).map(([k, a, e]) => {
+    const all = data.shots.filter((x) => x.key === k && x.device !== 'desktop');
+    const sh = all.find((x) => x.locale === lang) || all[0];
+    const name = ar ? a : e;
+    return sh && { name, src: src(sh.thumb || sh.file), md: null, w: sh.tw || sh.w, h: sh.th || sh.h, url: '', alt: `${c.name}: ${name}` };
+  }).filter(Boolean);
 
   // A step whose screen has no capture is dropped rather than shown empty.
   // On a phone a step shows its page as a phone shows it, where that was
@@ -220,20 +248,12 @@ export default async function Project({ params }) {
         </header>
 
         {/* ------------------------------------------------------- screen */}
-        {/* The product in its frame, coming up to full size as it is reached
-            (data-m="zoom"); on a wide screen the whole page scrolls inside
-            the window as the reader scrolls past (data-m="screen"). */}
-        <section className="wrap cs-screen" aria-label={d.screenK}>
-          <div className="cs-frame" data-m="zoom">
-            <div className="cs-bar" aria-hidden="true"><i /><i /><i /><span className="lat">{cover.path}</span></div>
-            <div className="cs-view" data-m="screen">
-              <picture>
-                <source media="(min-width:1024px)" srcSet={src(cover.file)} />
-                <img src={src(cover.thumb)} alt={c.name} width={cover.tw} height={cover.th} fetchPriority="high" decoding="async" />
-              </picture>
-            </div>
-          </div>
-        </section>
+        {/* The product on a laptop that opens as it is reached, then tours
+            its working pages by itself (components/Laptop.jsx). */}
+        <div className="wrap">
+          <Laptop screens={tour} label={d.screenK} pauseL={d.tourPause} playL={d.tourPlay} className={phoneTour.length ? 'lt-wide' : ''} />
+          {phoneTour.length > 0 && <Laptop phone screens={phoneTour} label={d.screenK} pauseL={d.tourPause} playL={d.tourPlay} className="lt-narrow" />}
+        </div>
 
         {/* ------------------------------------------------------- glance */}
         {b && (
