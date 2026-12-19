@@ -3075,3 +3075,20 @@ html[lang="en"] .nf .btn[lang="ar"]{font-family:'AlexAr',system-ui,sans-serif;fo
 
 /* "I also take on": square-cut highlights */
 .as-w{border-radius:0}
+
+/* ---- the gathered header: room between its three groups (mark, where you
+   are, the tools), each set apart by a hairline, and larger hit areas ---- */
+.tb.is-scrolled .tb-in{gap:14px;padding-inline:10px;height:60px}
+.tb.is-scrolled .tb-brand{padding-inline:2px}
+.tb.is-scrolled .tb-back,.tb.is-scrolled .tb-nav{position:relative;margin-inline:0;padding-inline:18px}
+.tb.is-scrolled .tb-back{display:inline-flex;align-items:center;gap:10px;height:40px;padding-block:0}
+.tb.is-scrolled .tb-back::before,.tb.is-scrolled .tb-back::after,
+.tb.is-scrolled .tb-nav::before{content:'';position:absolute;top:50%;width:1.5px;height:22px;margin-top:-11px;background:var(--line-2)}
+.tb.is-scrolled .tb-back::before,.tb.is-scrolled .tb-nav::before{inset-inline-start:0}
+.tb.is-scrolled .tb-back::after{inset-inline-end:0}
+.tb.is-scrolled .tb-tools{gap:10px}
+.tb.is-scrolled .tb-extra{gap:10px}
+.tb.is-scrolled .tb-cta{margin-inline-start:4px}
+.tb-back:hover > span[aria-hidden]{transform:translateX(-3px)}
+[dir="rtl"] .tb-back:hover > span[aria-hidden]{transform:translateX(3px)}
+.tb-back > span[aria-hidden]{display:inline-block;transition:transform .25s}
