@@ -8,40 +8,40 @@
 export const SERVICES = [
   {
     icon: 'store', proof: 'diwan', visual: 'shop',
-    ar: { h: 'متاجر إلكترونية', b: 'متجر عربي كامل: كتالوج ومخزون وسلّة وطلبات وفواتير. والمخزون يُحسم في قاعدة البيانات، فلا تُباع آخر قطعة مرّتين.' },
-    en: { h: 'E-commerce', b: 'A complete Arabic store: catalogue, stock, cart, orders and invoices. Stock is settled in the database, so the last piece never sells twice.' },
+    ar: { h: 'متاجر إلكترونية', b: 'متجر عربي كامل فيه الكتالوج والمخزون والسلّة والطلبات والفواتير. قاعدة البيانات هي التي تضبط المخزون، فآخر قطعة تُباع مرّة واحدة فقط.' },
+    en: { h: 'E-commerce', b: 'A full Arabic store with a catalogue, stock, cart, orders and invoices. The database keeps track of stock, so the last piece can only be sold once.' },
     tier: 'core',
     for: { ar: 'متجر يبيع أونلاين، وخاصة بالعربية.', en: 'A shop that sells online, especially in Arabic.' },
     get: { ar: 'واجهة متجر وسلّة ودفع، ومخزون وطلبات وفواتير، ولوحة تحكم.', en: 'A storefront, cart and checkout, stock, orders and invoices, and an admin panel.' },
   },
   {
     icon: 'calendar', proof: 'booking', visual: 'book',
-    ar: { h: 'أنظمة حجوزات ومواعيد', b: 'حجز من الجوال بلا حساب، وأوقات تُحسب من دوامك الحقيقي، ولا يحجز اثنان الموعد نفسه أبداً.' },
-    en: { h: 'Booking systems', b: 'Booking from a phone with no account, times worked out from your real hours, and two people never get the same slot.' },
+    ar: { h: 'أنظمة حجوزات ومواعيد', b: 'يحجز العميل من جواله دون أن يفتح حساباً. الأوقات تُحسب من ساعات دوامك الفعلية، ولا يمكن أن يحجز شخصان الموعد نفسه.' },
+    en: { h: 'Booking systems', b: 'Customers book from their phone without making an account. Times come from your actual working hours, and two people can’t book the same slot.' },
     tier: 'core',
     for: { ar: 'عيادات وصالونات ومراكز تدريب، وكل عمل يقوم على المواعيد.', en: 'Clinics, salons, training centres: any business that runs on appointments.' },
-    get: { ar: 'صفحة حجز لعملائك، ولوحة يدير منها فريقك اليوم، وأوقات تُحسب من دوامك الحقيقي.', en: 'A booking page for your customers, a console for your team, and times worked out from your real hours.' },
+    get: { ar: 'صفحة حجز لعملائك، ولوحة يدير منها فريقك يومه. والأوقات تُحسب من دوامك الحقيقي.', en: 'A booking page for your customers and a console your team runs the day from. Times are worked out from your real hours.' },
   },
   {
     icon: 'layout', proof: 'baydar', visual: 'dash',
-    ar: { h: 'أنظمة أعمال ولوحات تحكم', b: 'أدوار وصلاحيات وسير عمل، وجداول تبقى سريعة ولو صارت آلاف السجلات.' },
-    en: { h: 'Business systems and dashboards', b: 'Roles, permissions and workflows, with tables that stay fast at thousands of rows.' },
+    ar: { h: 'أنظمة أعمال ولوحات تحكم', b: 'أدوار وصلاحيات وسير عمل. والجداول تبقى سريعة حتى مع آلاف السجلات.' },
+    en: { h: 'Business systems and dashboards', b: 'Roles, permissions and workflows. Tables stay fast even with thousands of rows.' },
     tier: 'core',
     for: { ar: 'منشأة يعمل فيها أكثر من دور على البيانات نفسها.', en: 'A business where several roles work on the same data.' },
     get: { ar: 'أدوار وصلاحيات يفحصها الخادم، وسير عمل، وجداول تبقى سريعة مع آلاف السجلات.', en: 'Roles and permissions checked on the server, workflows, and tables that stay fast at thousands of rows.' },
   },
   {
     icon: 'database', proof: 'lamma', visual: 'api',
-    ar: { h: 'قواعد بيانات وواجهات برمجية', phrase: 'قواعد بيانات وواجهات برمجية', b: 'مخطّط يمنع الخطأ قبل أن يحدث، وAPI موثّق تحرسه اختبارات.' },
-    en: { h: 'Database design and APIs', phrase: 'database design and APIs', b: 'A schema that stops the mistake before it happens, and a documented API held up by tests.' },
+    ar: { h: 'قواعد بيانات وواجهات برمجية', phrase: 'قواعد بيانات وواجهات برمجية', b: 'مخطّط لا يقبل البيانات الخاطئة من الأصل، وAPI موثّق تغطّيه اختبارات.' },
+    en: { h: 'Database design and APIs', phrase: 'database design and APIs', b: 'A schema that won’t accept bad data in the first place, and a documented API with tests behind it.' },
   },
   {
     // Figma to code. No project here claims a Figma source, so this one cites
     // no project: it names the stack it is delivered in instead, and its
     // picture is drawn, not a screenshot passed off as the result.
     icon: 'layout', proof: null, visual: 'figma', note: 'Vue 3 · Next.js · Tailwind CSS',
-    ar: { h: 'تحويل تصاميم Figma إلى كود', b: 'أحوّل تصميمك إلى واجهة تعمل فعلاً: متجاوبة، بالعربية والإنجليزية، ووفيّة للمسافات والخطوط التي اخترتها.' },
-    en: { h: 'Figma to code', b: 'I turn your design into a front end that actually works: responsive, in Arabic and English, true to the spacing and type you chose.' },
+    ar: { h: 'تحويل تصاميم Figma إلى كود', b: 'أحوّل تصميمك إلى واجهة تعمل، متجاوبة وبالعربية والإنجليزية. وأحافظ على المسافات والخطوط التي اخترتها.' },
+    en: { h: 'Figma to code', b: 'I turn your design into a working front end, responsive and in Arabic and English. The spacing and type stay as you chose them.' },
   },
   {
     // Testing is demonstrated in the work itself: Pest and PHPUnit suites in
@@ -49,22 +49,22 @@ export const SERVICES = [
     // concurrency test opens two real sessions. A skill, not a job title.
     icon: 'shield', proof: 'booking', visual: 'tests',
     ar: { h: 'اختبارات وضمان جودة', phrase: 'اختبارات وضمان جودة', b: 'اختبارات آلية لتطبيق لارافيل قائم، حتى يبقى الخطأ الذي أصلحناه مُصلَحاً بعد التعديل التالي.' },
-    en: { h: 'Testing & QA', phrase: 'testing & QA', b: 'Automated tests for an existing Laravel app, so a bug we fixed stays fixed after the next change.' },
+    en: { h: 'Testing & QA', phrase: 'testing & QA', b: 'Automated tests for a Laravel app you already have, so a bug we fixed stays fixed after the next change.' },
   },
   {
     // Shown in Diwan's assistant and description drafts; listed without a
     // proof label by choice.
     icon: 'spark', proof: null, visual: 'ai',
-    ar: { h: 'ربط الذكاء الاصطناعي بتطبيقك', phrase: 'ربط الذكاء الاصطناعي بتطبيقك', b: 'أربط نموذجاً مثل Claude ببيانات تطبيقك وقواعده: مساعد يجيب من بياناتك الحقيقية، ونصوص تُكتب من سجلّاتك، مقيّدة بما هو موجود فعلاً ومحروسة باختبارات.' },
-    en: { h: 'AI integration', phrase: 'AI integration', b: 'I connect a model like Claude to your app’s own data and rules: an assistant that answers from your real data, text drafted from your records, held to what actually exists and covered by tests.' },
+    ar: { h: 'ربط الذكاء الاصطناعي بتطبيقك', phrase: 'ربط الذكاء الاصطناعي بتطبيقك', b: 'أربط نموذجاً مثل Claude ببيانات تطبيقك وقواعده. يجيب المساعد من بياناتك الحقيقية، وتُكتب النصوص من سجلّاتك. لا يستخدم إلا ما هو موجود فعلاً، وتغطّيه اختبارات.' },
+    en: { h: 'AI integration', phrase: 'AI integration', b: 'I connect a model like Claude to your app’s own data and rules. The assistant answers from your real data, and text is drafted from your records. It only uses what actually exists, and it’s covered by tests.' },
   },
   {
     icon: 'code', proof: null, visual: 'diff', note: 'Laravel · PHP',
-    ar: { h: 'تطوير مشروع قائم', b: 'أكمل تطبيقاً موجوداً أو أصلحه: أقرأ الكود أولاً، ثم أصغر تغيير يحلّ المشكلة.' },
-    en: { h: 'Work on an existing project', b: 'I finish or fix an app that already exists: I read the code first, then make the smallest change that solves it.' },
+    ar: { h: 'تطوير مشروع قائم', b: 'أكمل تطبيقاً موجوداً أو أصلحه. أقرأ الكود أولاً، ثم أجري أصغر تغيير يحلّ المشكلة.' },
+    en: { h: 'Work on an existing project', b: 'I finish or fix an app that already exists. I read the code first, then make the smallest change that solves the problem.' },
     tier: 'core',
     for: { ar: 'تطبيق موجود يحتاج إكمالاً أو إصلاحاً أو ميزة جديدة.', en: 'An application that already exists and needs finishing, fixing or a new feature.' },
-    get: { ar: 'تغيير صغير ومقروء يحلّ المشكلة، واختبار يُبقيها محلولة.', en: 'A small, readable change that solves it, and a test that keeps it solved.' },
+    get: { ar: 'تغيير صغير وواضح يحلّ المشكلة، واختبار يمنعها من العودة.', en: 'A small, readable change that fixes the problem, plus a test so it stays fixed.' },
   },
 ];
 
@@ -75,14 +75,14 @@ export const SERVICES = [
 export const CAPABILITIES = [
   {
     key: 'backend',
-    ar: { h: 'الخلفية وقواعد البيانات', b: 'منطق العمل والصلاحيات والمعاملات على الخادم، وقواعد MySQL مصمّمة من الصفر.' },
-    en: { h: 'Backend & database', b: 'Business logic, permissions and transactions on the server, on MySQL schemas designed from scratch.' },
+    ar: { h: 'الخلفية وقواعد البيانات', b: 'منطق العمل والصلاحيات والمعاملات على الخادم. وقواعد MySQL أصمّمها من الصفر.' },
+    en: { h: 'Backend & database', b: 'Business logic, permissions and transactions on the server. I design the MySQL schemas from scratch.' },
     items: ['Laravel', 'PHP', 'MySQL', 'REST API'],
   },
   {
     key: 'frontend',
-    ar: { h: 'تطوير الواجهات', b: 'Vue أو React حسب المشروع: لوحة تحكم بـ Vue، وتطبيق بـ Next.js.' },
-    en: { h: 'Frontend development', b: 'Vue or React, chosen per project: a Vue console, a Next.js app.' },
+    ar: { h: 'تطوير الواجهات', b: 'Vue أو React حسب المشروع، مثل لوحة تحكم بـ Vue وتطبيق بـ Next.js.' },
+    en: { h: 'Frontend development', b: 'Vue or React, depending on the project. For example, a Vue console and a Next.js app.' },
     items: ['Vue 3', 'React', 'Next.js'],
   },
   {
@@ -99,8 +99,8 @@ export const CAPABILITIES = [
   },
   {
     key: 'ai',
-    ar: { h: 'ربط الذكاء الاصطناعي', b: 'نماذج مثل Claude مربوطة ببيانات التطبيق وقواعده، بإجابات مقيّدة بشكل محدّد وأدوات للقراءة فقط.' },
-    en: { h: 'AI integration', b: 'Models like Claude wired to the app’s own data and rules, with answers held to a fixed shape and read-only tools.' },
+    ar: { h: 'ربط الذكاء الاصطناعي', b: 'أربط نماذج مثل Claude ببيانات التطبيق وقواعده. الإجابات تأتي بشكل محدّد، والأدوات للقراءة فقط.' },
+    en: { h: 'AI integration', b: 'I connect models like Claude to the app’s own data and rules. Answers come back in a fixed shape, and the tools can only read.' },
     items: ['Claude API'],
   },
 ];
@@ -119,17 +119,17 @@ export const TESTIMONIALS = [];
 export const HERO_TESTS = [
   {
     file: 'ConcurrentBookingTest.php', project: 'booking',
-    ar: 'مشغّلان يؤكّدان الموعد نفسه في الثانية نفسها: الثاني يخسر',
-    en: 'Two operators confirm the same slot in the same second: the second one loses',
+    ar: 'إذا أكّد مشغّلان الموعد نفسه في الثانية نفسها، يخسر الثاني',
+    en: 'If two operators confirm the same slot in the same second, the second one loses',
     probAr: 'زبونان يطلبان الموعد نفسه في اللحظة نفسها.',
     probEn: 'Two customers ask for the same slot at the same moment.',
-    decAr: 'الـAPI يقفل صف المورد قبل فحص التداخل، داخل المعاملة التي تكتب الحجز.',
-    decEn: 'The API locks the resource row before testing for an overlap, inside the transaction that writes the booking.',
+    decAr: 'الـAPI يقفل صف المورد قبل أن يفحص التداخل، وذلك داخل المعاملة التي تكتب الحجز.',
+    decEn: 'The API locks the resource row before it checks for an overlap. This happens inside the transaction that writes the booking.',
   },
   {
     file: 'StockTest.php', project: 'diwan',
     ar: 'آخر قطعة في المخزون لا تُباع مرّتين',
-    en: 'The last piece in stock cannot be sold twice',
+    en: 'The last piece in stock can’t be sold twice',
     probAr: 'آخر قطعة في المخزون يشتريها زبونان معاً.',
     probEn: 'Two customers buy the last piece in stock at once.',
     decAr: 'الشراء يقفل صف المنتج بـ lockForUpdate داخل المعاملة نفسها التي تكتب الطلب.',
@@ -138,47 +138,47 @@ export const HERO_TESTS = [
   {
     file: 'OrderHistoryTest.php', project: 'diwan',
     ar: 'سطر الطلب يبقى بعد سحب المنتج من الكتالوج',
-    en: 'An order line survives the product being retired',
+    en: 'An order line stays after the product is retired',
     probAr: 'سحب قطعة من الكتالوج كان يمحوها من كل طلب سابق.',
     probEn: 'Retiring a piece used to erase it from every past order.',
-    decAr: 'الأعمدة تُفرَّغ بدل أن تُحذف، ولقطة الاسم والصورة محفوظة مع السطر نفسه.',
-    decEn: 'The columns release instead of cascading, and a name and image snapshot travel with the line.',
+    decAr: 'تُفرَّغ الأعمدة ولا يمتدّ الحذف إلى السطر. ويحتفظ كل سطر بلقطة من الاسم والصورة.',
+    decEn: 'The columns are released and the delete doesn’t cascade to the line. Each line keeps a snapshot of the name and image.',
   },
   {
     file: 'DisbursementRecordTest.php', project: 'lamma',
     ar: 'من سجّل الصرف لا يستطيع اعتماده',
-    en: 'Whoever recorded a disbursement cannot approve it',
+    en: 'Whoever recorded a disbursement can’t approve it',
     probAr: 'شخص واحد يسجّل عملية صرف ويعتمدها بنفسه.',
     probEn: 'One person records a disbursement and signs it off themselves.',
-    decAr: 'السياسة تفحص ذلك في الكود لا في الواجهة، والمعتمَد يُعكَس بقيد مضاد لا يُعدَّل.',
-    decEn: 'The policy checks that in code rather than in the interface, and an approved record is reversed with a counter-entry rather than edited.',
+    decAr: 'سياسة في الكود تفحص ذلك، فلا يعتمد الأمر على الواجهة. والسجل المعتمَد لا يُعدَّل، وإنما يُعكَس بقيد مضاد.',
+    decEn: 'A policy in the code checks this, so it doesn’t depend on the interface. An approved record is never edited. It’s reversed with a counter-entry.',
   },
   {
     file: 'FieldRedactionTest.php', project: 'baydar',
-    ar: 'الموظف لا يتسلّم تكلفة المنتج، لا في القائمة ولا في صفحته',
-    en: 'Staff never receive a product’s cost, on the list or on its own page',
+    ar: 'الموظف لا تصله تكلفة المنتج في القائمة ولا في صفحته',
+    en: 'Staff never receive a product’s cost, in the list or on its own page',
     probAr: 'تكلفة مخفية في الشاشة تبقى ظاهرة لمن يفتح أدوات المتصفح.',
     probEn: 'A cost hidden on screen is still there for anyone who opens the browser’s tools.',
-    decAr: 'الحقل الذي لا يحق للدور أن يراه يُحذف من استجابة الـ API نفسها، لا يُخفى في الواجهة.',
-    decEn: 'A field a role may not see is left out of the API response itself, not hidden in the interface.',
+    decAr: 'إذا كان الدور لا يحقّ له رؤية حقل، يحذفه الـ API من الاستجابة نفسها. فإخفاؤه في الواجهة وحده لا يكفي.',
+    decEn: 'If a role isn’t allowed to see a field, the API leaves it out of the response. Hiding it in the interface isn’t enough.',
   },
   {
     file: 'PassageTest.php', project: 'diwan',
-    ar: 'لا يُقال إن القطعة تمرّ وخطوة على طريقها لم تُقَس',
-    en: 'A piece is never said to get in while a step on its way is unmeasured',
+    ar: 'لا نقول إن القطعة تمرّ ما دامت خطوة على طريقها لم تُقَس',
+    en: 'A piece is never said to get in while any step on the way is unmeasured',
     probAr: 'كنبة تتّسع للغرفة ثم تعلق في المصعد أو عند منعطف الدرج.',
     probEn: 'A sofa that fits the room sticks in the lift or at the turn of the stairs.',
-    decAr: 'الطريق يُمشى خطوةً خطوة بهامش ٢ سم من كل جانب، وأسوأ خطوة تقرّر، وما لم يُقَس يبقى «لم يُفحص».',
-    decEn: 'The way in is walked step by step with a 2 cm margin a side; the worst step decides, and an unmeasured one stays unchecked.',
+    decAr: 'نفحص الطريق خطوةً خطوة بهامش ٢ سم من كل جانب، وأسوأ خطوة هي التي تقرّر. وما لم يُقَس يبقى «لم يُفحص».',
+    decEn: 'The way in is checked one step at a time, with a 2 cm margin on each side. The worst step decides. An unmeasured step stays marked unchecked.',
   },
   {
     file: 'OrphanGridSortTest.php', project: 'lamma',
-    ar: 'شبكة الأيتام تُفرز على الفهرس، لا بـ filesort',
-    en: 'The orphan grid sorts on the index, never with a filesort',
+    ar: 'شبكة الأيتام تُفرز بالفهرس دون filesort',
+    en: 'The orphan grid sorts using the index, with no filesort',
     probAr: 'الصفحة التي تُظهر الأقلّ كفالةً كانت تبطؤ كلّما زاد عدد الأيتام.',
     probEn: 'The page that finds the least-funded children slowed down as more were added.',
-    decAr: 'اتجاها الفرز وُحِّدا ليقرأ المحرّك الفهرس عكسياً، ويخدمه فهرس على (status, funded_percent, id).',
-    decEn: 'Both sort directions were made the same so the engine reads the index backwards, served by an index on (status, funded_percent, id).',
+    decAr: 'وحّدتُ اتجاهَي الفرز حتى يقرأ المحرّك الفهرس بالعكس. والفهرس على (status, funded_percent, id).',
+    decEn: 'I made both sort directions the same, so the engine can read the index backwards. The index is on (status, funded_percent, id).',
   },
 ];
 
@@ -186,23 +186,23 @@ export const HERO_TESTS = [
 // something a project in projects.js actually does — see the note on each.
 export const PROCESS = {
   ar: [
-    { h: 'العربية من أول سطر', b: 'الاتجاه مبني في التخطيط، لا معكوس في النهاية. الأرقام والأيقونات والفلاتر لا تخرج عن مكانها.' },
-    { h: 'القواعد في طبقة البيانات', b: 'الصلاحيات والمخزون والتزامن تُحسم في قاعدة البيانات داخل المعاملة نفسها، لا بإخفاء زرّ في الواجهة.' },
-    { h: 'اختبار لكل قاعدة تهمّ', b: 'ما لا يفحصه اختبار سينكسر بعد أول تعديل يكتبه أحد بعدي. حتى قواعد نظام التصميم مكتوبة كاختبارات.' },
+    { h: 'العربية من أول سطر', b: 'الاتجاه جزء من التخطيط منذ البداية، ولا أعكسه في آخر المشروع. الأرقام والأيقونات والفلاتر تبقى في مكانها الصحيح.' },
+    { h: 'القواعد في طبقة البيانات', b: 'الصلاحيات والمخزون والتزامن أعالجها في قاعدة البيانات، داخل المعاملة نفسها. إخفاء زرّ في الواجهة لا يكفي.' },
+    { h: 'اختبار لكل قاعدة تهمّ', b: 'ما لا يفحصه اختبار ينكسر عند أول تعديل يجريه غيري. حتى قواعد نظام التصميم أكتبها كاختبارات.' },
     // Lamma: date_of_birth not age. Booking: availability computed not stored.
-    { h: 'الحقيقة تُخزَّن، والمشتقّ يُحسب', b: 'تاريخ الميلاد لا العمر، والأوقات المتاحة تُولَّد من القواعد لا تُكتب في جدول. الرقم الذي يُحفظ مرّتين سيختلف يوماً ما.' },
+    { h: 'أخزّن الحقائق وأحسب الباقي', b: 'أخزّن تاريخ الميلاد وأحسب العمر منه. والأوقات المتاحة تُولَّد من القواعد ولا تُحفظ في جدول. فالرقم المحفوظ في مكانين سيختلف يوماً ما.' },
     // Diwan: order lines survive catalogue. Kafala: approved records reversed, never edited.
-    { h: 'السجلّ لا يُمحى', b: 'سطر الطلب يبقى بعد حذف المنتج، والقيد المعتمَد لا يُعدَّل بل يُعكَس بقيد مضاد. ما حدث فعلاً يجب أن يبقى قابلاً للقراءة.' },
+    { h: 'السجلّ لا يُمحى', b: 'سطر الطلب يبقى بعد حذف المنتج. والقيد المعتمَد لا يُعدَّل، وإنما يُعكَس بقيد مضاد. ويمكن دائماً الرجوع إلى ما حدث فعلاً.' },
     // Takharruj: server-side tables. Kafala: idempotency key on payments.
-    { h: 'يعمل عند ٥٠٠ سجل كما عند ٥٠٠٠', b: 'الترقيم والفرز والبحث في قاعدة البيانات لا في المتصفح، والطلب المكرّر يُرفض بالمحرّك نفسه لا بانضباط في الكود.' },
+    { h: 'يعمل عند ٥٠٠ سجل كما عند ٥٠٠٠', b: 'الترقيم والفرز والبحث تتمّ في قاعدة البيانات وليس في المتصفح. والطلب المكرّر يرفضه المحرّك نفسه، فلا يعتمد الأمر على حرص من يكتب الكود.' },
   ],
   en: [
-    { h: 'Arabic from the first line', b: 'Direction is built into the layout, not mirrored at the end. Numbers, icons and filters stay where they belong.' },
-    { h: 'Rules live in the data layer', b: 'Permissions, stock and concurrency are settled in the database inside the same transaction, not by hiding a button in the interface.' },
-    { h: 'A test for every rule that matters', b: 'Anything no test checks will break after the first edit somebody writes after me. Even the design-system rules are written as tests.' },
-    { h: 'Store the fact, derive the rest', b: 'A date of birth rather than an age; free slots generated from rules rather than written into a table. A number saved twice will disagree one day.' },
-    { h: 'History is never deleted', b: 'An order line outlives the product; an approved entry is reversed with a counter-entry, never edited. What actually happened must stay readable.' },
-    { h: 'Works at 500 rows like at 5,000', b: 'Pagination, sorting and search happen in the database, not the browser, and a duplicate request is rejected by the engine, not by code discipline.' },
+    { h: 'Arabic from the first line', b: 'Direction is part of the layout from the start. I don’t flip it at the end. Numbers, icons and filters stay where they should.' },
+    { h: 'Rules go in the data layer', b: 'I handle permissions, stock and concurrency in the database, inside the same transaction. Hiding a button in the interface isn’t enough.' },
+    { h: 'A test for every rule that matters', b: 'If no test checks something, it breaks the first time someone else edits the code. I write even the design-system rules as tests.' },
+    { h: 'Store facts, calculate the rest', b: 'I store the date of birth and work out the age from it. Free slots are generated from the rules and aren’t kept in a table. A number saved in two places will disagree one day.' },
+    { h: 'History is never deleted', b: 'An order line stays after the product is deleted. An approved entry is never edited. It’s reversed with a counter-entry. You can always go back to what actually happened.' },
+    { h: 'Works at 500 rows like at 5,000', b: 'Pagination, sorting and search run in the database, not the browser. A duplicate request is refused by the engine itself, so it doesn’t depend on the code being careful.' },
   ],
 };
 

@@ -16,58 +16,58 @@ export const PROJECTS = [
     ar: {
       name: 'ديوان',
       kind: 'متجر أثاث عربي للسوق السعودي',
-      tagline: 'يقيس الزبون غرفته وطريقها مرّة، فتُجيبه كل قطعة: هل تتّسع، وهل تصل؟',
+      tagline: 'يقيس الزبون غرفته والطريق إليها مرّة واحدة، وبعدها تخبره كل قطعة هل تتّسع وهل تصل.',
       summary:
-        'أكثر فئة يفشل فيها الشراء أونلاين هي الأثاث، والسبب بسيط: الكنبة عرضها ٢٤٠ سم والزبون لا يعرف هل ٢٤٠ مناسبة أم لا، فتصل القطعة ولا تدخل من الباب. ديوان ينقل هذا السؤال إلى الواجهة: الزبون يحفظ غرفته بعرضها وطولها، وطريقها من باب البيت إلى المصعد أو الدرج إلى درج الفيلا الداخلي، ومن تلك اللحظة تقول له كل قطعة هل تتّسع لغرفته وهل تصل إليها، ولماذا. وهو مبني للسوق السعودي: أسعار بالريال شاملة ضريبة القيمة المضافة، وفاتورة ضريبية مبسّطة برمز ZATCA، وتوصيل حسب المدينة بموعد يُحجز، وإرجاع يُسجَّل سببه. ولوحة التحكم مفتوحة للتجربة بحساب عرض يرى كل شيء ولا يغيّر شيئاً.',
+        'الأثاث أكثر ما يفشل شراؤه أونلاين، والسبب بسيط. الكنبة عرضها ٢٤٠ سم، والزبون لا يعرف هل ٢٤٠ تناسبه، فتصل القطعة ولا تدخل من الباب. ديوان يجيب عن هذا السؤال في واجهة المتجر. يحفظ الزبون غرفته بعرضها وطولها، ويحفظ الطريق إليها: باب البيت، ثم المصعد أو الدرج، ثم درج الفيلا الداخلي. بعدها تقول له كل قطعة هل تتّسع لغرفته وهل تصل إليها، ولماذا. المتجر مبني للسوق السعودي: الأسعار بالريال وشاملة ضريبة القيمة المضافة، والفاتورة ضريبية مبسّطة برمز ZATCA، والتوصيل حسب المدينة بموعد يحجزه الزبون، ويُسجَّل سبب كل إرجاع. ويمكنك تجربة لوحة التحكم بحساب عرض يرى كل شيء ولا يستطيع تغيير شيء.',
       points: [
         {
-          h: 'حكم «هل تتّسع؟» حسابٌ بقواعد، لا تلميح',
-          b: 'القطعة يجب أن تتّسع لأطول جدار، وألّا تأخذ أكثر من ٦٠٪ من الأرضية، وأن يكون أحد أوجهها أقل من ٨٠ سم لتمرّ من الباب. وحين تُكسر أكثر من قاعدة يُقال للزبون أسوأها لا أوّلها. غرفة بلا قياسات جوابها مختلف عن منتج بلا أبعاد، والواجهة تفرّق بينهما.',
+          h: 'كيف يُحسب «هل تتّسع؟»',
+          b: 'يجب أن تتّسع القطعة لأطول جدار، وألّا تأخذ أكثر من ٦٠٪ من الأرضية، وأن يكون أحد أوجهها أقل من ٨٠ سم حتى تمرّ من الباب. إذا خالفت أكثر من قاعدة، يرى الزبون أسوأها، وليس أوّل ما فُحص. والغرفة التي لا قياسات لها حالة تختلف عن المنتج الذي لا أبعاد له، والواجهة تفرّق بينهما.',
         },
         {
-          h: 'طريق القطعة لبيتك يُمشى خطوةً خطوة',
-          b: 'الباب، ثم المصعد ببابه وعربته، أو الدرج ومنعطفه، ثم درج الفيلا الداخلي. والقطعة تُحمل بالمقاس الذي تصل به: مركّبة أو مفكّكة أو في صناديق. والحساب يميل إلى «لن تمر»: هامش ٢ سم من كل جانب، وأسوأ خطوة هي التي تقرّر وتُسمّى، وخطوة لم تُقَس تبقى «لم تُفحص» لا «تمر». وحين يرفضها المصعد وتمرّ من البلكونة يقول: بالرافعة، لا «لا».',
+          h: 'فحص الطريق إلى البيت خطوة بخطوة',
+          b: 'يبدأ الفحص بباب البيت، ثم المصعد ببابه وعربته، أو الدرج ومنعطفه، ثم درج الفيلا الداخلي. وتُقاس القطعة بالشكل الذي تصل به: مركّبة أو مفكّكة أو في صناديق. والحساب يميل إلى «لن تمر». هناك هامش ٢ سم من كل جانب، وأسوأ خطوة هي التي تحدّد النتيجة ويُذكر اسمها. والخطوة التي لم تُقَس تظهر «لم تُفحص»، ولا تُحسب أنها تمر. وإذا لم تدخل القطعة المصعد ومرّت من البلكونة، يكون الجواب: بالرافعة.',
         },
         {
-          h: 'جاهز للسوق السعودي دون ادّعاء',
-          b: 'الأسعار شاملة ضريبة القيمة المضافة ١٥٪، والضريبة تُستخرج منها حتى الهللة، وكل طلب يحفظ النسبة التي بيع بها. والفاتورة لا تُسمّى «ضريبية مبسّطة» برمز ZATCA إلا حين يكون للمتجر رقم ضريبي وتتمّ البيعة، وقبل ذلك إيصال يقول السبب. ورسوم التوصيل ومدّة الإرجاع وأيام التوصيل يحدّدها المتجر من لوحته، وما لم يحدّده تقول الواجهة إنه يُتّفق عليه عند التواصل.',
+          h: 'الضريبة والفواتير والتوصيل في السعودية',
+          b: 'الأسعار شاملة ضريبة القيمة المضافة ١٥٪، والضريبة تُستخرج منها بدقّة الهللة، ويحفظ كل طلب النسبة التي بيع بها. ولا تحمل الفاتورة اسم «فاتورة ضريبية مبسّطة» ورمز ZATCA إلا إذا كان للمتجر رقم ضريبي واكتملت البيعة. قبل ذلك يصدر إيصال يذكر السبب. رسوم التوصيل ومدّة الإرجاع وأيام التوصيل يحدّدها المتجر من لوحته، وما لم يحدّده تقول الواجهة إنه يُتّفق عليه عند التواصل.',
         },
         {
-          h: 'المخزون يُحسم في قاعدة البيانات لا في PHP',
-          b: 'الشراء يقفل صف المنتج بـ lockForUpdate داخل المعاملة نفسها التي تكتب الطلب، فلا يفوز اثنان بآخر قطعة. وسلّة فيها سطر غير متوفّر تفشل كاملةً: لا يُخصم شيء ولا يبقى طلب ناقص. وإلغاء الطلب يعيد المخزون مرّة واحدة مهما حُفظ الطلب بعدها.',
+          h: 'المخزون يُحسم في قاعدة البيانات',
+          b: 'القرار لا يُترك لكود PHP. عند الشراء يُقفل صف المنتج بـ lockForUpdate داخل المعاملة نفسها التي تكتب الطلب، فلا يستطيع اثنان شراء آخر قطعة معاً. وإذا كان في السلة سطر غير متوفّر يفشل الطلب كله، فلا يُخصم شيء ولا يبقى طلب ناقص. وإلغاء الطلب يعيد المخزون مرّة واحدة فقط، مهما حُفظ الطلب بعدها.',
         },
         {
-          h: 'مساعد يجيب من الكتالوج الحقيقي، لا من خياله',
-          b: '«اسأل ديوان» مبنيّ على Claude: يبحث في الكتالوج بأداتين للقراءة فقط، ويقترح حتى أربع قطع، ولا يَعرض منها إلا ما أعادته الأدوات فعلاً، فلا يخترع قطعة ولا سعراً، ويعرف هل تتّسع القطعة لغرفة الزائر وهل تصل إليها. وفي لوحة التحكم يكتب Claude مسودّة وصف المنتج بالعربية والإنجليزية من بياناته وصورته، مقيّداً بما سُجّل فقط. والميزتان تحرسهما اختبارات.',
+          h: 'مساعد يجيب من الكتالوج الحقيقي',
+          b: '«اسأل ديوان» مبنيّ على Claude. يبحث في الكتالوج بأداتين للقراءة فقط، ويقترح حتى أربع قطع، ولا يعرض إلا ما أعادته الأدوات فعلاً، فلا يمكنه أن يخترع قطعة أو سعراً. ويعرف أيضاً هل تتّسع القطعة لغرفة الزائر وهل تصل إليها. وفي لوحة التحكم يكتب Claude مسودّة لوصف المنتج بالعربية والإنجليزية من بياناته وصورته، ويلتزم بما سُجّل عنه فقط. وعلى الميزتين اختبارات.',
         },
       ],
     },
     en: {
       name: 'Diwan',
       kind: 'Arabic-first furniture store for the Saudi market',
-      tagline: 'The customer measures the room and the way in once, and every piece answers: does it fit, and will it get there?',
+      tagline: 'The customer measures the room and the way in once. After that, every piece says whether it fits and whether it’ll get there.',
       summary:
-        'Furniture is where online shopping fails most often, and the reason is dull: a sofa is 240 cm wide and the buyer has no idea whether 240 cm is fine, so the piece arrives and does not clear the door. Diwan moves that question to the front. A customer saves the room with its width and length, and the way to it — the front door, the lift or the stairs, a villa’s own stairs inside — and from then on every piece says whether it fits the room and whether it gets there, and why. It is built for the Saudi market: prices in riyals including VAT, a simplified tax invoice with its ZATCA QR code, delivery by city with a booked day, and returns that record their reason. The admin panel is open to try, through a demo account that sees everything and changes nothing.',
+        'Furniture is where online shopping fails most often, and the reason is simple. A sofa is 240 cm wide, the buyer can’t tell whether 240 cm will work, and the piece arrives and won’t go through the door. Diwan answers that question in the storefront. The customer saves the room’s width and length, and the way to it: the front door, the lift or the stairs, then a villa’s inner stairs. From then on every piece says whether it fits the room and whether it can get there, and why. The store is built for the Saudi market. Prices are in riyals and include VAT, invoices are simplified tax invoices with a ZATCA QR code, delivery is by city on a booked day, and every return records its reason. You can try the admin panel with a demo account that sees everything and can’t change anything.',
       points: [
         {
-          h: 'The fit verdict is arithmetic with a rule set, not a hint',
-          b: 'A piece has to fit the longest wall, take no more than 60% of the floor, and have at least one face under 80 cm so it clears a doorway. When more than one rule is broken the customer is told the worst one, not the first checked. A room with no measurements and a product with no dimensions are different answers, and the interface says so.',
+          h: 'How the fit check works',
+          b: 'A piece has to fit the longest wall, take up no more than 60% of the floor, and have at least one side under 80 cm so it gets through a doorway. If it breaks more than one rule, the customer sees the worst one, not the first one checked. A room with no measurements and a product with no dimensions are different cases, and the interface tells them apart.',
         },
         {
-          h: 'The way in is walked, step by step',
-          b: 'The front door, then the lift’s door and car, or the stairs and their turn, then a villa’s inner stairs. A piece is carried at the size it arrives: assembled, with parts off, or in boxes. The check errs towards “it will not go”: a 2 cm margin a side, the worst step decides and is named, and a step nobody measured stays unchecked rather than passed. When the lift refuses a piece but the balcony clears it, it says: by hoist, not no.',
+          h: 'Checking the way in, step by step',
+          b: 'It starts at the front door, then the lift’s door and car, or the stairs and their turn, then a villa’s inner stairs. A piece is checked at the size it’s delivered in: assembled, with parts off, or in boxes. The check leans towards “it won’t go”. There’s a 2 cm margin on each side, and the worst step decides the result and is named. A step nobody measured shows as unchecked and doesn’t count as a pass. If a piece won’t fit the lift but clears the balcony, the answer is: by hoist.',
         },
         {
-          h: 'Ready for Saudi Arabia, without pretending',
-          b: 'Prices include 15% VAT, the tax is found inside them to the halala, and each order keeps the rate it was sold under. An invoice is called a simplified tax invoice, with its ZATCA QR code, only once the shop has a VAT number and the sale has happened; until then it is a receipt that says why. Delivery fees, the return period and delivery days are the shop’s to set from its panel, and until they are set the storefront says they are agreed on contact.',
+          h: 'VAT, invoices and delivery in Saudi Arabia',
+          b: 'Prices include 15% VAT. The tax is worked out from the price to the halala, and each order keeps the rate it was sold at. An invoice is only called a simplified tax invoice, with its ZATCA QR code, once the shop has a VAT number and the sale is complete. Before that, it’s a receipt that says why. The shop sets delivery fees, the return period and delivery days from its panel. Anything it hasn’t set, the storefront says will be agreed when you get in touch.',
         },
         {
-          h: 'Stock is decided in the database, not in PHP',
-          b: 'Checkout locks the product row with lockForUpdate inside the transaction that writes the order, so two customers reaching for the last piece cannot both succeed. A cart with one unavailable line fails whole. Cancelling returns the stock exactly once.',
+          h: 'Stock is settled in the database',
+          b: 'PHP code doesn’t make the call. At checkout the product row is locked with lockForUpdate inside the same transaction that writes the order, so two customers can’t both get the last piece. If one line in the cart is unavailable, the whole order fails: nothing is deducted and no half-order is left. Cancelling puts the stock back exactly once, however often the order is saved afterwards.',
         },
         {
           h: 'An assistant that answers from the real catalogue',
-          b: '“Ask Diwan” is built on Claude: it searches the catalogue through two read-only tools, suggests up to four pieces and shows only pieces those tools actually returned, so it cannot invent a product or a price; it knows whether a piece fits the visitor’s room and whether it gets there. In the admin, Claude drafts a product’s description in Arabic and English from its facts and photograph, held to what was recorded. Both are covered by tests.',
+          b: '“Ask Diwan” is built on Claude. It searches the catalogue with two read-only tools, suggests up to four pieces, and only shows pieces those tools actually returned, so it can’t make up a product or a price. It also knows whether a piece fits the visitor’s room and whether it can get there. In the admin panel, Claude drafts a product description in Arabic and English from the product’s details and photo, and sticks to what was recorded. Both features have tests.',
         },
       ],
     },
@@ -85,50 +85,50 @@ export const PROJECTS = [
     ar: {
       name: 'وعدة',
       kind: 'منصة حجز مواعيد للمنشآت الخدمية',
-      tagline: 'العميل يحجز من جواله بلا حساب، والموعد المحجوز لا يبقى فارغاً.',
+      tagline: 'العميل يحجز من جواله دون حساب، والموعد المحجوز لا يبقى فارغاً.',
       summary:
-        'منصة حجز عربية للعيادات والصالونات ومراكز التدريب والخدمات المنزلية والمطاعم والملاعب. لكل منشأة صفحة حجز باسمها، والعميل يحجز برقم جواله دون إنشاء حساب، والمنشأة تدير يومها من لوحة واحدة. والخسارة الحقيقية لهذه المنشآت ليست قلّة الحجز بل الغياب، فمساعد الحضور يذكّر العميل ويطلب تأكيده ويعرض الموعد الملغى على قائمة الانتظار. مبنية كمنتج يعمل لا كواجهة عرض: الأوقات والتعارض والأسعار وساعات العمل تُحسب بقواعد حقيقية، ويفرضها الخادم، وتغطيها اختبارات.',
+        'منصة حجز عربية للعيادات والصالونات ومراكز التدريب والخدمات المنزلية والمطاعم والملاعب. لكل منشأة صفحة حجز باسمها. العميل يحجز برقم جواله دون أن ينشئ حساباً، والمنشأة تدير يومها من لوحة واحدة. ما يكلّف هذه المنشآت فعلاً هو غياب العملاء أكثر من قلّة الحجوزات. لذلك يذكّر مساعد الحضور العميل ويطلب منه التأكيد، ويعرض الموعد الملغى على قائمة الانتظار. والمنصة تعمل كمنتج حقيقي: الأوقات والتعارض والأسعار وساعات العمل تُحسب بقواعد حقيقية، ويفرضها الخادم، وعليها اختبارات.',
       points: [
         {
-          h: 'الأوقات تُحسب، والقفل داخل المعاملة',
-          b: 'الأوقات الحرّة تُولَّد من مدّة الخدمة وفاصلها، والمختص أو المكان المحجوز، ونافذة يوم العمل التي قد تعبر منتصف الليل، والفترات الخاصة وأوقات الصلاة. والـ API يقفل صف المورد ويفحص التداخل داخل المعاملة التي تكتب الحجز، فمن مشغّلَين يؤكّدان الموعد نفسه في الثانية نفسها يخسر الثاني دائماً، واختبار بجلستين حقيقيتين يثبت ذلك.',
+          h: 'كيف تُحسب الأوقات ويُمنع التعارض',
+          b: 'تعتمد الأوقات الحرّة على مدّة الخدمة وفاصلها، والمختص أو المكان المحجوز، ونافذة يوم العمل (وقد تعبر منتصف الليل)، والفترات الخاصة، وأوقات الصلاة. وعند الحجز يقفل الـ API صف المورد ويفحص التداخل داخل المعاملة التي تكتب الحجز. فإذا أكّد مشغّلان الموعد نفسه في الثانية نفسها، يخسر الثاني دائماً. وهناك اختبار بجلستين حقيقيتين يثبت ذلك.',
         },
         {
-          h: 'مساعد الحضور يعمل على الغياب مباشرة',
-          b: 'تذكير يطلب الرد بـ ١ للتأكيد أو ٢ للإلغاء أو ٣ للتأجيل، وتقدير لاحتمال الغياب من سجل العميل نفسه مشروح بكلام واضح، وصندوق يتولّى فيه الفريق الردود التي لم يفهمها، وعرض الموعد الملغى على قائمة الانتظار. والردود الحرّة مثل «خليها بكرة بعد المغرب» يقرؤها نموذج لغوي إن وُجد وقوائم كلمات إن لم يوجد، ولا يصل النموذجَ اسمُ العميل ولا جواله.',
+          h: 'مساعد الحضور يتعامل مع الغياب',
+          b: 'يصل العميلَ تذكير يطلب منه الرد بـ ١ للتأكيد أو ٢ للإلغاء أو ٣ للتأجيل. ويقدّر المساعد احتمال غيابه من سجلّه هو، ويشرح التقدير بكلام واضح. والردود التي لم يفهمها تذهب إلى صندوق يتولّاه الفريق، والموعد الملغى يُعرض على قائمة الانتظار. أما الردود الحرّة مثل «خليها بكرة بعد المغرب» فيقرؤها نموذج لغوي إن كان مُعدّاً، وإلا فقوائم كلمات. ولا يصل إلى النموذج اسم العميل ولا جواله.',
         },
         {
-          h: 'بلا حساب، والجوال يُثبَت على الخادم',
-          b: 'الجوال هو هوية العميل، فرمز التحقق يصدره الخادم ويفحصه هو: خمس محاولات خلال عشر دقائق، ثم رمز يثبت ذلك الرقم لتلك المنشأة تسعين يوماً، فيحجز العائد من الجهاز نفسه بلا رمز. وصفحة إدارة الحجز لا تُفتح إلا برابط سرّي عشوائي يُخزَّن مجزّأً، أو بالرقم كاملاً مع إثباته.',
+          h: 'بلا حساب، والتحقق من الجوال على الخادم',
+          b: 'رقم الجوال هو هوية العميل، لذلك يصدر الخادم رمز التحقق ويفحصه بنفسه. للعميل خمس محاولات خلال عشر دقائق. ثم يحصل على رمز يثبت هذا الرقم لهذه المنشأة تسعين يوماً، فإذا عاد من الجهاز نفسه حجز دون رمز. وصفحة إدارة الحجز تُفتح برابط سرّي عشوائي يُخزَّن مجزّأً، أو برقم الجوال كاملاً مع إثباته.',
         },
         {
           h: 'مبنية للمنطقة',
-          b: 'دوام يبدأ ١٦:٠٠ وينتهي ٠٢:٠٠ فيكون موعد الواحدة ليلاً من مساء اليوم السابق، وساعات رمضان بتقويم أم القرى، وحجب أوقات الصلاة تلقائياً لعشرين مدينة، وفلتر للمختصات والمختصين. وصفحات العميل تحسب على ساعة المنشأة لا ساعة جهاز الزائر.',
+          b: 'قد يبدأ الدوام ١٦:٠٠ وينتهي ٠٢:٠٠، فيُحسب موعد الواحدة ليلاً من مساء اليوم السابق. ساعات رمضان تتبع تقويم أم القرى، وأوقات الصلاة تُحجب تلقائياً لعشرين مدينة، وهناك فلتر للمختصات والمختصين. وصفحات العميل تعمل على ساعة المنشأة، وليس على ساعة جهاز الزائر.',
         },
       ],
     },
     en: {
       name: 'Waeda',
       kind: 'Appointment booking for service businesses',
-      tagline: 'Customers book from their phone without an account, and a booked time does not go empty.',
+      tagline: 'Customers book from their phone without an account, and booked slots don’t sit empty.',
       summary:
-        'An Arabic-first booking platform for clinics, salons, training centres, home services, restaurants and courts. Each business gets its own booking page, customers book with their phone number and no account, and the business runs its day from one console. What actually costs these businesses is not too few bookings but no-shows, so an appointment guard reminds the customer, asks them to confirm, and offers a cancelled slot to the waitlist. Built as a working product rather than a mockup: availability, conflicts, pricing and opening hours are computed by real rules, enforced on the server and covered by tests.',
+        'An Arabic-first booking platform for clinics, salons, training centres, home services, restaurants and courts. Each business gets its own booking page. Customers book with their phone number and don’t need an account, and the business runs its day from one console. No-shows cost these businesses more than a lack of bookings does. So an appointment guard reminds the customer, asks them to confirm, and offers a cancelled slot to the waitlist. It’s a working product: availability, conflicts, pricing and opening hours are calculated from real rules, enforced on the server and covered by tests.',
       points: [
         {
-          h: 'Times are computed, and the lock sits in the transaction',
-          b: 'Free times are generated from the service length and buffer, the person or place booked, a business-day window that may cross midnight, special periods and prayer pauses. The API locks the resource row and tests for an overlap inside the transaction that writes the booking, so of two operators confirming the same slot in the same second the second one always loses, and a test with two live connections proves it.',
+          h: 'How free times are found and clashes blocked',
+          b: 'Free times come from the service length and its buffer, the person or place being booked, the business-day window (which can cross midnight), special periods and prayer pauses. When a booking is written, the API locks the resource row and checks for overlaps inside the same transaction. If two operators confirm the same slot in the same second, the second one always loses. A test with two live connections proves it.',
         },
         {
-          h: 'An appointment guard that works on no-shows',
-          b: 'A reminder that takes 1 to confirm, 2 to cancel or 3 to move; a no-show risk drawn from the customer’s own history and explained in plain words; an inbox where the team answers what it could not read; and a cancelled slot offered to the waitlist. Free-form replies such as «خليها بكرة بعد المغرب» are read by a language model when one is configured and by word lists otherwise, and the model never sees the customer’s name or phone.',
+          h: 'An appointment guard for no-shows',
+          b: 'The customer gets a reminder: reply 1 to confirm, 2 to cancel or 3 to move. The guard estimates the no-show risk from that customer’s own history and explains it in plain words. Replies it can’t read go to an inbox for the team, and a cancelled slot is offered to the waitlist. Free-form replies like «خليها بكرة بعد المغرب» are read by a language model if one is configured, and by word lists if not. The model never sees the customer’s name or phone.',
         },
         {
-          h: 'No account, and the phone is proven on the server',
-          b: 'The phone is the customer’s identity, so the server issues and checks the code: five attempts within ten minutes, then a token that proves that number to that business for 90 days, so a returning guest on the same device books without a code. The manage page opens only with a random secret link stored hashed, or the whole phone number together with its proof.',
+          h: 'No account, and the phone is verified on the server',
+          b: 'The phone number is the customer’s identity, so the server issues the code and checks it itself. There are five attempts within ten minutes. Then a token proves that number to that business for 90 days, so a returning guest on the same device can book without a code. The manage page only opens with a random secret link, stored hashed, or with the full phone number plus its proof.',
         },
         {
           h: 'Built for the region',
-          b: 'A day can open at 16:00 and close at 02:00, so the 01:00 booking belongs to the evening before; Ramadan hours dated by the Umm al-Qura calendar; prayer pauses computed for 20 cities; a filter for female or male specialists. And the guest pages run on the business’s clock, not the visitor’s device.',
+          b: 'A day can open at 16:00 and close at 02:00, so a 01:00 booking belongs to the evening before. Ramadan hours follow the Umm al-Qura calendar, prayer pauses are worked out for 20 cities, and there’s a filter for female or male specialists. Guest pages run on the business’s clock, not the visitor’s device.',
         },
       ],
     },
@@ -151,50 +151,50 @@ export const PROJECTS = [
     ar: {
       name: 'بيدر',
       kind: 'منصة ربحية للتجّار الإلكترونيين في الخليج',
-      tagline: 'متجرك يخبرك كم بعت. بيدر يخبرك هل ربحت.',
+      tagline: 'متجرك يعرض لك مبيعاتك، وبيدر يحسب كم ربحت منها فعلاً.',
       summary:
-        'تاجر سلة أو زد يرى مبيعاته في لوحة متجره، لكن ما يقرّر ربحه يقع خارجها: رسوم الدفع وعمولة المنصة والشحن، والإيجار والرواتب، والنقد الذي سيبقى معه، والمنتج الذي سينفد. بيدر يجمع الطلبات من سلة وزد وشوبيفاي وووكومرس وملفات Excel وربط API، ويطرح منها كل تكلفة حتى الربح الحقيقي لكل طلب، ويتوقّع النقد ثلاثة عشر أسبوعاً والمخزون حتى نفاده، ويرسل موجزاً كل صباح. ومساعد «اسأل بيدر» يشرح الأرقام بالعربية ولا يحسب المال بنفسه. لكل دور من أربعة ما يخصّه، وكل شركة معزولة عن غيرها، وللمنتج صفحة عامة وأسعار وباقات يفرضها الخادم.',
+        'تاجر سلة أو زد يرى مبيعاته في لوحة متجره، لكن ما يحدّد ربحه موجود خارجها: رسوم الدفع وعمولة المنصة والشحن، والإيجار والرواتب، والنقد الذي سيبقى معه، والمنتج الذي سينفد. بيدر يجمع الطلبات من سلة وزد وشوبيفاي وووكومرس وملفات Excel وربط API. ثم يطرح منها كل تكلفة ليصل إلى الربح الحقيقي لكل طلب. ويتوقّع النقد لثلاثة عشر أسبوعاً، والمخزون حتى نفاده، ويرسل موجزاً كل صباح. أما مساعده «اسأل بيدر» فيشرح الأرقام بالعربية، لكنه لا يحسب المال بنفسه. لكل دور من الأدوار الأربعة ما يخصّه، وكل شركة معزولة عن غيرها. وللمنتج صفحة عامة، وأسعار وباقات يفرضها الخادم.',
       points: [
         {
           h: 'الربح الحقيقي، طلباً بطلب',
-          b: 'رسوم الدفع لكل طريقة، ومنها التقسيط بتابي وتمارا، وعمولة القناة وتكلفة الشحن، تُثبَّت على الطلب لحظة حدوثها، فيظهر هامش المساهمة بين مجمل الربح وصافيه، وتغيير النسبة غداً لا يعيد كتابة أرقام اليوم. والمبالغ DECIMAL في قاعدة البيانات ونصوص bcmath في PHP، لا أعداد عشرية تقريبية.',
+          b: 'رسوم الدفع لكل طريقة، ومنها التقسيط عبر تابي وتمارا، وعمولة القناة وتكلفة الشحن، كلها تُثبَّت على الطلب لحظة حدوثها. بهذا يظهر هامش المساهمة بين مجمل الربح وصافيه، وإذا تغيّرت النسبة غداً تبقى أرقام اليوم كما هي. المبالغ مخزّنة DECIMAL في قاعدة البيانات، وتُعالَج كنصوص bcmath في PHP، فلا توجد أعداد عشرية تقريبية.',
         },
         {
           h: 'من كل مكان يبيع فيه التاجر',
-          b: 'سلة وزد بتفويض OAuth وأحداث موقَّعة، وشوبيفاي وووكومرس كما تُضبط المتاجر فعلاً، وAPI عام بمفاتيح، واستيراد Excel يقرأ أعمدته بالعربية والإنجليزية. والطلب الواحد لا يُسجَّل مرتين مهما وصل من طرق.',
+          b: 'سلة وزد عبر OAuth وأحداث موقَّعة، وشوبيفاي وووكومرس بالطريقة التي تُضبط بها المتاجر فعلاً. وهناك API عام بمفاتيح، واستيراد Excel يقرأ أسماء الأعمدة بالعربية والإنجليزية. والطلب الواحد يُسجَّل مرّة واحدة فقط، مهما تعدّدت الطرق التي وصل منها.',
         },
         {
-          h: 'ذكاء اصطناعي لا يحسب المال',
-          b: '«اسأل بيدر» على Claude يقرأ الأرقام بأدوات ينفّذها الخادم بصلاحيات من سأل، فلا يرى الموظف تكلفة ولو سأل عنها، ويظهر مصدر كل رقم بجانب الجواب. ولكل باقة عدد أسئلتها في الشهر، وسقف للاستهلاك لا يُتجاوز.',
+          h: 'مساعد ذكي لا يحسب المال بنفسه',
+          b: '«اسأل بيدر» يعمل على Claude، ويقرأ الأرقام عبر أدوات ينفّذها الخادم بصلاحيات من سأل. لذلك لا يرى الموظف التكلفة حتى لو سأل عنها. ويظهر بجانب كل رقم في الجواب مصدره. ولكل باقة عدد محدّد من الأسئلة في الشهر، وسقف للاستهلاك لا يمكن تجاوزه.',
         },
         {
-          h: 'أدوار وشركات بلا تسرّب',
-          b: 'المالك والمدير والمحلّل والموظف قرابة خمسين صلاحية تفحصها السياسات على الخادم، والحقل الممنوع كالتكلفة والهامش يُحذف من الاستجابة نفسها. وكل استعلام مقيّد بالشركة، واختبار يمرّ على كل مسار في النظام ويتحقّق أن شركة لا تجد شيئاً لأخرى.',
+          h: 'كل دور وكل شركة يرى بياناته فقط',
+          b: 'المالك والمدير والمحلّل والموظف تحكمهم قرابة خمسين صلاحية، تفحصها السياسات على الخادم. والحقل الذي لا يحقّ للدور رؤيته، كالتكلفة والهامش، يُحذف من الاستجابة نفسها. وكل استعلام مقيّد بشركته، وهناك اختبار يمرّ على كل مسار في النظام ويتأكّد أن الشركة لا تجد شيئاً يخصّ شركة أخرى.',
         },
       ],
     },
     en: {
       name: 'Baydar',
       kind: 'Profit platform for Gulf online merchants',
-      tagline: 'Your store tells you what you sold. Baydar tells you whether you made money.',
+      tagline: 'Your store shows you what you sold. Baydar works out what you actually made.',
       summary:
-        'A merchant on Salla or Zid sees their sales on the store’s dashboard, but what decides their profit lies outside it: payment fees, the platform’s commission and shipping; rent and salaries; the cash they will have; the product about to run out. Baydar gathers orders from Salla, Zid, Shopify, WooCommerce, Excel files and an API, takes every cost off them to reach the real profit on each order, forecasts cash thirteen weeks ahead and stock until it runs out, and sends a brief every morning. Its assistant, Ask Baydar, explains the figures in Arabic and never does the money arithmetic itself. Each of four roles sees only its own part, every company is walled off from the others, and the product has a public page, prices and plans the server enforces.',
+        'A merchant on Salla or Zid sees their sales on the store’s dashboard, but what decides their profit sits outside it: payment fees, the platform’s commission and shipping, rent and salaries, the cash they’ll have left, and the product that’s about to run out. Baydar pulls in orders from Salla, Zid, Shopify, WooCommerce, Excel files and an API. It takes every cost off them to reach the real profit on each order. It forecasts cash thirteen weeks ahead and stock until it runs out, and sends a brief every morning. Its assistant, Ask Baydar, explains the figures in Arabic but never does the money arithmetic itself. Each of the four roles sees only its own part, and every company is kept apart from the others. The product has a public page, with prices and plans the server enforces.',
       points: [
         {
           h: 'The real profit, order by order',
-          b: 'Payment fees per method, instalments through Tabby and Tamara included, channel commission and the carrier’s charge are fixed on the order as they happen, so contribution margin sits between gross and net profit, and changing a rate tomorrow cannot rewrite today. Amounts are DECIMAL in the database and bcmath strings in PHP, never floats.',
+          b: 'Payment fees for each method, including Tabby and Tamara instalments, plus channel commission and the carrier’s charge, are fixed on the order when they happen. That puts contribution margin between gross and net profit, and if a rate changes tomorrow, today’s figures stay as they are. Amounts are stored as DECIMAL in the database and handled as bcmath strings in PHP. No floats.',
         },
         {
           h: 'From everywhere the merchant sells',
-          b: 'Salla and Zid through OAuth and signed webhooks, Shopify and WooCommerce as real stores are set up, a public API with keys, and an Excel import that reads its columns in Arabic or English. One order is recorded once, however many ways it arrives.',
+          b: 'Salla and Zid connect through OAuth and signed webhooks, and Shopify and WooCommerce the way real stores are actually set up. There’s also a public API with keys, and an Excel import that reads column names in Arabic or English. An order is only recorded once, however many ways it arrives.',
         },
         {
-          h: 'AI that never does the money arithmetic',
-          b: 'Ask Baydar runs on Claude and reads the figures through tools the server executes with the asker’s own permissions, so staff never see a cost even by asking, and every figure in an answer shows its source beside it. Each plan has its questions a month, under a spending ceiling that cannot be passed.',
+          h: 'An AI assistant that doesn’t do the maths',
+          b: 'Ask Baydar runs on Claude. It reads the figures through tools the server runs with the asker’s own permissions, so staff can’t see a cost even if they ask for it. Every figure in an answer shows its source next to it. Each plan has a set number of questions a month, and a spending cap that can’t be exceeded.',
         },
         {
-          h: 'Roles and companies, no leaks',
-          b: 'Owner, manager, analyst and staff are some fifty abilities checked by policies on the server, and a field a role may not see, a cost or a margin, is left out of the response itself. Every query is bound to its company, and a test walks every route in the system to check one company can find nothing of another’s.',
+          h: 'Each role and each company sees only its own data',
+          b: 'Owner, manager, analyst and staff come down to some fifty abilities, checked by policies on the server. A field a role isn’t allowed to see, such as cost or margin, is removed from the response itself. Every query is scoped to its company, and a test goes through every route in the system to check that one company can’t find anything belonging to another.',
         },
       ],
     },
@@ -214,50 +214,50 @@ export const PROJECTS = [
     ar: {
       name: 'تخرُّج',
       kind: 'منصة إدارة مشاريع التخرج',
-      tagline: 'رحلة المشروع من الفكرة حتى الدرجة — لكل دور لوحته، وبالعربية والإنجليزية.',
+      tagline: 'المشروع من الفكرة حتى الدرجة، ولكل دور لوحته بالعربية والإنجليزية.',
       summary:
-        'مشاريع التخرج تُدار عادةً على جداول إكسل وسلاسل بريد وورق، فلا يملك أحد جواباً واحداً على «أي مجموعات بلا مشرف» أو «أي مراحل تأخّرت» أو «متى مناقشة فريقي ومن لجنتها». هذه المنصة تضع ذلك كله في مكان واحد: الطالب يرى فريقه واقفاً عند مرحلته على مسار المشروع، والمشرف يراجع ويقيّم، والإدارة تجدول المناقشات وتتابع الفصل كلّه.',
+        'مشاريع التخرج تُدار عادةً بجداول إكسل ورسائل بريد وأوراق، فلا يجد أحد جواباً واحداً عن أسئلة مثل «أي المجموعات بلا مشرف؟» و«أي المراحل تأخّرت؟» و«متى مناقشة فريقي ومن في لجنتها؟». هذه المنصة تجمع ذلك في مكان واحد. الطالب يرى المرحلة التي وصلها فريقه على مسار المشروع، والمشرف يراجع ويقيّم، والإدارة تجدول المناقشات وتتابع الفصل كله.',
       points: [
         {
           h: 'ثلاثة أدوار، ولكلٍّ مساحته',
-          b: 'حرّاس مصادقة ومجموعات مسارات منفصلة للطالب والمشرف والإدارة، فلا يرى أحد إلا ما يخصّه — ونقاش الفريق الخاص لا يصل المشرف ولا الإدارة. واللوحات الثلاث بالعربية والإنجليزية، واللغة تتبع المستخدم من الموقع حتى اللوحة.',
+          b: 'لكلّ من الطالب والمشرف والإدارة حارس مصادقة ومجموعة مسارات منفصلة، فلا يرى أحد إلا ما يخصّه. ونقاش الفريق الخاص لا يصل إلى المشرف ولا إلى الإدارة. اللوحات الثلاث تعمل بالعربية والإنجليزية، واللغة التي يختارها المستخدم في الموقع تبقى معه في لوحته.',
         },
         {
           h: 'المناقشات بلجانها ومحاضرها',
-          b: 'مخطِّط أسبوعي يقترح لكل مشروع مكتمل موعداً وقاعة، ولجنة من أكثر من ممتحن برئيس، ويرفع قائد الفريق عرضه التقديمي قبل الموعد. وبعدها محضر مناقشة جاهز للطباعة، ودرجة نهائية تجمع درجات اللجنة مع وزن اختياري لدرجة المشرف.',
+          b: 'يقترح مخطِّط أسبوعي موعداً وقاعة لكل مشروع مكتمل. وتتكوّن اللجنة من أكثر من ممتحن ولها رئيس، ويرفع قائد الفريق عرضه التقديمي قبل الموعد. وبعد المناقشة يصدر محضر جاهز للطباعة، ودرجة نهائية تجمع درجات اللجنة، مع وزن اختياري لدرجة المشرف.',
         },
         {
-          h: 'حيّ بلا إعادة تحميل',
-          b: 'الإشعارات وأرقام الشريط الجانبي تتحدّث وحدها، ورسائل النقاش تصل وتُرسل وتُحذف في مكانها. ورفع الملفات بشريط تقدّم يمكن إلغاؤه، وكل حذف أو قرار يسأل بنافذة تأكيد واحدة بدل confirm() المتصفّح.',
+          h: 'تحديث حيّ دون إعادة تحميل',
+          b: 'الإشعارات وأرقام الشريط الجانبي تتحدّث وحدها، ورسائل النقاش تُرسل وتصل وتُحذف دون مغادرة الصفحة. ورفع الملفات يعرض شريط تقدّم يمكن إلغاؤه. وكل حذف أو قرار يطلب التأكيد في نافذة واحدة داخل التطبيق، وليس عبر confirm() الخاص بالمتصفّح.',
         },
         {
           h: 'نسخة عرض تجرَّب بنقرة',
-          b: 'في وضع العرض: أزرار «جرّب كطالب / مشرف / مسؤول» بلا تسجيل، وحماية تمنع ما يخرّب النسخة للزائر التالي، وإعادة البيانات كل ليلة من لقطة محفوظة مع إزاحة التواريخ لتبقى المواعيد قريبة.',
+          b: 'في وضع العرض تجد أزرار «جرّب كطالب / مشرف / مسؤول» دون تسجيل. وهناك حماية تمنع أي تصرّف يخرّب النسخة على الزائر التالي. وتُعاد البيانات كل ليلة من لقطة محفوظة، مع إزاحة التواريخ حتى تبقى المواعيد قريبة.',
         },
       ],
     },
     en: {
       name: 'Takharruj',
       kind: 'Graduation project management platform',
-      tagline: 'A project’s journey from idea to grade — a dashboard per role, in Arabic and English.',
+      tagline: 'A project from first idea to final grade, with a dashboard for each role in Arabic and English.',
       summary:
-        'Graduation projects are usually run on spreadsheets, email threads and paper. Nobody has a single answer to "which groups have no supervisor yet", "which milestones are overdue" or "when is my team’s defense, and who sits on it". This platform puts all of that in one place: students see their team standing at its current step on the project path, supervisors review and grade, and the department schedules defenses and follows the whole term.',
+        'Graduation projects are usually run on spreadsheets, email threads and paper, so nobody has one answer to "which groups have no supervisor yet?", "which milestones are overdue?" or "when is my team’s defense, and who’s on the committee?". This platform keeps all of it in one place. Students see which step their team has reached on the project path, supervisors review and grade, and the department schedules defenses and follows the whole term.',
       points: [
         {
           h: 'Three roles, each with its own space',
-          b: 'Separate auth guards and route groups for student, supervisor and admin, so each sees only their part — and a team’s private chat never reaches the supervisor or the admin. All three dashboards work in Arabic and English, and the language follows the user from the site into the dashboard.',
+          b: 'Students, supervisors and admins each have their own auth guard and route group, so everyone sees only their own part. A team’s private chat never reaches the supervisor or the admin. All three dashboards work in Arabic and English, and the language a user picks on the site carries through to their dashboard.',
         },
         {
           h: 'Defenses with committees and minutes',
-          b: 'A weekly planner suggests a slot and a room for every completed project, committees have several examiners and a chair, and the team leader uploads the presentation beforehand. Afterwards there are printable defense minutes and a final grade combining the committee’s marks with an optional weight for the supervisor’s.',
+          b: 'A weekly planner suggests a slot and a room for each completed project. Each committee has several examiners and a chair, and the team leader uploads the presentation before the defense. Afterwards there are printable defense minutes, and a final grade that combines the committee’s marks, with an optional weight for the supervisor’s.',
         },
         {
-          h: 'Live without a reload',
-          b: 'Notifications and sidebar counts update on their own, and discussion messages arrive, send and delete in place. File uploads show a cancellable progress bar, and every delete or decision asks through one in-app dialog instead of the browser’s confirm().',
+          h: 'Live updates, no reload',
+          b: 'Notifications and sidebar counts update by themselves, and chat messages are sent, received and deleted without leaving the page. File uploads show a progress bar you can cancel. Every delete or decision asks for confirmation in one in-app dialog, not the browser’s confirm().',
         },
         {
           h: 'A demo copy you can try in one click',
-          b: 'In demo mode the sign-in page offers "try as student / supervisor / admin" with no account, a guard blocks anything that would spoil the copy for the next visitor, and the data is restored nightly from a snapshot with dates shifted so deadlines stay current.',
+          b: 'In demo mode the sign-in page offers "try as student / supervisor / admin" with no account. A guard blocks anything that would spoil the copy for the next visitor. Every night the data is restored from a snapshot, with dates shifted so deadlines stay current.',
         },
       ],
     },
@@ -279,50 +279,50 @@ export const PROJECTS = [
     ar: {
       name: 'لمّة',
       kind: 'منصة كفالة أيتام',
-      tagline: 'كل رقم يُنشر مشتقّ من قاعدة البيانات، لا مكتوب في الصفحة.',
+      tagline: 'كل رقم منشور يُحسب من قاعدة البيانات، ولا يُكتب أي رقم في الصفحة يدوياً.',
       summary:
-        'أغلب مواقع التبرّع تطلب منك أن تثق بها. هذه مبنيّة كي لا تحتاج. لا تتبرّع لجهة مجهولة، بل تكفل طفلاً باسمه وقصّته وملفّه الموثَّق، ويصلك تقرير مصوَّر كل ثلاثة أشهر، وتقرأ أرقام الإنفاق نفسها التي يقرؤها أي شخص آخر، محسوبة من قاعدة البيانات. وهذا المبدأ مطبَّق في مخطط قاعدة البيانات لا في نصّ تسويقي.',
+        'أغلب مواقع التبرّع تطلب منك أن تثق بها. هذه المنصة مبنيّة بحيث لا تحتاج إلى ذلك. أنت تكفل طفلاً معروفاً باسمه وقصّته وملفّه الموثَّق، ولا تتبرّع لجهة مجهولة. ويصلك تقرير مصوَّر كل ثلاثة أشهر. وأرقام الإنفاق التي تقرؤها هي نفسها التي يقرؤها أي شخص آخر، وهي محسوبة من قاعدة البيانات. وهذا المبدأ مفروض في مخطط قاعدة البيانات نفسه.',
       points: [
         {
-          h: 'قيد فريد جزئي على محرّك لا يملك واحداً',
-          b: 'الكافل يجب ألّا يكفل الطفل نفسه مرّتين في الوقت نفسه، لكن يجب أن يبقى حرّاً في العودة بعد الإلغاء. القيد الفريد العادي يمنع العودة، وMySQL لا تدعم الفهارس الجزئية، فبُني القيد بعمود مولَّد يخرج فيه الصف الملغى من القيد تلقائياً.',
+          h: 'قيد فريد جزئي في MySQL رغم أنها لا تدعمه',
+          b: 'لا يجوز أن يكفل الكافل الطفل نفسه مرّتين في الوقت نفسه، لكن يجب أن يستطيع العودة بعد الإلغاء. القيد الفريد العادي يمنع هذه العودة، وMySQL لا تدعم الفهارس الجزئية. لذلك بنيت القيد على عمود مولَّد، فيخرج الصف الملغى من القيد تلقائياً.',
         },
         {
           h: 'مفتاح idempotency فريد على المدفوعات',
-          b: 'الكافل يضغط «ادفع» مرّتين، أو بوّابة الدفع تعيد إرسال الويبهوك. الشحن المكرّر صار مستحيلاً بالمحرّك نفسه، لا بانضباط في الكود.',
+          b: 'قد يضغط الكافل «ادفع» مرّتين، وقد تعيد بوّابة الدفع إرسال الويبهوك. في الحالتين يمنع المحرّك نفسه الشحن المكرّر، فلا يعتمد الأمر على انضباط الكود.',
         },
         {
-          h: 'تاريخ الميلاد، لا العمر',
-          b: 'عمود العمر يصير خاطئاً في اليوم التالي لكتابته. التاريخ هو الحقيقة، والعمر يُشتق منه.',
+          h: 'تاريخ الميلاد يُخزَّن، والعمر يُحسب منه',
+          b: 'عمود العمر يصبح خاطئاً في اليوم التالي لكتابته. التاريخ هو الحقيقة الثابتة، والعمر يُشتق منه.',
         },
         {
           h: 'أربع أعين على الصرف',
-          b: 'من سجّل عملية الصرف لا يستطيع اعتمادها بنفسه، والسياسة تفحص ذلك في الكود لا في الواجهة. والمعتمَد لا يُعدَّل، بل يُعكَس بقيد مضاد.',
+          b: 'من سجّل عملية الصرف لا يستطيع اعتمادها بنفسه، والسياسة تفحص ذلك في الكود، فالواجهة وحدها لا تكفي. والعملية المعتمَدة لا تُعدَّل، وإنما تُعكَس بقيد مضاد.',
         },
       ],
     },
     en: {
       name: 'Lamma',
       kind: 'Orphan sponsorship platform',
-      tagline: 'Every published number is derived from the database, not typed into the page.',
+      tagline: 'Every published number is calculated from the database. None is typed into the page by hand.',
       summary:
-        'Most donation sites ask you to trust them. This one is built so you do not have to. You sponsor a named child with a story and a verified file, you receive a photo report every three months, and you can read the same spending figures as anyone else, computed from the database. That principle is enforced in the schema, not written in the marketing copy.',
+        'Most donation sites ask you to trust them. This one is built so you don’t have to. You sponsor a named child, with their story and a verified file. Every three months you get a photo report. The spending figures you read are the same ones anyone else reads, calculated from the database. That principle is enforced in the database schema itself.',
       points: [
         {
-          h: 'A partial unique constraint on an engine that has none',
-          b: 'A sponsor must not sponsor the same child twice at the same time, but must be free to come back after cancelling. MySQL has no partial indexes, so the constraint is built with a generated column, so cancelled rows drop out of the constraint automatically.',
+          h: 'A partial unique constraint in MySQL, which has none',
+          b: 'A sponsor mustn’t sponsor the same child twice at once, but has to be able to come back after cancelling. A plain unique constraint would block that, and MySQL has no partial indexes. So I built the constraint on a generated column, and cancelled rows drop out of it automatically.',
         },
         {
           h: 'idempotency_key is unique on payments',
-          b: 'A sponsor double-clicks "pay", or the gateway retries its webhook. The duplicate charge is made impossible by the engine rather than by code discipline.',
+          b: 'A sponsor might click "pay" twice, or the gateway might retry its webhook. Either way, the database engine itself blocks the duplicate charge, so it doesn’t depend on code discipline.',
         },
         {
-          h: 'date_of_birth, never age',
-          b: 'An age column is wrong the day after you write it. The date is the fact; the age is derived.',
+          h: 'date_of_birth is stored, age is derived',
+          b: 'An age column is wrong the day after you write it. The date is the fact, and the age is worked out from it.',
         },
         {
           h: 'Four eyes on every disbursement',
-          b: 'Whoever recorded a disbursement cannot approve it, and the policy checks that in code, not in the interface. An approved record is never edited; it is reversed with a counter-entry.',
+          b: 'Whoever recorded a disbursement can’t approve it, and a policy checks that in code, because the interface alone isn’t enough. An approved record is never edited. It’s reversed with a counter-entry.',
         },
       ],
     },
@@ -337,7 +337,7 @@ export const PROFILE = {
   },
   location: { ar: 'غزة، فلسطين', en: 'Gaza, Palestine' },
   lede: {
-    ar: 'أبني أنظمة حجز ومتاجر إلكترونية ولوحات تحكم بالعربية والإنجليزية، بـ Laravel وMySQL في الخلفية وVue 3 في الواجهة.',
+    ar: 'أبني أنظمة حجز ومتاجر إلكترونية ولوحات تحكم بالعربية والإنجليزية، بـ Laravel وMySQL في الخلفية وVue 3 في الواجهة.',
     en: 'I build booking systems, online stores and admin dashboards in Arabic and English, with Laravel and MySQL on the back end and Vue 3 on the front.',
   },
   links: {
