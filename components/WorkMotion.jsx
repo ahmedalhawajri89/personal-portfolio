@@ -45,12 +45,6 @@ export default function WorkMotion({ rtl }) {
           const ghost = li.querySelector('.pc-ghost');
           if (!cover || !copy) return;
 
-          // The screen powers on.
-          gsap.fromTo(cover,
-            { clipPath: 'inset(47% 6% 47% 6% round 26px)', rotateX: 16, scale: 0.9, transformPerspective: 1400, transformOrigin: '50% 60%', filter: 'brightness(1.8)' },
-            { clipPath: 'inset(0% 0% 0% 0% round 26px)', rotateX: 0, scale: 1, filter: 'brightness(1)', ease: 'none',
-              scrollTrigger: { trigger: li, start: 'top 92%', end: 'top 38%', scrub: 0.8 } });
-
           // The picture inside drifts slower than the page.
           // The page inside the window scrolls as the reader does: the
           // product reads itself, top to a good way down. The phone stands
@@ -82,7 +76,7 @@ export default function WorkMotion({ rtl }) {
           // The words come from the screen's side, once.
           const cr = cover.getBoundingClientRect(), pr = copy.getBoundingClientRect();
           const from = (cr.left + cr.width / 2 < pr.left + pr.width / 2 ? -1 : 1) * 56;
-          const parts = copy.querySelectorAll('.pc-label, .pc-kind, .pc-q, .pc-stack, .pc-acts');
+          const parts = copy.querySelectorAll('.pc-name, .pc-kind, .pc-q, .pc-stack, .pc-acts');
           gsap.from(parts, {
             x: from, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08,
             scrollTrigger: { trigger: li, start: 'top 62%', once: true },
@@ -96,12 +90,15 @@ export default function WorkMotion({ rtl }) {
             });
           }
 
-          // Leaving the top, it steps back and dims.
-          gsap.to(li, {
-            scale: 0.95, opacity: 0.4, ease: 'none',
-            scrollTrigger: { trigger: li, start: 'bottom 42%', end: 'bottom top', scrub: 0.8 },
-          });
-
+          // As the next file comes up over it, this one steps back into the pile.
+          const next = cards[cards.indexOf(li) + 1];
+          const card = li.querySelector('.pc-card');
+          if (next && card) {
+            gsap.fromTo(card, { scale: 1, '--dim': 0 }, {
+              scale: 0.94, '--dim': 0.1, ease: 'none',
+              scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 25%', scrub: 0.6 },
+            });
+          }
           // The light takes this project's colour while it is the one in view.
           gsap.timeline({
             scrollTrigger: {

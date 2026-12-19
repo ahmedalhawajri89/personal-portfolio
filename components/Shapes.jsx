@@ -14,6 +14,21 @@
    symbol; <Shape name="ok" /> places one. They are decoration: hidden from
    assistive technology. Their motion lives in components/ShapeMotion.jsx. */
 
+// The family drawn flat, the way the rest of the page is: ink outlines, a
+// flat colour, and a printed shadow a few units down and across.
+const O = '#FF5A1F';
+const C = 'var(--card)';
+const EDGE = { stroke: 'var(--ink)', strokeWidth: 4.5, strokeLinejoin: 'round' };
+const LINE = { fill: 'none', stroke: 'var(--ink)', strokeWidth: 6, strokeLinecap: 'round', strokeLinejoin: 'round' };
+function Flat({ d, fill }) {
+  return (
+    <>
+      <path d={d} transform="translate(7 7)" style={{ fill: 'var(--ink)' }} />
+      <path d={d} style={{ fill, ...EDGE }} />
+    </>
+  );
+}
+
 export function ShapeDefs() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
@@ -34,78 +49,58 @@ export function ShapeDefs() {
           </g>
         </symbol>
         <symbol id="sx-key" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)" transform="rotate(-10 80 80)">
-            <rect x="26" y="38" width="108" height="94" rx="22" fill="url(#sx-cS)" />
-            <rect x="28" y="30" width="104" height="88" rx="20" fill="url(#sx-c)" />
-            <path d="M62 62 L48 74 L62 86 M98 62 L112 74 L98 86 M86 58 L74 90" fill="none" stroke="#2A2620" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <g transform="rotate(-8 80 80)">
+            <Flat d="M28 34 h104 v86 h-104 z" fill={C} />
+            <path d="M62 62 L48 76 L62 90 M98 62 L112 76 L98 90 M86 58 L74 94" style={LINE} />
           </g>
         </symbol>
         <symbol id="sx-sel" viewBox="0 0 160 160">
-          <rect x="22" y="28" width="116" height="100" fill="none" stroke="#FF6A1F" strokeWidth="2.5" />
-          <g fill="#FF6A1F"><rect x="16" y="22" width="12" height="12" /><rect x="132" y="22" width="12" height="12" /><rect x="16" y="122" width="12" height="12" /><rect x="132" y="122" width="12" height="12" /></g>
-          <g filter="url(#sx-sh)"><path d="M58 50 L118 84 L90 90 L78 118 Z" fill="url(#sx-o)" stroke="#FFD2B0" strokeWidth="2" strokeLinejoin="round" /></g>
+          <rect x="22" y="28" width="116" height="100" style={{ fill: 'none', stroke: 'var(--ink)', strokeWidth: 3, strokeDasharray: '8 7' }} />
+          <g style={{ fill: 'var(--ink)' }}><rect x="15" y="21" width="14" height="14" /><rect x="131" y="21" width="14" height="14" /><rect x="15" y="121" width="14" height="14" /><rect x="131" y="121" width="14" height="14" /></g>
+          <Flat d="M58 50 L118 84 L90 90 L78 118 Z" fill={O} />
         </symbol>
         <symbol id="sx-ast" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)" transform="translate(80 80)">
-            <rect x="-15" y="-56" width="30" height="112" rx="15" fill="url(#sx-o)" />
-            <rect x="-15" y="-56" width="30" height="112" rx="15" fill="url(#sx-o)" transform="rotate(60)" />
-            <rect x="-15" y="-56" width="30" height="112" rx="15" fill="url(#sx-o)" transform="rotate(-60)" />
-            <circle r="14" fill="#FF8A45" />
+          <g transform="translate(80 80)">
+            {[0, 60, -60].map((r) => <g key={r} transform={`rotate(${r})`}><Flat d="M-13 -54 h26 v108 h-26 z" fill={O} /></g>)}
           </g>
         </symbol>
         <symbol id="sx-ok" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)">
-            <circle cx="80" cy="86" r="54" fill="url(#sx-oS)" />
-            <circle cx="80" cy="78" r="54" fill="url(#sx-o)" />
-            <circle cx="80" cy="78" r="40" fill="none" stroke="rgba(255,225,200,.45)" strokeWidth="2" />
-            <path d="M58 79 L74 95 L104 62" fill="none" stroke="#FFFDF8" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
+          <circle cx="86" cy="86" r="52" style={{ fill: 'var(--ink)' }} />
+          <circle cx="80" cy="80" r="52" style={{ fill: O, ...EDGE }} />
+          <path d="M57 81 L73 97 L104 64" style={{ ...LINE, stroke: '#fff', strokeWidth: 12 }} />
         </symbol>
         <symbol id="sx-layers" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)">
-            <g transform="translate(0 30)"><path d="M80 70 L136 98 L80 126 L24 98 Z" fill="url(#sx-oS)" /><path d="M24 98 L80 126 L80 136 L24 108 Z" fill="#8F2800" /><path d="M136 98 L80 126 L80 136 L136 108 Z" fill="#A83200" /><path d="M80 70 L136 98 L80 126 L24 98 Z" fill="url(#sx-oT)" opacity=".55" /></g>
-            <g><path d="M24 98 L80 126 L80 136 L24 108 Z" fill="#A99D86" /><path d="M136 98 L80 126 L80 136 L136 108 Z" fill="#BFB39C" /><path d="M80 70 L136 98 L80 126 L24 98 Z" fill="url(#sx-c)" /></g>
-            <g transform="translate(0 -30)"><path d="M24 98 L80 126 L80 136 L24 108 Z" fill="#9C2C00" /><path d="M136 98 L80 126 L80 136 L136 108 Z" fill="#B53500" /><path d="M80 70 L136 98 L80 126 L24 98 Z" fill="url(#sx-oT)" /></g>
-          </g>
+          {[[56, O], [28, C], [0, O]].map(([y, f]) => (
+            <g key={y} transform={`translate(0 ${y})`}><Flat d="M80 30 L138 58 L80 86 L22 58 Z" fill={f} /></g>
+          ))}
         </symbol>
         <symbol id="sx-bag" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)">
-            <path d="M58 58 v-10 a22 22 0 0 1 44 0 v10" fill="none" stroke="#E4DCCB" strokeWidth="9" strokeLinecap="round" />
-            <path d="M36 62 h88 l8 74 a8 8 0 0 1 -8 9 h-88 a8 8 0 0 1 -8 -9 z" fill="url(#sx-oS)" />
-            <path d="M36 56 h88 l7 70 a8 8 0 0 1 -8 9 h-86 a8 8 0 0 1 -8 -9 z" fill="url(#sx-o)" />
-            <circle cx="62" cy="74" r="5" fill="#8F2800" /><circle cx="98" cy="74" r="5" fill="#8F2800" />
-          </g>
+          <path d="M58 60 v-12 a22 22 0 0 1 44 0 v12" style={LINE} />
+          <Flat d="M34 58 h92 l8 80 h-108 z" fill={O} />
+          <rect x="56" y="76" width="10" height="10" style={{ fill: 'var(--ink)' }} /><rect x="94" y="76" width="10" height="10" style={{ fill: 'var(--ink)' }} />
         </symbol>
         <symbol id="sx-cal" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)">
-            <rect x="26" y="40" width="108" height="100" rx="18" fill="url(#sx-cS)" />
-            <rect x="26" y="34" width="108" height="98" rx="18" fill="url(#sx-c)" />
-            <path d="M26 52 a18 18 0 0 1 18 -18 h72 a18 18 0 0 1 18 18 v12 h-108z" fill="url(#sx-o)" />
-            <rect x="50" y="22" width="9" height="24" rx="4.5" fill="#8F2800" /><rect x="101" y="22" width="9" height="24" rx="4.5" fill="#8F2800" />
-            <g fill="#D8CFBD"><rect x="42" y="78" width="16" height="14" rx="4" /><rect x="72" y="78" width="16" height="14" rx="4" /><rect x="42" y="102" width="16" height="14" rx="4" /><rect x="102" y="102" width="16" height="14" rx="4" /></g>
-            <rect x="102" y="78" width="16" height="14" rx="4" fill="#FF5A14" /><rect x="72" y="102" width="16" height="14" rx="4" fill="#FF5A14" />
-          </g>
+          <Flat d="M26 36 h108 v100 h-108 z" fill={C} />
+          <path d="M26 36 h108 v26 h-108 z" style={{ fill: O, ...EDGE }} />
+          <path d="M54 22 v24 M106 22 v24" style={LINE} />
+          <g style={{ fill: 'none', ...EDGE, strokeWidth: 3 }}><rect x="42" y="78" width="18" height="14" /><rect x="71" y="78" width="18" height="14" /><rect x="42" y="104" width="18" height="14" /><rect x="100" y="104" width="18" height="14" /></g>
+          <g style={{ fill: O, ...EDGE, strokeWidth: 3 }}><rect x="100" y="78" width="18" height="14" /><rect x="71" y="104" width="18" height="14" /></g>
         </symbol>
         <symbol id="sx-chart" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)">
-            <rect x="24" y="36" width="112" height="104" rx="18" fill="url(#sx-cS)" />
-            <rect x="24" y="30" width="112" height="104" rx="18" fill="url(#sx-c)" />
-            <rect x="42" y="88" width="16" height="30" rx="5" fill="#E8C9A8" /><rect x="66" y="72" width="16" height="46" rx="5" fill="#FFB27A" /><rect x="90" y="80" width="16" height="38" rx="5" fill="#FF8A45" /><rect x="114" y="56" width="12" height="62" rx="5" fill="url(#sx-o)" />
-            <path d="M44 74 L72 58 L96 66 L122 42" fill="none" stroke="#FF5A14" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
+          <Flat d="M24 30 h112 v104 h-112 z" fill={C} />
+          <g style={{ fill: O, ...EDGE, strokeWidth: 3 }}><rect x="42" y="90" width="16" height="30" /><rect x="66" y="74" width="16" height="46" /><rect x="90" y="82" width="16" height="38" /></g>
+          <path d="M44 72 L72 56 L96 64 L120 42" style={LINE} />
         </symbol>
         <symbol id="sx-msg" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)">
-            <path d="M30 40 h100 a16 16 0 0 1 16 16 v46 a16 16 0 0 1 -16 16 h-58 l-24 20 v-20 h-18 a16 16 0 0 1 -16 -16 v-46 a16 16 0 0 1 16 -16z" fill="url(#sx-o)" />
-            <circle cx="56" cy="79" r="7" fill="#FFFDF8" /><circle cx="80" cy="79" r="7" fill="#FFFDF8" /><circle cx="104" cy="79" r="7" fill="#FFFDF8" />
-          </g>
+          <Flat d="M24 38 h112 v66 h-62 l-26 22 v-22 h-24 z" fill={O} />
+          <g style={{ fill: '#fff', ...EDGE, strokeWidth: 3 }}><rect x="50" y="64" width="12" height="12" /><rect x="74" y="64" width="12" height="12" /><rect x="98" y="64" width="12" height="12" /></g>
         </symbol>
         <symbol id="sx-doc" viewBox="0 0 160 160">
-          <g filter="url(#sx-sh)" transform="rotate(6 80 80)">
-            <path d="M42 26 h56 l26 26 v84 a10 10 0 0 1 -10 10 h-72 a10 10 0 0 1 -10 -10 v-100 a10 10 0 0 1 10 -10z" fill="url(#sx-c)" />
-            <path d="M98 26 v20 a6 6 0 0 0 6 6 h20z" fill="#D8CFBD" />
-            <g fill="#D8CFBD"><rect x="48" y="62" width="60" height="7" rx="3.5" /><rect x="48" y="78" width="48" height="7" rx="3.5" /><rect x="48" y="94" width="56" height="7" rx="3.5" /></g>
-            <rect x="48" y="114" width="40" height="16" rx="8" fill="url(#sx-o)" />
+          <g transform="rotate(5 80 80)">
+            <Flat d="M40 24 h58 l26 26 v96 h-84 z" fill={C} />
+            <path d="M98 24 v26 h26" style={{ ...LINE, strokeWidth: 4 }} />
+            <path d="M54 70 h52 M54 86 h40 M54 102 h48" style={{ ...LINE, strokeWidth: 5 }} />
+            <path d="M54 118 h36 v14 h-36 z" style={{ fill: O, ...EDGE, strokeWidth: 3 }} />
           </g>
         </symbol>
       </defs>

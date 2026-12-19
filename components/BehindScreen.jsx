@@ -159,6 +159,8 @@ export default function BehindScreen({ parts, ui, tests, total, passed, outside,
         const says = items.map((x) => x.querySelector('.bs-b'));
         const tabs = Array.from(el.querySelectorAll('.bs-tab'));
         const edge = el.querySelector('.bs-edge');
+        const sheets = Array.from(el.querySelectorAll('.bs-sheet'));
+        const depth = el.querySelector('.bs-at');
         const scenes = make.map((f) => f().pause(0));
 
         gsap.set(heads.slice(1), { yPercent: 116 });
@@ -187,7 +189,15 @@ export default function BehindScreen({ parts, ui, tests, total, passed, outside,
         const land = (i) => {
           if (i === on) return;
           on = i;
+          // The sheets still below move up one place; the path grows a step.
+          sheets.forEach((s) => {
+            const d = Number(s.dataset.k) - i;
+            s.style.setProperty('--d', Math.max(0, d));
+            s.classList.toggle('is-gone', d <= 0);
+          });
+          if (depth) depth.textContent = String(i + 1).padStart(2, '0');
           tabs.forEach((t, k) => {
+            t.classList.toggle('is-past', k < i);
             t.classList.toggle('is-on', k === i);
             if (k === i) t.setAttribute('aria-current', 'step');
             else t.removeAttribute('aria-current');
@@ -250,9 +260,19 @@ export default function BehindScreen({ parts, ui, tests, total, passed, outside,
     <div className="bs" ref={root} style={{ '--n': parts.length }}>
       <div className="bs-stage">
         <div className="bs-grid">
+          {/* The layers still underneath, as sheets behind the window. */}
+          <div className="bs-sheets" aria-hidden="true">
+            {parts.map((p, k) => k > 0 && (
+              <i key={p.h} className="bs-sheet" data-k={k} style={{ '--c': HUES[k], '--d': k }}>
+                <span className="lat">{String(k + 1).padStart(2, '0')}</span>
+              </i>
+            ))}
+          </div>
           <div className="bs-frame">
             <nav className="bs-tabs" aria-label={jumpLabel}>
-              {parts.map((p, k) => <button key={p.h} type="button" className="bs-tab" style={{ '--c': HUES[k] }}>{p.h}</button>)}
+              <span className="bs-root lat" aria-hidden="true">~/order</span>
+              {parts.map((p, k) => <button key={p.h} type="button" className="bs-tab" style={{ '--c': HUES[k] }}><i aria-hidden="true">/</i>{p.h}</button>)}
+              <span className="bs-count lat" aria-hidden="true"><b className="bs-at">01</b>/{String(parts.length).padStart(2, '0')}</span>
             </nav>
           </div>
           <i className="bs-edge" aria-hidden="true" />
@@ -260,7 +280,7 @@ export default function BehindScreen({ parts, ui, tests, total, passed, outside,
             {parts.map((p, k) => (
               <li key={p.h} className="bs-part" style={{ '--c': HUES[k], '--k': k }}>
                 <div className="bs-copy">
-                  <div className="bs-mask"><h3 className="bs-h">{p.h}</h3></div>
+                  <div className="bs-mask"><h3 className="bs-h"><span className="bs-hl">{p.h}</span></h3></div>
                   <p className="bs-b">{p.b}</p>
                 </div>
                 <div className="bs-pane" aria-hidden="true">

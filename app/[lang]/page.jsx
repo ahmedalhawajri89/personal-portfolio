@@ -8,9 +8,9 @@ import Intro from '../../components/Intro';
 import Hero from '../../components/Hero';
 import WorkMotion from '../../components/WorkMotion';
 import Together from '../../components/Together';
-import { AT_WORK } from '../../content/atwork';
 import BrandIcon from '../../components/BrandIcon';
-import { ShapeDefs, Shape, WorkMark } from '../../components/Shapes';
+import { ShapeDefs, Shape } from '../../components/Shapes';
+import BigHead from '../../components/BigHead';
 import ShapeMotion from '../../components/ShapeMotion';
 import ProjectShot from '../../components/ProjectShot';
 import BehindScreen from '../../components/BehindScreen';
@@ -51,6 +51,12 @@ function Glyph({ kind }) {
   return <svg className="glyph" viewBox="0 0 96 96" aria-hidden="true">{g}</svg>;
 }
 
+// The heading's last word carries the marker stroke (.mk-w).
+const marked = (h) => {
+  const i = h.trimEnd().lastIndexOf(' ');
+  return i < 0 ? <span className="mk-w">{h}</span> : <>{h.slice(0, i + 1)}<span className="mk-w">{h.slice(i + 1)}</span></>;
+};
+
 /* Each section opens the same way: a label in the section's colour, then
    the heading set large with its lines rising out from behind a mask
    (data-m="lines"), then the lede. */
@@ -59,7 +65,7 @@ function SectionHead({ eyebrow, h, lede, center, hue }) {
     <header className={`sec-head mb-14 ${center ? 'mx-auto max-w-[62ch] text-center' : 'max-w-[62ch]'}`} style={hue ? { '--c': hue } : undefined}>
       <span className="sec-rule" data-m="rule" aria-hidden="true" />
       <p className="sec-label mask-rise">{eyebrow}</p>
-      <h2 className="sec-h mt-4" data-m="lines">{h}</h2>
+      <h2 className="sec-h mt-4" data-m="lines">{marked(h)}</h2>
       {lede && <p className="sec-lede mask-rise d2">{lede}</p>}
     </header>
   );
@@ -73,24 +79,27 @@ export default async function Home({ params }) {
   const t = T[lang];
   const ar = lang === 'ar';
   const arrow = ar ? 'arrowLeft' : 'arrowRight';
+  // The one big word each section opens with (components/BigHead.jsx).
+  const BIG = ar
+    ? { work: 'أعمالي', services: 'خدماتي', problems: 'مشكلات', proof: 'من الداخل', rules: 'قواعدي', skills: 'أدواتي', process: 'طريقتي', about: 'من أنا', together: 'الاتفاق', contact: 'تواصل' }
+    : { work: 'Portfolio', services: 'Services', problems: 'Problems', proof: 'Inside', rules: 'Rules', skills: 'Toolkit', process: 'Process', about: 'About Me', together: 'Terms', contact: 'Contact' };
   const live = PROJECTS.filter((p) => shotsOf(p.shots).shots.length > 0);
   const totalPages = live.reduce((n, p) => n + pagesOf(p.shots), 0);
-  // The hero's wall: the products at work, not their front pages -- the
-  // dashboards, boards, orders and reports a client's staff would live in.
-  // Each one carries its project, its page name and its real address.
+  // The hero's picture: one real dashboard in a browser window, one real
+  // admin on a phone, and the facts that hold them up.
   const host = (u) => { try { return new URL(u).host; } catch { return ''; } };
-  const rows = live.map((p) => (AT_WORK[p.slug] || []).map(([k, nAr, nEn]) => {
-    const s = shotOf(p.shots, k, lang);
-    return s && s.device === 'desktop' && {
-      src: shotSrc(p.shots, s.thumb || s.file),
-      name: p[lang].name,
-      page: ar ? nAr : nEn,
-      url: host(p.demo) + (s.path || ''),
-    };
-  }).filter(Boolean));
-  // Taken round-robin so neighbours come from different projects.
-  const wall = [];
-  for (let i = 0; rows.some((r) => r[i]); i++) rows.forEach((r) => r[i] && wall.push(r[i]));
+  const byslug = (sl) => live.find((p) => p.slug === sl);
+  const heroScreen = (() => {
+    const p = byslug('baydar'); const sh = p && shotOf(p.shots, 'dashboard', lang);
+    return sh && { src: shotSrc(p.shots, sh.thumb || sh.file), url: host(p.demo) + (sh.path || '') };
+  })();
+  const heroPhone = (() => {
+    const p = byslug('diwan'); if (!p) return null;
+    const all = shotsOf(p.shots).shots.filter((x) => x.key === 'adm-dash' && x.device !== 'desktop');
+    const sh = all.find((x) => x.locale === lang) || all[0];
+    return sh && { src: shotSrc(p.shots, sh.thumb || sh.file) };
+  })();
+  const allTests = live.reduce((n, p) => n + (BRIEFS[p.slug]?.tests || 0), 0);
   // A tool matches a project's stack on its leading word, so `Vue 3` finds
   // `Vue 3.5` and `Tailwind CSS` finds `Tailwind 4`. Used by the tools.
   const head = (x) => x.toLowerCase().split(/[\s.]/)[0];
@@ -139,23 +148,25 @@ export default async function Home({ params }) {
       <main id="main">
         <ShapeDefs />
         {/* ---------------------------------------------------------- hero */}
-        {/* The offer in front of the work itself: a wall of the projects'
-            real screens behind the headline (components/Hero.jsx). */}
+        {/* Person first: who he is, what and where from, and his work as it
+            is beside it (components/Hero.jsx). */}
         <section id="home" className="wrap hero relative scroll-mt-24">
           <Hero
             rtl={ar}
-            status={t.hero.status}
-            place={PROFILE.location[lang]}
-            line1={t.hero.line1}
-            line2={t.hero.line2}
-            lede={PROFILE.lede[lang]}
+            who={t.hero.who}
+            line1={t.hero.h1}
+            pre={t.hero.pre}
+            mark={t.hero.mark}
+            lede={t.hero.lede}
             cta1={t.hero.cta1}
             cta2={t.hero.cta2}
-            wall={wall}
-            stats={[
-              { n: live.length, l: t.about.figs.projects },
-              { n: totalPages, l: t.about.figs.shots },
-              { n: 2, l: t.hero.langs },
+            scroll={t.hero.scroll}
+            screen={heroScreen}
+            phone={heroPhone}
+            chips={[
+              { k: 'tests', ic: '✓', b: allTests.toLocaleString('en-US'), t: t.hero.tests },
+              { k: 'lang', ic: ar ? 'En' : 'ع', b: t.hero.langA, t: t.hero.langB },
+              { k: 'stack', ic: 'L', b: 'Laravel 12', t: '· Vue 3 · MySQL' },
             ]}
           >
             <CvButton lang={lang} variant="quiet" />
@@ -177,31 +188,39 @@ export default async function Home({ params }) {
             answer. The screenshots are the case study's proof. Diwan opens
             the list because its idea is the one a client grasps in a line. */}
         <section id="work" className="wrap scroll-mt-24 pt-28 sm:pt-36">
-          <WorkMark word={t.work.mark} />
-          <SectionHead eyebrow={t.work.eyebrow} h={t.work.h} lede={t.work.lede} hue="var(--accent)" />
+          <BigHead word={BIG.work} rtl={ar}><SectionHead eyebrow={t.work.eyebrow} h={t.work.h} lede={t.work.lede} hue="var(--accent)" /></BigHead>
           <ol className="pc-list">
             {live.map((p, i) => {
               const c = p[lang];
               const b = BRIEFS[p.slug]?.[lang];
               const href = `/${lang}/work/${p.slug}/`;
               return (
-                <li key={p.slug} className={`pc${i % 2 ? ' is-flip' : ''}`} style={{ '--c': HUE[p.slug] }}>
-                  <a href={href} className="pc-cover" data-cursor="view" tabIndex={-1} aria-hidden="true">
-                    <ProjectShot p={p} lang={lang} label={`${c.name}: ${c.kind}`} />
-                    <span className="pc-n lat">{String(i + 1).padStart(2, '0')}</span>
-                  </a>
-                  <div className="pc-copy">
-                    <span className="pc-ghost lat" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                    <p className="pc-label">{c.name}<span className="pc-yr lat"><i aria-hidden="true">·</i>{p.year}</span></p>
-                    <p className="pc-kind">{c.kind}<span className="pc-status">{t.work.status[p.status]}</span></p>
-                    <h3 className="pc-say"><a href={href} data-m="lines">{b?.hook || c.tagline}</a></h3>
-                    <p className="pc-q"><b>{t.work.problem}</b>{b?.problem || c.summary}</p>
-                    <ul className="pc-stack">{p.stack.slice(0, 4).map((x) => <li key={x} className="lat">{x}</li>)}</ul>
-                    <div className="pc-acts">
-                      <a href={href} className="pill" data-magnetic>{t.work.open} <Icon name={arrow} size={15} /></a>
-                      {p.demo && <a href={p.demo} className="pc-demo" target="_blank" rel="noopener noreferrer">{t.work.demo} <Icon name="external" size={14} /></a>}
+                <li key={p.slug} className="pc" style={{ '--c': HUE[p.slug], '--i': i }}>
+                  <article className="pc-card">
+                    {/* The file's tab: where it is in the pile, where it lives, when, and what it is. */}
+                    <header className="pc-tab">
+                      <span className="pc-idx lat">{String(i + 1).padStart(2, '0')}<small>/{String(live.length).padStart(2, '0')}</small></span>
+                      {p.demo && <span className="pc-host lat">{host(p.demo)}</span>}
+                      <span className="pc-yr lat">{p.year}</span>
+                      <span className="pc-status">{t.work.status[p.status]}</span>
+                    </header>
+                    <div className="pc-body">
+                      <div className="pc-copy">
+                        <h3 className="pc-name"><a href={href}><span>{c.name}</span></a></h3>
+                        <p className="pc-kind">{c.kind}</p>
+                        <p className="pc-say" data-m="lines">{b?.hook || c.tagline}</p>
+                        <p className="pc-q"><b>{t.work.problem}</b>{b?.problem || c.summary}</p>
+                        <ul className="pc-stack">{p.stack.slice(0, 4).map((x) => <li key={x} className="lat">{x}</li>)}</ul>
+                        <div className="pc-acts">
+                          <a href={href} className="pill" data-magnetic>{t.work.open} <Icon name={arrow} size={15} /></a>
+                          {p.demo && <a href={p.demo} className="pc-demo" target="_blank" rel="noopener noreferrer">{t.work.demo} <Icon name="external" size={14} /></a>}
+                        </div>
+                      </div>
+                      <a href={href} className="pc-cover" data-cursor="view" tabIndex={-1} aria-hidden="true">
+                        <ProjectShot p={p} lang={lang} label={`${c.name}: ${c.kind}`} />
+                      </a>
                     </div>
-                  </div>
+                  </article>
                 </li>
               );
             })}
@@ -214,7 +233,7 @@ export default async function Home({ params }) {
             does it. A service with a case study behind it is a claim
             somebody can check. */}
         <section id="services" className="wrap scroll-mt-24 pt-28 sm:pt-36">
-          <SectionHead eyebrow={t.services.eyebrow} h={t.services.h} lede={t.services.lede} hue="var(--h-ui)" />
+          <BigHead word={BIG.services} rtl={ar}><SectionHead eyebrow={t.services.eyebrow} h={t.services.h} lede={t.services.lede} hue="var(--h-ui)" /></BigHead>
           <ul className="sv-list">
             {SERVICES.filter((sv) => sv.tier === 'core').map((sv) => {
               const pr = PROJECTS.find((x) => x.slug === sv.proof);
@@ -258,6 +277,7 @@ export default async function Home({ params }) {
         {/* What this work actually taught: real situations from the projects,
             each with the decision taken and the test that keeps it solved. */}
         <section id="problems" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+          <BigHead word={BIG.problems} rtl={ar} />
           <Problems
             lang={lang}
             tests={HERO_TESTS}
@@ -273,7 +293,7 @@ export default async function Home({ params }) {
             lifts away layer by layer (components/BehindScreen.jsx). */}
         <section id="proof" className="scroll-mt-24 pt-28 sm:pt-36">
           <div className="wrap bs-head">
-            <SectionHead eyebrow={t.proof.eyebrow} h={t.proof.h} lede={t.proof.lede} hue="var(--h-test)" />
+            <BigHead word={BIG.proof} rtl={ar}><SectionHead eyebrow={t.proof.eyebrow} h={t.proof.h} lede={t.proof.lede} hue="var(--h-test)" /></BigHead>
           </div>
           <BehindScreen
             parts={t.proof.parts}
@@ -288,6 +308,7 @@ export default async function Home({ params }) {
         <section id="rules" className="rp-sec scroll-mt-24 pt-28 sm:pt-36">
           {/* Six rules on a stage that holds the screen: each floods in from
               its number and covers the last (components/RuleStack.jsx). */}
+          <div className="wrap"><BigHead word={BIG.rules} rtl={ar} /></div>
           <RuleStack eyebrow={t.rules.eyebrow} h={t.rules.h} lede={t.rules.lede} rules={PROCESS[lang]} origins={ORIGINS} V={V} fromLabel={t.rules.from} jumpLabel={t.rules.eyebrow} />
         </section>
 
@@ -298,7 +319,7 @@ export default async function Home({ params }) {
             work, not a rating of the person. Practices that are not a
             package sit under their group's name. */}
         <section id="skills" className="wrap scroll-mt-24 pt-28 sm:pt-36">
-          <SectionHead eyebrow={t.skills.eyebrow} h={t.skills.h} lede={t.skills.lede} hue="var(--h-db)" />
+          <BigHead word={BIG.skills} rtl={ar}><SectionHead eyebrow={t.skills.eyebrow} h={t.skills.h} lede={t.skills.lede} hue="var(--h-db)" /></BigHead>
           <ToolMap
             label={t.skills.h} notUsed={t.skills.notUsed}
             projects={PROJECTS.map((pr) => ({ slug: pr.slug, name: pr[lang].name, hue: HUE[pr.slug], href: `/${lang}/work/${pr.slug}/` }))}
@@ -322,6 +343,7 @@ export default async function Home({ params }) {
             stages pass on the other, along a line that fills as they are
             read; each stage's number thickens and lights as it is reached. */}
         <section id="process" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+          <BigHead word={BIG.process} rtl={ar} />
           <div className="rt">
             <div className="rt-head">
               <SectionHead eyebrow={t.process.eyebrow} h={t.process.h} lede={t.process.lede} hue="var(--accent)" />
@@ -351,27 +373,27 @@ export default async function Home({ params }) {
             here in his own words, and four figures the rest of the page
             already proves. */}
         <section id="about" className="wrap scroll-mt-24 pt-28 sm:pt-36">
-          <p className="sec-label" style={{ '--c': 'var(--accent)' }}>{t.about.eyebrow}</p>
-          <div className="ab2">
-            <figure className="ab2-face" data-m="face">
-              <span className="ab2-photo">
-                <img src="/ahmed.webp" width={400} height={400} alt={t.about.h} loading="lazy" decoding="async" />
-              </span>
-              <span className="ab2-seal" data-m="drawmark" aria-hidden="true"><Logo size={40} /></span>
-            </figure>
-            <div className="ab2-copy">
-              <h2 className="ab2-name" data-m="lines">{t.about.h}</h2>
-              <p className="ab2-role">{t.about.role} · {PROFILE.location[lang]}</p>
-              <blockquote className="ab2-quote" data-m="read">{t.about.quote}</blockquote>
-              <div className="ab2-prose">
-                <p>{t.about.p1}</p>
-                <p>{t.about.p2}</p>
-              </div>
-              <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="pill">
-                <Icon name="github" size={15} />{t.about.code}
-              </a>
+          <BigHead
+            word={BIG.about} rtl={ar} className="bh-about"
+            art={(
+              <figure className="ab3-face">
+                <img src="/ahmed-hd.webp" width={960} height={960} alt={t.about.h} loading="lazy" decoding="async" />
+                <span className="ab2-seal" aria-hidden="true"><Logo size={40} /></span>
+              </figure>
+            )}
+          >
+            <p className="sec-label" style={{ '--c': 'var(--accent)' }}>{t.about.eyebrow}</p>
+            <h2 className="ab2-name" data-m="lines">{t.about.h}</h2>
+            <p className="ab2-role">{t.about.role} · {PROFILE.location[lang]}</p>
+            <blockquote className="ab2-quote" data-m="read">{t.about.quote}</blockquote>
+            <div className="ab2-prose">
+              <p>{t.about.p1}</p>
+              <p>{t.about.p2}</p>
             </div>
-          </div>
+            <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="pill">
+              <Icon name="github" size={15} />{t.about.code}
+            </a>
+          </BigHead>
           <ul className="ab2-figs">
             {/* Figures a reader can check: the projects and their screens are
                 counted from content/. The experience is said in words, not a
@@ -419,7 +441,7 @@ export default async function Home({ params }) {
         {/* The road from a first message to handover, with the payments on
             it, then the questions a client asks before writing. */}
         <section id="together" className="wrap scroll-mt-24 pt-28 sm:pt-36">
-          <SectionHead eyebrow={t.together.eyebrow} h={t.together.h} lede={t.together.lede} hue="var(--accent)" />
+          <BigHead word={BIG.together} rtl={ar}><SectionHead eyebrow={t.together.eyebrow} h={t.together.h} lede={t.together.lede} hue="var(--accent)" /></BigHead>
           <Together t={t.together} whatsapp={PROFILE.links.whatsapp} rtl={ar} shapes={['msg', 'doc', 'layers', 'ok']} />
         </section>
 
@@ -429,6 +451,7 @@ export default async function Home({ params }) {
             and the form. */}
         <section id="contact" className="band scroll-mt-24" data-m="band">
           <div className="wrap band-in">
+            <BigHead word={BIG.contact} rtl={ar} />
             <p className="finale" data-m="read">{t.contact.finale}</p>
             <div className="ct2">
               <div>

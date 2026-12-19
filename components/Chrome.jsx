@@ -206,7 +206,7 @@ export function ThemeToggle({ lang }) {
     document.documentElement.setAttribute('data-theme', next);
     // Keep the browser chrome in step with the page it frames.
     document.querySelector('meta[name=theme-color]')
-      ?.setAttribute('content', next === 'dark' ? '#0E0E0C' : '#F7F6F3');
+      ?.setAttribute('content', next === 'dark' ? '#0E0E0C' : '#FFFFFF');
     try { localStorage.setItem('theme', next); } catch {}
     setDark(!dark);
   };
@@ -907,7 +907,7 @@ export function BackToTop({ lang }) {
       aria-label={T[lang].top}
       className="glass to-top fixed z-40 grid h-11 w-11 place-items-center transition-all"
       style={{
-        insetInlineEnd: 20, borderRadius: 999,
+        insetInlineEnd: 20,
         opacity: show ? 1 : 0, transform: show ? 'none' : 'translateY(12px)', pointerEvents: show ? 'auto' : 'none',
       }}
     >

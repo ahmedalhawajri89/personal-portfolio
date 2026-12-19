@@ -60,10 +60,10 @@ export async function generateMetadata({ params }) {
 // curtain held the headline back for up to five seconds on a slow device,
 // so a phone opens straight onto the page.
 const BOOT = `(function(){try{
-var d=localStorage.getItem('theme')!=='light';
+var d=localStorage.getItem('theme')==='dark';
 document.documentElement.setAttribute('data-theme',d?'dark':'light');
 var m=document.querySelector('meta[name=theme-color]');
-if(m)m.setAttribute('content',d?'#0E0E0C':'#F7F6F3');
+if(m)m.setAttribute('content',d?'#0E0E0C':'#FFFFFF');
 document.documentElement.classList.add('js');
 if(location.hash)document.documentElement.classList.add('cv-off');
 var c=sessionStorage.getItem('curtain');if(c){sessionStorage.removeItem('curtain');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('curtain-in');if(c.indexOf('lines:')===0){document.documentElement.setAttribute('data-curtain','lines');document.documentElement.setAttribute('data-lfx',c.slice(6));}}}
@@ -76,7 +76,7 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={lang} dir={t.dir} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0E0E0C" />
+        <meta name="theme-color" content="#FFFFFF" />
         {/* The two cuts every page paints with, for the language it is in.
             Arabic pages preload Alexandria, English pages preload Instrument Sans;
             preloading both would put the wrong script's 37KB ahead of the
