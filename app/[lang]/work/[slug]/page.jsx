@@ -198,7 +198,7 @@ export default async function Project({ params }) {
               <p className="cs-hook cs-in" style={{ '--d': '.18s' }}>{b?.hook || c.tagline}</p>
               <div className="cs-ctas cs-in" style={{ '--d': '.4s' }}>
                 {p.demo && (
-                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary" data-magnetic>
+                  <a href={p.demoLang ? `${p.demo}?lang=${lang}` : p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary" data-magnetic>
                     {d.demo} <Icon name="external" size={15} />
                   </a>
                 )}

@@ -25,7 +25,8 @@ for (const lang of LANGS) {
   for (const p of PROJECTS) {
     if (!seen.includes(p.slug)) fail(`/${lang}/: no link to ${p.slug}`);
     if (!html.includes(p[lang].name)) fail(`/${lang}/: ${p.slug} is not named "${p[lang].name}"`);
-    if (p.demo && !html.includes(`href="${p.demo}"`)) fail(`/${lang}/: no live demo link for ${p.slug}`);
+    const demo = p.demoLang ? `${p.demo}?lang=${lang}` : p.demo;
+    if (p.demo && !html.includes(`href="${demo}"`)) fail(`/${lang}/: no live demo link for ${p.slug}`);
   }
 
   // Every #anchor on the page has a section to land on.

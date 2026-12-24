@@ -50,7 +50,7 @@ const CALM_CSS = `
 // parallel; content/shots.json is re-merged from those files at the end.
 const PARTS = join(ROOT, 'content', 'shots');
 mkdirSync(PARTS, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.SHOTS_CHANNEL || undefined });
 const problems = [];
 
 for (const name of names) {

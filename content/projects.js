@@ -82,6 +82,8 @@ export const PROJECTS = [
     stack: ['Laravel 12', 'MySQL', 'Vue 3.5', 'Vite 6', 'Tailwind 4', 'Pinia', 'PHPUnit', 'Vitest', 'Playwright', 'PHP 8.2', 'Sanctum', 'REST API', 'Claude API', 'Chart.js'],
     repo: 'https://github.com/ahmedalhawajri89/waeda-booking',
     demo: 'https://waeda-booking.vercel.app/',
+    // The demo opens in the reader's language: Waeda reads ?lang=ar|en.
+    demoLang: true,
     ar: {
       name: 'وعدة',
       kind: 'منصة حجز مواعيد للمنشآت الخدمية',

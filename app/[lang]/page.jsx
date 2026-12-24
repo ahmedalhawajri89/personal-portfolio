@@ -214,7 +214,7 @@ export default async function Home({ params }) {
                         <ul className="pc-stack">{p.stack.slice(0, 4).map((x) => <li key={x} className="lat">{x}</li>)}</ul>
                         <div className="pc-acts">
                           <a href={href} className="pill" data-magnetic>{t.work.open} <Icon name={arrow} size={15} /></a>
-                          {p.demo && <a href={p.demo} className="pc-demo" target="_blank" rel="noopener noreferrer">{t.work.demo} <Icon name="external" size={14} /></a>}
+                          {p.demo && <a href={p.demoLang ? `${p.demo}?lang=${lang}` : p.demo} className="pc-demo" target="_blank" rel="noopener noreferrer">{t.work.demo} <Icon name="external" size={14} /></a>}
                         </div>
                       </div>
                       <a href={href} className="pc-cover" data-cursor="view" tabIndex={-1} aria-hidden="true">

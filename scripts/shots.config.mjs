@@ -109,7 +109,10 @@ export const PROJECTS = {
   // and the needs-attention queue is full whenever the shots are taken.
   booking: {
     base: 'http://127.0.0.1:5173',
-    locales: ['ar'],
+    locales: ['ar', 'en'],
+    // ?lang= is remembered by the app, so one visit sets the language for the
+    // whole context, the sign-in included.
+    setLocale: async (page, base, l) => { await page.goto(`${base}/?lang=${l}`, { waitUntil: 'domcontentloaded' }); },
     timezoneId: 'Asia/Riyadh',
     fixedTime: '12:40',
     // The console's own dark theme, for one shot.
@@ -129,7 +132,7 @@ export const PROJECTS = {
       // A service, a day and a time chosen, so the whole booking path shows.
       { key: 'book', path: '/b/alrayhan', ar: 'صفحة حجز المنشأة', en: 'A business booking page', group: 'public', full: true, mobile: true,
         prep: async (page) => {
-          await page.getByText('تنظيف بشرة عميق').first().click();
+          await page.getByText(/تنظيف بشرة عميق|Deep facial cleansing/).first().click();
           await page.waitForTimeout(300);
           await page.locator('[role=radio][data-numeric]:not([disabled])').nth(1).click();
           await page.waitForTimeout(400);
