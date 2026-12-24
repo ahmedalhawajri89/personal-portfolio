@@ -532,11 +532,12 @@ export function Logo({ size = 34 }) {
    the language, the theme, and the one action -- start a project. It closes
    on a link, on Escape, on the dimmed page behind it, or on its own button.
    CSS alone moves it, so it costs a phone nothing. */
-export function Dock({ lang, home = false, path = '/' }) {
+export function Dock({ lang, home = false, path = '/', chapters = null, title = null }) {
   const t = T[lang];
   const ar = lang === 'ar';
   const o = other(lang);
   const [active, setActive] = useState('home');
+  const [chap, setChap] = useState(-1);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const btn = useRef(null);
@@ -555,6 +556,20 @@ export function Dock({ lang, home = false, path = '/' }) {
   const link = (id) => (home ? `#${id}` : `/${lang}/#${id}`);
   const here = items.find(([id]) => id === active) || items[0];
   const num = String(items.indexOf(here) + 1).padStart(2, '0');
+
+  // On a case page the bar names the chapter in view, not the owner's name.
+  useEffect(() => {
+    if (home || !chapters?.length) return;
+    const secs = chapters.map((c) => document.getElementById(c.id));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setChap(secs.indexOf(e.target)); });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    secs.forEach((x) => x && io.observe(x));
+    return () => io.disconnect();
+  }, [home, chapters]);
 
   useEffect(() => {
     if (!home) return;
@@ -627,8 +642,8 @@ export function Dock({ lang, home = false, path = '/' }) {
             <Logo size={34} />
           </a>
           <button type="button" className="isl-here" onClick={() => setOpen((v) => !v)} aria-hidden="true" tabIndex={-1}>
-            <span className="isl-here-n lat">{num}</span>
-            <span className="isl-here-l" key={here[0]}>{home ? here[1] : PROFILE.name[lang]}</span>
+            <span className="isl-here-n lat">{home ? num : String(chap + 1).padStart(2, '0')}</span>
+            <span className="isl-here-l" key={home ? here[0] : chap}>{home ? here[1] : chapters?.[chap]?.name || title || PROFILE.name[lang]}</span>
           </button>
           <button type="button" ref={btn} className="isl-menu" onClick={() => setOpen((v) => !v)}
             aria-expanded={open} aria-controls="isl-sheet" aria-label={open ? (ar ? 'إغلاق القائمة' : 'Close menu') : t.nav.menu}>

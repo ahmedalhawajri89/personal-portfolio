@@ -3092,3 +3092,77 @@ html[lang="en"] .nf .btn[lang="ar"]{font-family:'AlexAr',system-ui,sans-serif;fo
 .tb-back:hover > span[aria-hidden]{transform:translateX(-3px)}
 [dir="rtl"] .tb-back:hover > span[aria-hidden]{transform:translateX(3px)}
 .tb-back > span[aria-hidden]{display:inline-block;transition:transform .25s}
+
+/* ---- the fold: a long section on a phone shows its opening, then a button ---- */
+.fold,.fold-body{display:contents}
+.fold-bar{display:none}
+@media (max-width:767.98px){
+  .fold{display:block;position:relative}
+  .fold-body{display:block}
+  .fold[data-open="false"] .fold-body{max-height:min(1100px,150svh);overflow:clip}
+  .fold[data-open="false"] .fold-bar{position:relative;margin-top:-120px;padding-top:88px;
+    background:linear-gradient(to bottom,transparent,var(--bg) 70%)}
+  .fold-bar{display:flex;justify-content:center;padding:24px 20px 0}
+  .fold-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;
+    border:1.5px solid var(--ink);border-radius:2px;background:var(--bg);color:var(--ink);box-shadow:3px 3px 0 var(--ink);
+    font-family:var(--mono);font-size:14px;cursor:pointer}
+  [dir="rtl"] .fold-btn{font-family:inherit;font-size:15px;box-shadow:-3px 3px 0 var(--ink)}
+  .fold-btn svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .fold[data-open="true"] .fold-btn svg{transform:rotate(180deg)}
+  .fold-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .fold-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+}
+
+/* ---- phones: one pass over spacing, targets and type ---- */
+@media (max-width:767.98px){
+  /* 1. About figures: one per row, the number beside what it counts */
+  .ab2-figs{grid-template-columns:minmax(0,1fr)}
+  .ab2-figs li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;row-gap:6px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+  .ab2-figs li:last-child{border-bottom:0}
+  .ab2-figs .ab2-sx{grid-column:1;grid-row:1 / span 2;align-self:center;margin:0}
+  .ab2-figs span{grid-column:2;grid-row:1;justify-self:start;font-size:44px}
+  .ab2-figs span.is-words{font-size:28px}
+  .ab2-figs small{grid-column:2;grid-row:2;font-size:14.5px;line-height:1.5}
+
+  /* 2. The problems tally: a line above the list, not a lid over it */
+  .pb-score{position:static;margin:0 0 24px}
+
+  /* 4. The bar already carries the way up: no second floating button */
+  .to-top{display:none !important}
+
+  /* 6. Contact: the form straight after the invitation */
+  .ct2{display:flex;flex-direction:column;gap:0}
+  .ct2 > div:first-child{display:contents}
+  .ct2-h{order:1}.ct2-b{order:2}
+  .ct2 > form,.ct2 > :last-child{order:3;margin-top:32px}
+  .ct2 .ct-h,.ct2 .ct-steps,.ct2 .ch-list{order:4}
+  .ct2 .ct-h{margin-top:40px}
+
+  /* 7. Services facts: the label above its text */
+  .sv-facts{gap:16px}
+  .sv-facts div{grid-template-columns:minmax(0,1fr);gap:4px}
+
+  /* 8. Terms: the number sits beside its picture, the words under both */
+  .wt-ol{gap:40px}
+  .wt-dot{grid-row:1;grid-column:1;align-self:center}
+  .wt-shape{grid-row:1;grid-column:2;align-self:center;margin:0}
+  .wt-shape .sx{--sx:56px}
+  .wt-copy{grid-row:2;grid-column:2}
+  .wt-pay{grid-row:3}
+  .wt-h{margin-top:12px}
+
+  /* 9. Targets a thumb can hit: 44px, 8px apart */
+  .chip{min-height:44px;padding:0 16px}
+  .chip + .chip{margin:0}
+  .foot-list{gap:2px}
+  .foot-list a{min-height:44px}
+  .foot-copy{min-height:44px;padding:0 16px}
+  .lang-seg a,.lang-seg button,.lang-seg > *{min-height:40px;min-width:44px;display:inline-grid;place-items:center}
+  .icon-btn{width:44px;height:44px}
+  .lt-pages button{min-height:44px;padding:0 16px}
+  .isl-links a{min-height:48px}
+  .as-w{padding-block:.35em}
+
+  /* 10. Nothing under 12.5px */
+  .pc-status,.ps-url,.cs-pass{font-size:12.5px}
+}

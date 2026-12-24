@@ -395,7 +395,7 @@ export default async function Project({ params }) {
 
       <Footer lang={lang} links={PROFILE.links} />
       <BackToTop lang={lang} />
-      <Dock lang={lang} path={`/work/${slug}/`} />
+      <Dock lang={lang} path={`/work/${slug}/`} chapters={chapters.map(({ id, name }) => ({ id, name }))} title={c.name} />
     </>
   );
 }

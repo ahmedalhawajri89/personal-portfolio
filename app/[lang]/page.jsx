@@ -26,6 +26,7 @@ import Icon from '../../components/Icons';
 import { HUE, LIGHT } from '../../lib/hues';
 import { curtainRoutes } from '../../lib/routes';
 import { CvButton } from '../../components/CvPanel';
+import Fold from '../../components/Fold';
 
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
@@ -295,6 +296,7 @@ export default async function Home({ params }) {
           <div className="wrap bs-head">
             <BigHead word={BIG.proof} rtl={ar}><SectionHead eyebrow={t.proof.eyebrow} h={t.proof.h} lede={t.proof.lede} hue="var(--h-test)" /></BigHead>
           </div>
+          <Fold more={t.nav.more} less={t.nav.less}>
           <BehindScreen
             parts={t.proof.parts}
             ui={{ item: t.services.ui.item, left: t.services.ui.left, add: t.services.ui.add, reserved: t.services.ui.reserved, lock: t.proof.lock }}
@@ -302,6 +304,7 @@ export default async function Home({ params }) {
             outside={t.proof.outside}
             jumpLabel={t.proof.jump}
           />
+          </Fold>
         </section>
 
         {/* --------------------------------------------------------- rules */}
@@ -309,7 +312,7 @@ export default async function Home({ params }) {
           {/* Six rules on a stage that holds the screen: each floods in from
               its number and covers the last (components/RuleStack.jsx). */}
           <div className="wrap"><BigHead word={BIG.rules} rtl={ar} /></div>
-          <RuleStack eyebrow={t.rules.eyebrow} h={t.rules.h} lede={t.rules.lede} rules={PROCESS[lang]} origins={ORIGINS} V={V} fromLabel={t.rules.from} jumpLabel={t.rules.eyebrow} />
+          <Fold more={t.nav.more} less={t.nav.less}><RuleStack eyebrow={t.rules.eyebrow} h={t.rules.h} lede={t.rules.lede} rules={PROCESS[lang]} origins={ORIGINS} V={V} fromLabel={t.rules.from} jumpLabel={t.rules.eyebrow} /></Fold>
         </section>
 
         {/* ---------------------------------------------------------- tools */}
