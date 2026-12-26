@@ -1022,13 +1022,14 @@ html.intro .tb-in > *,html.intro .logo-a,html.intro .logo-check{animation-play-s
 [dir="rtl"] .finale{letter-spacing:0;line-height:1.55}
 
 /* ------------------------------------------------------------ the opening */
-/* The loader (components/Intro.jsx): PORTFOLIO across the screen as an
-   outline, filling with ink letter by letter as the page arrives, between a
-   top row (the mark and the name, the year) and a bottom row (the stack and
-   the count). If script never lifts it, a timer here does. */
+/* The loader (components/Intro.jsx): the name typed on keyboard keys in the
+   middle of the page's own dotted paper, between a top row (the mark and the
+   name, the year) and a bottom row (the role and the count). The paper is two
+   halves that open like doors at the end. If script never lifts it, a timer
+   here does. */
 .intro-panel{display:none}
-html.intro .intro-panel{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;justify-content:space-between;
-  padding:clamp(22px,4vh,40px) clamp(18px,4vw,44px) clamp(22px,4vh,40px);background:var(--bg);
+html.intro .intro-panel,html.intro-out .intro-panel{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(22px,4vh,40px) clamp(18px,4vw,44px) clamp(22px,4vh,40px);background:none;
   animation:intro-safety 0s 6s forwards}
 @keyframes intro-safety{to{visibility:hidden}}
 .ip-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;width:100%;max-width:1400px;margin-inline:auto}
@@ -1044,20 +1045,29 @@ html.intro .intro-panel{position:fixed;inset:0;z-index:95;display:flex;flex-dire
 [dir="rtl"] .ip-role{font-family:inherit;font-size:13.5px;font-weight:500}
 .ip-count{font-family:'GeistMono',ui-monospace,monospace;font-size:clamp(28px,3.4vw,46px);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .ip-count b{font-weight:500}
-/* the words: stacked in one place, each piece rising out of its own mask,
-   its weight read from --w so it can fill as it arrives */
-.ip-stage{position:relative;display:grid;place-items:center;align-self:stretch;
-  font-size:clamp(72px,15vw,260px);line-height:1.1;color:var(--ink);white-space:nowrap}
-.ip-w{grid-area:1 / 1;display:flex;overflow:hidden;padding-block:.08em}
-html[lang="en"] .ip-w{font-family:'Bricolage','Instrument',system-ui,sans-serif;letter-spacing:-.045em}
-html[lang="ar"] .ip-w{font-family:'AlexAr','AlexLat',system-ui,sans-serif;direction:rtl;line-height:1.35}
-.ip-p{display:inline-block;--w:700;font-weight:700;font-variation-settings:"wght" var(--w)}
-html[lang="ar"] .ip-p{--w:700;font-weight:700}
-.ip-step{font-family:'GeistMono',ui-monospace,monospace;font-size:13px;font-weight:500;color:var(--ink-3)}
-.ip-step b{color:var(--ink);font-weight:500}
 .ip-bar{max-width:1400px;height:2px;margin:14px auto 0;background:var(--line-2);overflow:hidden}
 .ip-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
 [dir="rtl"] .ip-bar i{transform-origin:100% 50%}
+/* the two halves of paper, dots fixed to the viewport so they line up with the page's own */
+.ik-half{position:absolute;top:0;bottom:0;width:50.1%;z-index:0;background-color:var(--bg);
+  background-image:radial-gradient(var(--dots) 1px,transparent 1.3px);background-size:28px 28px;background-attachment:fixed}
+.ik-half.l{left:0;border-right:var(--ik-seam,0px) solid var(--ink)}
+.ik-half.r{right:0;border-left:var(--ik-seam,0px) solid var(--ink)}
+.intro-panel > :not(.ik-half){position:relative;z-index:1}
+.ik-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(26px,5vh,48px)}
+.ik-keys{display:flex;gap:clamp(10px,1.4vw,22px)}
+.ik-key{--ik-sh:9px;position:relative;display:grid;place-items:center;width:clamp(86px,9.5vw,160px);aspect-ratio:1/1.06;
+  background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:0 var(--ik-sh) 0 var(--ink);
+  font-size:clamp(52px,6vw,104px);font-weight:760;line-height:1}
+html[lang="en"] .ik-key{font-family:'Bricolage','Instrument',system-ui,sans-serif;letter-spacing:-.04em}
+html[lang="ar"] .ik-key{font-family:'AlexAr','AlexLat',system-ui,sans-serif;font-weight:800;padding-bottom:.12em}
+.ik-key.is-mid{background:var(--accent);color:#fff}
+.ik-key small{position:absolute;inset-inline-start:10px;top:8px;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+.ik-key.is-mid small{color:#fff;opacity:.8}
+.ik-typed{margin:0;min-height:1.5em;font-family:var(--mono);font-size:15px;color:var(--ink-2);white-space:nowrap}
+html[lang="ar"] .ik-typed{font-family:'AlexAr','AlexLat',system-ui,sans-serif;font-size:16px}
+.ik-caret{display:inline-block;width:.55em;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-inline-start:2px}
+:root[data-theme="dark"] .ik-key.is-mid{color:#141414}
 /* ------------------------------------------------------------ page curtain */
 /* A title card that rises over the page when a link leaves for another page
    of the site, in the colour of where it leads, and lifts off the next one
