@@ -13,6 +13,7 @@ import { Nav, Dock, Footer, Reveal, ScrollProgress, SmoothScroll, BackToTop } fr
 import Gallery from '../../../../components/Gallery';
 import Journey from '../../../../components/Journey';
 import Brief from '../../../../components/Brief';
+import LivePaper from '../../../../components/LivePaper';
 import Motion from '../../../../components/Motion';
 import ProjectShot from '../../../../components/ProjectShot';
 import Laptop from '../../../../components/Laptop';
@@ -176,6 +177,7 @@ export default async function Project({ params }) {
       <SmoothScroll />
       <Reveal />
       <Motion />
+      <LivePaper />
       <Curtain routes={curtainRoutes(lang)} here={`/${lang}/work/${slug}/`} />
       <Pointer label={t.work.view} />
       <Scenes chapters={chapters} />

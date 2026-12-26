@@ -1,8 +1,9 @@
 import { LANGS, T } from '../../lib/i18n';
 import { PROJECTS, PROFILE } from '../../content/projects';
 import { SERVICES, CAPABILITIES, PROCESS, TIMELINE, TESTIMONIALS, HERO_TESTS } from '../../content/site';
-import { shotsOf, pagesOf, shotOf, src as shotSrc } from '../../lib/shots';
+import { shotsOf, pagesOf } from '../../lib/shots';
 import { Nav, Dock, Footer, Reveal, ScrollProgress, SmoothScroll, ContactForm, BackToTop, TimelineScroll, Logo } from '../../components/Chrome';
+import LivePaper from '../../components/LivePaper';
 import Motion from '../../components/Motion';
 import Intro from '../../components/Intro';
 import Hero from '../../components/Hero';
@@ -86,20 +87,8 @@ export default async function Home({ params }) {
     : { work: 'Portfolio', services: 'Services', problems: 'Problems', proof: 'Inside', rules: 'Rules', skills: 'Toolkit', process: 'Process', about: 'About Me', together: 'Terms', contact: 'Contact' };
   const live = PROJECTS.filter((p) => shotsOf(p.shots).shots.length > 0);
   const totalPages = live.reduce((n, p) => n + pagesOf(p.shots), 0);
-  // The hero's picture: one real dashboard in a browser window, one real
-  // admin on a phone, and the facts that hold them up.
   const host = (u) => { try { return new URL(u).host; } catch { return ''; } };
-  const byslug = (sl) => live.find((p) => p.slug === sl);
-  const heroScreen = (() => {
-    const p = byslug('baydar'); const sh = p && shotOf(p.shots, 'dashboard', lang);
-    return sh && { src: shotSrc(p.shots, sh.thumb || sh.file), url: host(p.demo) + (sh.path || '') };
-  })();
-  const heroPhone = (() => {
-    const p = byslug('diwan'); if (!p) return null;
-    const all = shotsOf(p.shots).shots.filter((x) => x.key === 'adm-dash' && x.device !== 'desktop');
-    const sh = all.find((x) => x.locale === lang) || all[0];
-    return sh && { src: shotSrc(p.shots, sh.thumb || sh.file) };
-  })();
+  // Every test across the live projects, counted up in the hero's terminal.
   const allTests = live.reduce((n, p) => n + (BRIEFS[p.slug]?.tests || 0), 0);
   // A tool matches a project's stack on its leading word, so `Vue 3` finds
   // `Vue 3.5` and `Tailwind CSS` finds `Tailwind 4`. Used by the tools.
@@ -127,6 +116,7 @@ export default async function Home({ params }) {
       <Reveal />
       <TimelineScroll />
       <Motion />
+      <LivePaper />
       <Nav lang={lang} path="/" home />
       <Intro name={PROFILE.name[lang]} role={t.about.role} word={t.intro.keys} line={t.intro.line} rtl={ar} />
       <Curtain routes={curtainRoutes(lang)} here={`/${lang}/`} />
@@ -162,12 +152,9 @@ export default async function Home({ params }) {
             cta1={t.hero.cta1}
             cta2={t.hero.cta2}
             scroll={t.hero.scroll}
-            screen={heroScreen}
-            phone={heroPhone}
+            tests={allTests}
             chips={[
-              { k: 'tests', ic: '✓', b: allTests.toLocaleString('en-US'), t: t.hero.tests },
               { k: 'lang', ic: ar ? 'En' : 'ع', b: t.hero.langA, t: t.hero.langB },
-              { k: 'stack', ic: 'L', b: 'Laravel 12', t: '· Vue 3 · MySQL' },
             ]}
           >
             <CvButton lang={lang} variant="quiet" />

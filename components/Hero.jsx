@@ -15,7 +15,7 @@ import Icon from './Icons';
    move by their depth under a mouse and come apart as the page scrolls.
    On a phone, or for reduced motion, it is the same picture, still. */
 
-export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scroll, screen, phone, chips = [], children }) {
+export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scroll, tests = 0, chips = [], children }) {
   const root = useRef(null);
 
   useEffect(() => {
@@ -45,11 +45,44 @@ export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scr
           .from(el.querySelector('.hr-dash'), { scaleX: 0, duration: 0.8 }, 0.5)
           .fromTo(path, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.9)
           .from(q('.hr-reveal'), { y: 20, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.7)
-          .from(el.querySelector('.hr-blob'), { scale: 0.6, opacity: 0, duration: 1.4 }, 0.2)
-          .from(el.querySelector('.hr-screen'), { y: 80, rotate: -10 * dir, opacity: 0, duration: 1.3 }, 0.35)
-          .from(el.querySelector('.hr-phone'), { y: 120, rotate: 16 * dir, opacity: 0, duration: 1.3 }, 0.5)
-          .from(q('.hr-chip, .hr-dot'), { scale: 0, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, 0.8)
-          .add(() => fl.forEach((f, i) => gsap.to(f, { y: `+=${8 + (i % 3) * 5}`, duration: 2.4 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1 })));
+          .from(q('.hs'), { y: -90, rotate: (i) => [-9, 7, -6][i] * dir, opacity: 0, duration: 1.1, stagger: 0.16, ease: 'expo.out' }, 0.3)
+          .from(q('.hs-code .ln'), { clipPath: 'inset(0 100% 0 0)', duration: 0.35, stagger: 0.09, ease: 'power2.out' }, 0.9)
+          .add(countUp, 1.1)
+          .from(q('.hr-chip, .hr-dot, .hs-req'), { scale: 0, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.8)' }, 1)
+          .fromTo(el.querySelector('.hs-wire path'), { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 1.2)
+          .add(() => { fl.forEach((f, i) => gsap.to(f, { y: `+=${6 + (i % 3) * 4}`, duration: 2.6 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1 })); flow(); ticker(); });
+
+        // The terminal counts the tests up to the real total.
+        const sum = el.querySelector('.hs-sum b');
+        const countUp = () => { const o = { v: 0 }; gsap.to(o, { v: tests, duration: 1.8, ease: 'power2.out', onUpdate: () => { sum.textContent = Math.round(o.v).toLocaleString('en-US'); } }); };
+
+        // A request travels the wire: in at the API, through the code, into
+        // the database, out through the tests; each sheet it reaches answers.
+        const wire = el.querySelector('.hs-wire path'), pulse = el.querySelector('.hs-pulse');
+        const stops = [[0.22, '.hs-code'], [0.45, '.hs-db'], [0.95, '.hs-term']];
+        const flow = () => {
+          const L = wire.getTotalLength(), box = el.querySelector('.hs-wire').viewBox.baseVal;
+          const o = { t: 0 }, hit = new Set();
+          gsap.timeline({ repeat: -1, repeatDelay: 0.9, onRepeat: () => hit.clear() })
+            .set(pulse, { opacity: 1 })
+            .to(o, { t: 1, duration: 3.2, ease: 'none', onUpdate: () => {
+              const pt = wire.getPointAtLength(o.t * L);
+              const x = (pt.x / box.width) * 100; pulse.style.left = `${rtl ? 100 - x : x}%`; pulse.style.top = `${(pt.y / box.height) * 100}%`;
+              stops.forEach(([at, sel]) => { if (o.t >= at && !hit.has(sel)) { hit.add(sel); const c = el.querySelector(`${sel} .hs-card`); gsap.fromTo(c, { '--hs-lift': '6px' }, { '--hs-lift': '0px', duration: 0.6, ease: 'expo.out' }); } });
+            } })
+            .to(pulse, { opacity: 0, duration: 0.25 });
+        };
+
+        // New test lines keep arriving at the bottom of the terminal.
+        const rows = el.querySelector('.hs-rows');
+        const NAMES = ['an order cannot oversell stock', 'a guest cannot open the admin', 'VAT is added once, at checkout', 'a refund puts the stock back', 'two buyers, one last item', 'a booking cannot overlap', 'a company sees only its own data', 'a late payment raises a flag'];
+        let n = 3;
+        const ticker = () => gsap.delayedCall(1.4, function tick() {
+          const r = document.createElement('p'); r.textContent = NAMES[n++ % NAMES.length]; rows.append(r);
+          gsap.from(r, { y: 14, opacity: 0, duration: 0.45, ease: 'power3.out' });
+          if (rows.children.length > 4) { const old = rows.firstElementChild; gsap.to(old, { height: 0, opacity: 0, duration: 0.35, onComplete: () => old.remove() }); }
+          gsap.delayedCall(1.4, tick);
+        });
 
         gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
         if (covered()) {
@@ -65,12 +98,12 @@ export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scr
         } else {
           enter();
         }
-        gsap.to(el.querySelector('.hr-blob'), { borderRadius: '58% 42% 55% 45% / 42% 58% 42% 58%', duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 
         // Scrolling on, the picture comes apart and the words lift away.
         gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.8 } })
-          .to(el.querySelector('.hr-screen'), { yPercent: -20, rotate: -8 * dir, ease: 'none' }, 0)
-          .to(el.querySelector('.hr-phone'), { yPercent: -45, rotate: 14 * dir, ease: 'none' }, 0)
+          .to(el.querySelector('.hs-db'), { yPercent: -30, rotate: -6 * dir, ease: 'none' }, 0)
+          .to(el.querySelector('.hs-code'), { yPercent: -14, rotate: 3 * dir, ease: 'none' }, 0)
+          .to(el.querySelector('.hs-term'), { yPercent: -40, rotate: -5 * dir, ease: 'none' }, 0)
           .to(q('.hr-chip'), { yPercent: -160, ease: 'none', stagger: 0.05 }, 0)
           .to(el.querySelector('.hr-copy'), { yPercent: -16, opacity: 0, ease: 'none' }, 0);
 
@@ -86,7 +119,7 @@ export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scr
       });
     })();
     return () => { gone = true; mm?.revert(); };
-  }, [rtl]);
+  }, [rtl, tests]);
 
   return (
     <div className="hr" ref={root}>
@@ -108,20 +141,46 @@ export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scr
       </div>
 
       <div className="hr-art" aria-hidden="true">
-        <div className="hr-blob" data-depth="6" />
-        {screen && (
-          <div className="hr-fl hr-screen" data-depth="14">
-            <div className="hr-bar"><i /><i /><i /><u className="lat">{screen.url}</u></div>
-            <img src={screen.src} alt="" width="960" height="600" decoding="async" fetchPriority="high" />
+        <svg className="hs-wire" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M88 9 C 70 14, 66 30, 52 36 S 18 30, 22 18 C 26 8, 6 12, 8 30 S 30 66, 46 70 S 76 74, 80 86" /></svg>
+        <span className="hs-pulse" />
+
+        <div className="hr-fl hs hs-db" data-depth="10"><div className="hs-card">
+          <div className="hs-strip"><span>database / schema</span><span>mysql</span></div>
+          <div className="hs-body hs-erd">
+            <div className="hs-tbl"><h5>orders</h5><p><b>id</b><i>bigint</i></p><p>user_id<i>fk</i></p><p>total<i>decimal</i></p><p>status<i>enum</i></p></div>
+            <div className="hs-tbl"><h5>products</h5><p><b>id</b><i>bigint</i></p><p>stock<i>int</i></p><p>price<i>decimal</i></p></div>
+            <svg viewBox="0 0 40 60"><path d="M0 18 C 20 18, 20 40, 40 40" /></svg>
           </div>
-        )}
-        {phone && <div className="hr-fl hr-phone" data-depth="26"><img src={phone.src} alt="" width="480" height="1040" decoding="async" /></div>}
+        </div></div>
+
+        <div className="hr-fl hs hs-code" data-depth="16"><div className="hs-card">
+          <div className="hs-strip"><span>OrderController.php</span><span>php</span></div>
+          <div className="hs-body">
+            <span className="ln"><i>12</i><em className="k">public function</em> <em className="f">store</em>(<em className="v">OrderRequest</em> $r)</span>
+            <span className="ln"><i>13</i>{'{'}</span>
+            <span className="ln"><i>14</i>  <em className="c">{'// stock and order, together or not at all'}</em></span>
+            <span className="ln hs-hl"><i>15</i>  $order = <em className="v">DB</em>::<em className="f">transaction</em>(<em className="k">fn</em> () =&gt;</span>
+            <span className="ln"><i>16</i>    <em className="v">PlaceOrder</em>::<em className="f">run</em>($r-&gt;<em className="f">validated</em>()));</span>
+            <span className="ln"><i>17</i>  <em className="k">return</em> <em className="v">OrderResource</em>::<em className="f">make</em>($order);</span>
+            <span className="ln"><i>18</i>{'}'}</span>
+          </div>
+        </div></div>
+
+        <div className="hr-fl hs hs-term" data-depth="24"><div className="hs-card">
+          <div className="hs-strip"><span>$ php artisan test</span><span>zsh</span></div>
+          <div className="hs-body">
+            <div className="hs-rows"><p>an order cannot oversell stock</p><p>a guest cannot open the admin</p><p>VAT is added once, at checkout</p></div>
+            <div className="hs-sum"><u>PASS</u> Tests: <b>{tests.toLocaleString('en-US')}</b> passed</div>
+          </div>
+        </div></div>
+
+        <div className="hr-fl hs-req" data-depth="30"><u>POST</u> /api/orders <b>201</b></div>
         {chips.map((c, i) => (
-          <div key={c.k} className={`hr-fl hr-chip hr-chip-${c.k}`} data-depth={[34, 30, 22][i] || 24}>
+          <div key={c.k} className={`hr-fl hr-chip hr-chip-${c.k}`} data-depth={[34, 22][i] || 24}>
             <span className="hr-ic">{c.ic}</span><span><b>{c.b}</b> {c.t}</span>
           </div>
         ))}
-        <span className="hr-fl hr-dot hr-d1" data-depth="40" /><span className="hr-fl hr-dot hr-d2" data-depth="18" /><span className="hr-fl hr-dot hr-d3" data-depth="28" />
+        <span className="hr-fl hr-dot hr-d1" data-depth="40" /><span className="hr-fl hr-dot hr-d3" data-depth="28" />
       </div>
 
       <a href="#why" className="hr-scroll hr-mono" aria-hidden="true" tabIndex={-1}>

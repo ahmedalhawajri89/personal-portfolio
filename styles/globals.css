@@ -3176,3 +3176,67 @@ html[lang="en"] .nf .btn[lang="ar"]{font-family:'AlexAr',system-ui,sans-serif;fo
   /* 10. Nothing under 12.5px */
   .pc-status,.ps-url,.cs-pass{font-size:12.5px}
 }
+
+/* ---- the hero's picture: the work itself, drawn on paper (components/Hero.jsx) ----
+   three sheets of the trade -- the schema, the code, the test run -- and a
+   request that travels a dashed wire between them. */
+.hr-blob,.hr-screen,.hr-phone{display:none}
+.hs{position:absolute}
+.hs-card{--hs-lift:0px;background:var(--card);border:1.5px solid var(--ink);box-shadow:calc(5px + var(--hs-lift)) calc(5px + var(--hs-lift)) 0 var(--hs-c,var(--ink));
+  translate:calc(var(--hs-lift) * -1) calc(var(--hs-lift) * -1);direction:ltr;text-align:left;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)}
+.hs:hover{z-index:5}
+.hs:hover .hs-card{translate:-5px -5px;box-shadow:10px 10px 0 var(--hs-c,var(--ink))}
+.hs-strip{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;font:12px/1.4 var(--mono);background:var(--hs-c,var(--ink));color:#fff;border-bottom:1.5px solid var(--ink)}
+.hs-body{padding:14px 16px;font:12.5px/1.85 var(--mono);color:var(--ink);white-space:pre}
+.hs-db{--hs-c:#2E6BE6;inset-inline-start:0;top:9%;width:52%;rotate:-3deg;z-index:1}
+.hs-code{--hs-c:var(--ink);inset-inline-start:13%;top:30%;width:80%;z-index:2}
+.hs-term{--hs-c:#16A34A;inset-inline-end:0;bottom:3%;width:62%;rotate:2deg;z-index:3}
+html[dir="rtl"] .hs-db{rotate:3deg}html[dir="rtl"] .hs-term{rotate:-2deg}
+.hs-code .ln{display:block}
+.hs-code .ln i{display:inline-block;width:2.2em;font-style:normal;color:#B5B5BC}
+.hs-code em{font-style:normal}.hs-code .k{color:#C2410C}.hs-code .f{color:#1D4ED8}.hs-code .v{color:#7C3AED}.hs-code .c{color:#9A9AA3}
+.hs-hl{background:color-mix(in srgb,var(--mark) 60%,transparent);margin:0 -16px;padding:0 16px}
+.hs-erd{position:relative;display:flex;justify-content:space-between;gap:30px;white-space:normal;background-image:radial-gradient(var(--dots) 1px,transparent 1.3px);background-size:18px 18px}
+.hs-erd > svg{position:absolute;left:calc(50% - 22px);top:34%;width:44px;height:60px;overflow:visible}
+.hs-erd > svg path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+.hs-tbl{flex:1;border:1.5px solid var(--ink);background:var(--card);font-size:11.5px;line-height:1.7}
+.hs-tbl h5{margin:0;padding:3px 8px;background:var(--ink);color:#fff;font:500 11.5px var(--mono)}
+.hs-tbl p{margin:0;padding:0 8px;display:flex;justify-content:space-between;gap:8px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.hs-tbl p i{font-style:normal;color:var(--ink-3)}.hs-tbl b{font-weight:600}
+.hs-rows{overflow:hidden}
+.hs-rows p{margin:0;overflow:hidden;white-space:nowrap}
+.hs-rows p::before{content:'✓  ';color:#16A34A;font-weight:700}
+.hs-sum{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);font-weight:500}
+.hs-sum u{text-decoration:none;background:#16A34A;color:#fff;padding:1px 6px;margin-right:6px}
+.hs-sum b{font-weight:700;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 88%/100% .38em}
+.hs-req{inset-inline-end:2%;top:3%;z-index:4;display:flex;align-items:center;gap:8px;padding:8px 12px;direction:ltr;background:var(--card);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--mark);font:12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.hs-req u{text-decoration:none;background:var(--mark);padding:0 6px;font-weight:600;color:#16161A}
+.hs-req b{background:#16A34A;color:#fff;padding:0 6px;font-weight:600}
+.hs-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0}
+.hs-wire path{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;opacity:.45}
+html[dir="rtl"] .hs-wire{transform:scaleX(-1)}
+.hs-pulse{position:absolute;left:88%;top:9%;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--accent);border:1.5px solid var(--ink);z-index:6;opacity:0;pointer-events:none}
+.hr-art .hr-chip-lang{inset-inline-start:0;inset-inline-end:auto;top:auto;bottom:8%;z-index:4}
+.hr-d1{inset-inline-start:46%;top:2%}
+@media (max-width:767.98px){
+  .hs-db,.hs-wire,.hs-pulse,.hs-req{display:none}
+  .hr-art{aspect-ratio:auto;min-height:0;display:grid;gap:22px;padding:8px 12px 14px 0}
+  html[dir="rtl"] .hr-art{padding:8px 0 14px 12px}
+  .hs-code .c{display:none}
+  .hs{position:relative;inset:auto !important;width:auto;rotate:none !important}
+  .hs-body{font-size:11.5px;overflow:hidden}
+  .hr-chip-lang,.hr-chip-stack{display:none}
+}
+.hs-code .hs-strip,.hs-tbl h5{color:var(--bg)}
+:root[data-theme="dark"] .hs-hl{background:color-mix(in srgb,var(--mark) 22%,transparent)}
+
+/* the kashida in the big Arabic words (components/BigHead.jsx): a clipped
+   run of tatweel whose width is the stretch. Still pages keep a short one. */
+.bh-k{display:inline-flex;width:.3em;overflow:clip;white-space:nowrap;vertical-align:baseline}
+.bh-k > span{flex:none}
+.bh-word{pointer-events:auto}
+
+/* the live paper (components/LivePaper.jsx): the dots on a fixed canvas
+   behind the page, so the CSS dots step aside while it runs */
+.live-paper{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+html.paper-live body{background-image:none}
