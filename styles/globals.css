@@ -3271,3 +3271,92 @@ html.curtain-in[data-curtain="lines"] .lk-key.is-here{--lk-d:1}
 html.curtain-in[data-curtain="lines"] .lk-name.is-here{opacity:1}
 html.curtain-in[data-curtain="lines"] .lk-name.is-here .lk-k{width:1.1em}
 html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch:75%}
+
+/* ---- the work, as an index (app/[lang]/page.jsx + components/WorkIndex.jsx):
+   one ruled row per project, the name set large; on a computer the working
+   screen follows the mouse, on a phone it sits above its row ---- */
+.wx-list{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;border-bottom:1.5px solid var(--ink)}
+.wx{position:relative;display:grid;grid-template-columns:3.2rem minmax(0,1fr) minmax(0,25rem) 3rem;align-items:center;column-gap:clamp(16px,2.4vw,40px);
+  padding:clamp(22px,2.6vw,38px) 0;border-top:1.5px solid var(--ink);transition:opacity .35s ease}
+.wx-n{align-self:start;margin-top:.9em;font-family:var(--mono);font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.wx-n::before{content:"";width:9px;height:9px;border:1.5px solid var(--ink);background:transparent;transition:background .3s ease,transform .3s ease}
+.wx-name{margin:0;min-width:0;overflow:clip;padding-block:.06em}
+.wx-link{display:inline-block;color:var(--ink);text-decoration:none;outline:none}
+.wx-link::after{content:"";position:absolute;inset:0;z-index:1}
+.wx-t{display:inline-block;font-family:'Bricolage','Instrument',system-ui,sans-serif;font-size:clamp(52px,8.2vw,132px);font-weight:600;line-height:.95;letter-spacing:-.05em;white-space:nowrap;
+  background:linear-gradient(var(--c),var(--c)) no-repeat 0 88%/0% .16em;transition:transform .5s cubic-bezier(.2,.8,.2,1),background-size .5s cubic-bezier(.2,.8,.2,1)}
+[dir="rtl"] .wx-t{font-family:'AlexAr',system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.2;background-position:100% 86%}
+.wx-info{min-width:0}
+.wx-kind{margin:0 0 6px;font-weight:600;font-size:15px;color:var(--ink)}
+.wx-hook{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+[dir="rtl"] .wx-hook{font-family:inherit;font-size:14.5px}
+.wx-meta{margin:10px 0 0;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+.wx-demo{position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.wx-demo:hover{text-decoration-color:var(--c)}
+.wx-go{justify-self:end;display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--ink);color:var(--ink);transition:background .3s ease,color .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.wx-go svg{transform:rotate(-45deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+[dir="rtl"] .wx-go svg{transform:rotate(45deg)}
+/* The row's own picture: shown on phones and wherever the mouse frame is off. */
+.wx-shot{grid-column:2 / 4;margin:18px 0 0;border:1.5px solid var(--ink);background:var(--bg);box-shadow:6px 6px 0 var(--c)}
+[dir="rtl"] .wx-shot{box-shadow:-6px 6px 0 var(--c)}
+.wx-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.wx-bar{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-bottom:1.5px solid var(--ink);background:var(--bg)}
+.wx-bar i{width:7px;height:7px;border:1.3px solid var(--ink)}
+.wx-bar i:first-child{background:var(--c)}
+.wx-bar span{margin-inline-start:8px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Hover and focus: the name steps in and takes its colour's marker, the
+   rest of the list steps back. */
+.wx-live .wx-shot{display:none}
+.wx-list.is-hot .wx:not(.is-on){opacity:.3}
+.wx.is-on .wx-t,.wx:focus-within .wx-t{transform:translateX(.18em);background-size:100% .16em}
+[dir="rtl"] .wx.is-on .wx-t,[dir="rtl"] .wx:focus-within .wx-t{transform:translateX(-.18em)}
+.wx.is-on .wx-n::before,.wx:focus-within .wx-n::before{background:var(--c);transform:rotate(45deg)}
+.wx.is-on .wx-go,.wx:focus-within .wx-go{background:var(--ink);color:var(--bg)}
+.wx.is-on .wx-go svg,.wx:focus-within .wx-go svg{transform:rotate(0)}
+[dir="rtl"] .wx.is-on .wx-go svg,[dir="rtl"] .wx:focus-within .wx-go svg{transform:rotate(0)}
+.wx-link:focus-visible .wx-t{outline:2px solid var(--ink);outline-offset:6px}
+.wx-live .wx{cursor:pointer}
+
+/* The rows arrive once: the rule draws from the reading side, the name rises. */
+.wx-anim .wx{border-top-color:transparent}
+.wx-anim .wx::before{content:"";position:absolute;inset:-1.5px 0 auto;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+[dir="rtl"] .wx-anim .wx::before{transform-origin:right}
+.wx-anim .wx-t{translate:0 105%;transition:translate .9s cubic-bezier(.2,.8,.2,1) .12s,transform .5s cubic-bezier(.2,.8,.2,1),background-size .5s cubic-bezier(.2,.8,.2,1)}
+.wx-anim .wx-n,.wx-anim .wx-info,.wx-anim .wx-go{opacity:0;transition:opacity .6s ease .3s,background .3s ease,color .3s ease}
+.wx-anim .wx.is-in::before{transform:scaleX(1)}
+.wx-anim .wx.is-in .wx-t{translate:0 0}
+.wx-anim .wx.is-in .wx-n,.wx-anim .wx.is-in .wx-info,.wx-anim .wx.is-in .wx-go{opacity:1}
+
+/* The frame that follows the mouse. */
+.wx-prev{position:fixed;left:0;top:0;z-index:60;width:clamp(280px,22vw,380px);pointer-events:none;transform-origin:50% 50%;visibility:hidden;will-change:transform}
+.wx-pf{border:1.5px solid var(--ink);background:var(--bg);box-shadow:9px 9px 0 var(--c);transition:box-shadow .35s ease}
+[dir="rtl"] .wx-pf{box-shadow:-9px 9px 0 var(--c)}
+.wx-pv{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2)}
+.wx-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transform-origin:50% 0}
+.wx-pc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;font-family:var(--mono);font-size:12.5px}
+.wx-pp{padding:5px 9px;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink)}
+.wx-pc b{font-weight:500;padding:6px 10px;background:var(--ink);color:var(--bg)}
+[dir="rtl"] .wx-pc{font-family:inherit;font-size:13.5px}
+
+@media (max-width:1023.98px){
+  .wx{grid-template-columns:2.6rem minmax(0,1fr) 2.75rem}
+  .wx-info{grid-column:2 / 3;margin-top:10px}
+  .wx-go{grid-row:1;grid-column:3;width:44px;height:44px}
+  .wx-shot{grid-column:2 / 4}
+}
+@media (max-width:767.98px){
+  .wx{grid-template-columns:minmax(0,1fr) 44px;padding:26px 0 30px}
+  .wx-shot{grid-row:1;grid-column:1 / -1;margin:0 6px 18px 0}
+  [dir="rtl"] .wx-shot{margin:0 0 18px 6px}
+  .wx-n{grid-row:2;grid-column:1;margin:0 0 6px}
+  .wx-name{grid-row:3;grid-column:1}
+  .wx-go{grid-row:3;grid-column:2;align-self:center}
+  .wx-info{grid-row:4;grid-column:1 / -1}
+  .wx-t{font-size:clamp(44px,13vw,64px)}
+}
+@media (prefers-reduced-motion:reduce){.wx,.wx-t,.wx-go,.wx-go svg{transition:none}}
+[dir="rtl"] .wx-name{padding-block:.04em .42em;margin-bottom:-.2em}
+[dir="rtl"] .wx-t{line-height:1.3}
+[dir="rtl"] .wx-meta{font-family:inherit;font-size:13.5px}
+[dir="rtl"] .wx-meta .lat{font-family:var(--mono);font-size:12.5px}

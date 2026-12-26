@@ -1,19 +1,19 @@
 import { LANGS, T } from '../../lib/i18n';
 import { PROJECTS, PROFILE } from '../../content/projects';
 import { SERVICES, CAPABILITIES, PROCESS, TIMELINE, TESTIMONIALS, HERO_TESTS } from '../../content/site';
-import { shotsOf, pagesOf } from '../../lib/shots';
+import { shotsOf, pagesOf, shotOf, coverOf, src } from '../../lib/shots';
+import { AT_WORK } from '../../content/atwork';
 import { Nav, Dock, Footer, Reveal, ScrollProgress, SmoothScroll, ContactForm, BackToTop, TimelineScroll, Logo } from '../../components/Chrome';
 import LivePaper from '../../components/LivePaper';
 import Motion from '../../components/Motion';
 import Intro from '../../components/Intro';
 import Hero from '../../components/Hero';
-import WorkMotion from '../../components/WorkMotion';
+import WorkIndex from '../../components/WorkIndex';
 import Together from '../../components/Together';
 import BrandIcon from '../../components/BrandIcon';
 import { ShapeDefs, Shape } from '../../components/Shapes';
 import BigHead from '../../components/BigHead';
 import ShapeMotion from '../../components/ShapeMotion';
-import ProjectShot from '../../components/ProjectShot';
 import BehindScreen from '../../components/BehindScreen';
 import RuleStack from '../../components/RuleStack';
 import Problems from '../../components/Problems';
@@ -170,45 +170,42 @@ export default async function Home({ params }) {
         </section>
 
         {/* ---------------------------------------------------------- work */}
-        {/* The five projects, one row each: the project's own cover -- its
-            idea as a small scene in its colour, playing while on screen
-            (components/ProjectShot.jsx) -- beside the question it answered and the
-            answer. The screenshots are the case study's proof. Diwan opens
-            the list because its idea is the one a client grasps in a line. */}
+        {/* The five projects as an index: one row each, the name set large,
+            what it is and the problem it answers beside it. On a computer the
+            screen a client's staff would work in follows the mouse over the
+            list (components/WorkIndex.jsx); on a phone it sits above its row.
+            Diwan opens the list because its idea is the one a client grasps
+            in a line. */}
         <section id="work" className="wrap scroll-mt-24 pt-28 sm:pt-36">
           <BigHead word={BIG.work} rtl={ar}><SectionHead eyebrow={t.work.eyebrow} h={t.work.h} lede={t.work.lede} hue="var(--accent)" /></BigHead>
-          <ol className="pc-list">
+          <ol className="wx-list">
             {live.map((p, i) => {
               const c = p[lang];
               const b = BRIEFS[p.slug]?.[lang];
               const href = `/${lang}/work/${p.slug}/`;
+              const at = AT_WORK[p.slug]?.[0];
+              const shot = at ? shotOf(p.shots, at[0], lang) : coverOf(p, lang);
+              const img = shot ? src(p.shots, shot.thumb || shot.file) : '';
+              const page = at ? (ar ? at[1] : at[2]) : '';
               return (
-                <li key={p.slug} className="pc" style={{ '--c': HUE[p.slug], '--i': i }}>
-                  <article className="pc-card">
-                    {/* The file's tab: where it is in the pile, where it lives, when, and what it is. */}
-                    <header className="pc-tab">
-                      <span className="pc-idx lat">{String(i + 1).padStart(2, '0')}<small>/{String(live.length).padStart(2, '0')}</small></span>
-                      {p.demo && <span className="pc-host lat">{host(p.demo)}</span>}
-                      <span className="pc-yr lat">{p.year}</span>
-                      <span className="pc-status">{t.work.status[p.status]}</span>
-                    </header>
-                    <div className="pc-body">
-                      <div className="pc-copy">
-                        <h3 className="pc-name"><a href={href}><span>{c.name}</span></a></h3>
-                        <p className="pc-kind">{c.kind}</p>
-                        <p className="pc-say" data-m="lines">{b?.hook || c.tagline}</p>
-                        <p className="pc-q"><b>{t.work.problem}</b>{b?.problem || c.summary}</p>
-                        <ul className="pc-stack">{p.stack.slice(0, 4).map((x) => <li key={x} className="lat">{x}</li>)}</ul>
-                        <div className="pc-acts">
-                          <a href={href} className="pill" data-magnetic>{t.work.open} <Icon name={arrow} size={15} /></a>
-                          {p.demo && <a href={p.demoLang ? `${p.demo}?lang=${lang}` : p.demo} className="pc-demo" target="_blank" rel="noopener noreferrer">{t.work.demo} <Icon name="external" size={14} /></a>}
-                        </div>
-                      </div>
-                      <a href={href} className="pc-cover" data-cursor="view" tabIndex={-1} aria-hidden="true">
-                        <ProjectShot p={p} lang={lang} label={`${c.name}: ${c.kind}`} />
-                      </a>
-                    </div>
-                  </article>
+                <li key={p.slug} className="wx" style={{ '--c': HUE[p.slug], '--i': i }} data-img={img} data-host={host(p.demo)} data-page={page}>
+                  <span className="wx-n lat" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="wx-name"><a href={href} className="wx-link"><span className="wx-t">{c.name}</span></a></h3>
+                  <div className="wx-info">
+                    <p className="wx-kind">{c.kind}</p>
+                    <p className="wx-hook">{b?.hook || c.tagline}</p>
+                    <p className="wx-meta">
+                      <span className="lat">{p.year}</span>
+                      {p.demo && <a href={p.demoLang ? `${p.demo}?lang=${lang}` : p.demo} className="wx-demo" target="_blank" rel="noopener noreferrer">{t.work.demo} <Icon name="external" size={13} /></a>}
+                    </p>
+                  </div>
+                  <span className="wx-go" aria-hidden="true"><Icon name={arrow} size={22} /></span>
+                  {img && (
+                    <figure className="wx-shot" aria-hidden="true">
+                      <div className="wx-bar"><i /><i /><i /><span className="lat">{host(p.demo)}</span></div>
+                      <img src={img} alt="" width={shot.tw || shot.w} height={shot.th || shot.h} loading="lazy" decoding="async" />
+                    </figure>
+                  )}
                 </li>
               );
             })}
@@ -484,7 +481,7 @@ export default async function Home({ params }) {
 
       <Footer lang={lang} links={PROFILE.links} home />
       <BackToTop lang={lang} />
-      <WorkMotion rtl={ar} />
+      <WorkIndex rtl={ar} view={t.work.open} />
       <ShapeMotion />
       <Dock lang={lang} home />
     </>
