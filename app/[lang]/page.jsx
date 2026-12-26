@@ -2,7 +2,7 @@ import { LANGS, T } from '../../lib/i18n';
 import { PROJECTS, PROFILE } from '../../content/projects';
 import { SERVICES, CAPABILITIES, PROCESS, TIMELINE, TESTIMONIALS, HERO_TESTS } from '../../content/site';
 import { shotsOf, pagesOf, shotOf, coverOf, src } from '../../lib/shots';
-import { AT_WORK } from '../../content/atwork';
+import { AT_WORK, MOBILE_WORK } from '../../content/atwork';
 import { Nav, Dock, Footer, Reveal, ScrollProgress, SmoothScroll, ContactForm, BackToTop, TimelineScroll, Logo } from '../../components/Chrome';
 import LivePaper from '../../components/LivePaper';
 import Motion from '../../components/Motion';
@@ -187,6 +187,10 @@ export default async function Home({ params }) {
               const shot = at ? shotOf(p.shots, at[0], lang) : coverOf(p, lang);
               const img = shot ? src(p.shots, shot.thumb || shot.file) : '';
               const page = at ? (ar ? at[1] : at[2]) : '';
+              // On a phone, the same kind of page captured at a phone's width, so its words can be read.
+              const mk = MOBILE_WORK[p.slug]?.[0]?.[0];
+              const ms = shotsOf(p.shots).shots.filter((x) => x.key === mk && x.device !== 'desktop');
+              const mshot = ms.find((x) => x.locale === lang) || ms[0];
               return (
                 <li key={p.slug} className="wx" style={{ '--c': HUE[p.slug], '--i': i }} data-img={img} data-host={host(p.demo)} data-page={page}>
                   <span className="wx-n lat" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -203,7 +207,10 @@ export default async function Home({ params }) {
                   {img && (
                     <figure className="wx-shot" aria-hidden="true">
                       <div className="wx-bar"><i /><i /><i /><span className="lat">{host(p.demo)}</span></div>
-                      <img src={img} alt="" width={shot.tw || shot.w} height={shot.th || shot.h} loading="lazy" decoding="async" />
+                      <picture>
+                        {mshot && <source media="(max-width: 767.98px)" srcSet={src(p.shots, mshot.thumb || mshot.file)} width={mshot.tw} height={mshot.th} />}
+                        <img src={img} alt="" width={shot.tw || shot.w} height={shot.th || shot.h} loading="lazy" decoding="async" />
+                      </picture>
                     </figure>
                   )}
                 </li>

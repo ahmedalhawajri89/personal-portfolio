@@ -3360,3 +3360,8 @@ html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch
 [dir="rtl"] .wx-t{line-height:1.3}
 [dir="rtl"] .wx-meta{font-family:inherit;font-size:13.5px}
 [dir="rtl"] .wx-meta .lat{font-family:var(--mono);font-size:12.5px}
+/* Phones: the whole hook, and the phone-width capture shown from its top. */
+@media (max-width:767.98px){
+  .wx-hook{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .wx-shot img{aspect-ratio:4/5;object-position:top}
+}
