@@ -3240,3 +3240,9 @@ html[dir="rtl"] .hs-wire{transform:scaleX(-1)}
    behind the page, so the CSS dots step aside while it runs */
 .live-paper{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
 html.paper-live body{background-image:none}
+/* phones: the headline keeps "from Gaza, Palestine" on one line, and the
+   picture is the test run alone, so the page reaches its content sooner */
+@media (max-width:767.98px){
+  html[lang="en"] .hr-h{font-size:clamp(30px,8.6vw,40px)}
+  .hs-code{display:none}
+}
