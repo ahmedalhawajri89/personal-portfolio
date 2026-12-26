@@ -45,6 +45,10 @@ function hereId() {
     if (s.id.startsWith('_') || !s.offsetHeight || s.closest('header,nav,[aria-hidden="true"]')) return;
     if (s.getBoundingClientRect().top <= innerHeight * 0.34) id = s.id;
   });
+  // at the very end of the page the last section never reaches that line
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) {
+    document.querySelectorAll('section[id]').forEach((s) => { if (!s.id.startsWith('_') && s.offsetHeight && s.getBoundingClientRect().top < innerHeight * 0.75) id = s.id; });
+  }
   return scrollY < innerHeight * 0.4 ? '' : id;
 }
 
@@ -88,6 +92,22 @@ export default function LangFx({ lang }) {
       html.style.scrollBehavior = was;
     };
 
+    // Arriving from a switch without the sheet (phones, reduced motion): the
+    // browser's own jump to the #hash is smooth and runs before the page has
+    // its full height, so it stops short. Land again as the page settles.
+    let fromSwitch = false;
+    try { fromSwitch = sessionStorage.getItem('lang-land') === '1'; sessionStorage.removeItem('lang-land'); } catch {}
+    const timers = [];
+    if (fromSwitch && location.hash) {
+      land();
+      [120, 400, 900, 1600].forEach((ms) => timers.push(setTimeout(land, ms)));
+      if (document.fonts) document.fonts.ready.then(land);
+      window.addEventListener('load', land, { once: true });
+      // the reader taking over ends it
+      const stop = () => { timers.forEach(clearTimeout); };
+      ['touchstart', 'wheel', 'keydown'].forEach((t) => window.addEventListener(t, stop, { once: true, passive: true }));
+    }
+
     // Arriving: the sheet is already down with this language's key pressed.
     if (html.classList.contains('curtain-in') && html.dataset.curtain === 'lines') {
       land();
@@ -126,7 +146,10 @@ export default function LangFx({ lang }) {
       e.preventDefault();
       const id = hereId();
       const url = a.href.split('#')[0] + (id ? `#${id}` : '');
-      if (!matchMedia(MOTION_OK).matches) { location.href = url; return; }
+      if (!matchMedia(MOTION_OK).matches) {
+        try { if (id) sessionStorage.setItem('lang-land', '1'); } catch {}
+        location.href = url; return;
+      }
       try { sessionStorage.setItem('curtain', 'lines:keys'); } catch {}
       html.dataset.lfx = 'keys';
       const to = a.getAttribute('hreflang');
@@ -176,7 +199,7 @@ export default function LangFx({ lang }) {
 
     document.addEventListener('click', onClick);
     window.addEventListener('pageshow', onShow);
-    return () => { cancel(); tl?.kill(); document.removeEventListener('click', onClick); window.removeEventListener('pageshow', onShow); };
+    return () => { timers.forEach(clearTimeout); cancel(); tl?.kill(); document.removeEventListener('click', onClick); window.removeEventListener('pageshow', onShow); };
   }, [lang, rtl]);
 
   return (
