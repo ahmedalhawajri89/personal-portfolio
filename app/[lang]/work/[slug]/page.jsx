@@ -11,8 +11,7 @@ import { HUE, LIGHT, PROJECT_LIGHT } from '../../../../lib/hues';
 import { curtainRoutes } from '../../../../lib/routes';
 import { Nav, Dock, Footer, Reveal, ScrollProgress, SmoothScroll, BackToTop } from '../../../../components/Chrome';
 import Gallery from '../../../../components/Gallery';
-import Journey from '../../../../components/Journey';
-import Brief from '../../../../components/Brief';
+import Sheets from '../../../../components/Sheets';
 import LivePaper from '../../../../components/LivePaper';
 import Motion from '../../../../components/Motion';
 import ProjectShot from '../../../../components/ProjectShot';
@@ -22,7 +21,6 @@ import Scenes from '../../../../components/Scenes';
 import Curtain from '../../../../components/Curtain';
 import Pointer from '../../../../components/Pointer';
 import Icon from '../../../../components/Icons';
-import Fold from '../../../../components/Fold';
 
 const LIVE = PROJECTS.filter((p) => shotsOf(p.shots).shots.length > 0);
 const pad = (n) => String(n).padStart(2, '0');
@@ -66,22 +64,18 @@ function Head({ label, h, lede }) {
   );
 }
 
-/* A case study, in the order a client asks the questions, in the project's
-   own colour from the first frame to the last.
+/* A case study, each thing said once, in the order a client asks.
 
-   The opening is the project's cover -- the same drawn scene that stands for
-   it on the home page, playing -- beside its name set large and the promise
-   it makes. Then the product itself in its browser frame, which comes up to
-   full size as it is reached; four short answers (for whom, what was wrong,
-   what it does, what was handed over), played one at a time like stories
-   (components/Brief.jsx); what it was like before; the product
-   walked once through its real screens; how it was built so the promises
-   hold; and what was delivered, with the tests that still guard it. It ends
-   on the next project as a scene of its own, in that project's colour.
+   The opening: the name, one sentence on what the project is, and the
+   product across the full width with the facts under it. Then the problem in
+   plain words, with what changed beside it; the product used step by step,
+   as a file of sheets (components/Sheets.jsx); the panel the team works in,
+   on a laptop, with only the pages the steps did not show; the technical
+   part, folded, for developers; and what can be tried today, with the tests
+   that guard it. It ends on the next project, in its own colour. */
+// Phone captures of the customer's own pages: they don't belong to the team's side.
+const BUYER = ['cart', 'checkout', 'invoice', 'book', 'portal'];
 
-   The chapter marker in the corner is the home page's (components/
-   Scenes.jsx), so moving from the home page into a project is one film,
-   not a change of site. */
 export default async function Project({ params }) {
   const { lang, slug } = await params;
   const t = T[lang];
@@ -113,10 +107,10 @@ export default async function Project({ params }) {
   // in, each a whole-page capture with its own address.
   const md = (f) => existsSync(join(process.cwd(), 'public', 'shots', p.shots, f.replace(/\.webp$/, '-md.webp'))) ? src(f.replace(/\.webp$/, '-md.webp')) : null;
   const demoHost = (() => { try { return new URL(p.demo).host; } catch { return ''; } })();
-  // The page at the top of the case study is the cover; the tour starts
-  // after it, so the same screen is not shown twice in a row.
+  // Pages the steps already show are left out: no screen appears twice.
+  const told = new Set((brief?.journey || []).map((x) => x.shot));
   const tour = (AT_WORK[p.slug] || [])
-    .filter(([k]) => k !== cover.key)
+    .filter(([k]) => k !== cover.key && !told.has(k))
     .map(([k, a, e]) => {
       const sh = shotOf(p.shots, k, lang);
       const name = ar ? a : e;
@@ -128,7 +122,8 @@ export default async function Project({ params }) {
     .filter(Boolean)
     .slice(0, 4);
   // A phone's tour: the product's own small-screen pages, top of each.
-  const phoneTour = (MOBILE_WORK[p.slug] || []).map(([k, a, e]) => {
+  const phoneTour = (MOBILE_WORK[p.slug] || [])
+    .filter(([k]) => !BUYER.includes(k)).filter(([k]) => !told.has(k)).map(([k, a, e]) => {
     const all = data.shots.filter((x) => x.key === k && x.device !== 'desktop');
     const sh = all.find((x) => x.locale === lang) || all[0];
     const name = ar ? a : e;
@@ -154,22 +149,17 @@ export default async function Project({ params }) {
     };
   }).filter(Boolean);
 
-  // Figures that can be checked: the screens and captures are counted from
-  // the gallery below, the tests from the repository.
-  const outcome = [
-    [pages, d.outcome.pages],
-    [shots.length, d.outcome.shots],
-    brief?.tests ? [brief.tests, d.outcome.tests] : null,
-    [2, d.outcome.langs],
-  ].filter(Boolean);
+  const team = tour.length > 1;
+  const phoneTeam = phoneTour.length > 1;
+  const inside = story ? [...story.solution, ...story.extras] : [];
+  const named = (x) => x.replace('{n}', c.name);
 
   const chapters = [
-    b && { id: 'glance', name: d.ch.glance, hue: light },
     b && { id: 'context', name: d.ch.context, hue: LIGHT.accent },
     steps.length > 0 && { id: 'journey', name: d.ch.journey, hue: light },
-    story && { id: 'solution', name: d.ch.solution, hue: LIGHT.api },
+    team && { id: 'team', name: d.ch.team, hue: light },
+    inside.length > 0 && { id: 'solution', name: d.ch.solution, hue: LIGHT.api },
     { id: 'outcome', name: d.ch.outcome, hue: LIGHT.test },
-    { id: 'gallery', name: d.ch.gallery, hue: light },
   ].filter(Boolean);
 
   return (
@@ -187,19 +177,14 @@ export default async function Project({ params }) {
       <main id="main" className="cs" style={{ '--c': hue }}>
         {/* ------------------------------------------------------ opening */}
         <header className="wrap cs-hero">
-          <p className="cs-crumb cs-in" style={{ '--d': '0s' }}>
-            <span className="lat">{pad(idx + 1)} / {pad(LIVE.length)}</span>
-            <i aria-hidden="true" />
-            <span>{c.kind}</span>
-            <i aria-hidden="true" />
-            <span className="lat">{p.year}</span>
-          </p>
-
-          <div className="cs-hgrid">
-            <div className="cs-copy">
+          <div className="cs-top">
+            <div>
+              <p className="cs-crumb cs-in" style={{ '--d': '0s' }}><span>{c.kind}</span><i aria-hidden="true" /><span className="lat">{p.year}</span></p>
               <h1 className="cs-name"><span className="cs-mask"><span className="cs-rise">{c.name}</span></span></h1>
-              <p className="cs-hook cs-in" style={{ '--d': '.18s' }}>{b?.hook || c.tagline}</p>
-              <div className="cs-ctas cs-in" style={{ '--d': '.4s' }}>
+            </div>
+            <div className="cs-in" style={{ '--d': '.18s' }}>
+              <p className="cs-hook">{b?.hook || c.tagline}</p>
+              <div className="cs-ctas">
                 {p.demo && (
                   <a href={p.demoLang ? `${p.demo}?lang=${lang}` : p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary" data-magnetic>
                     {d.demo} <Icon name="external" size={15} />
@@ -209,135 +194,81 @@ export default async function Project({ params }) {
                   <Icon name="github" size={16} /> {d.code}
                 </a>
               </div>
-              {/* The case in two lines, for a client who reads only this: what
-                  was wrong, and what the product does about it -- both from
-                  the brief -- then the figures that are true of it. */}
-              {b && (
-                <section className="cs-sum cs-in" style={{ '--d': '.26s' }} aria-label={d.sum.label}>
-                  {/* Read as a change under review: what was there, removed;
-                      what replaced it, added; and the checks it passed. */}
-                  <div className="cs-diff">
-                    <p className="cs-diff-file lat" aria-hidden="true">
-                      <span className="cs-diff-dots"><i /><i /><i /></span>{p.slug}.diff
-                      <span className="cs-diff-stat"><b>+1</b> <s>−1</s></span>
-                    </p>
-                    <div className="cs-diff-line is-del">
-                      <span className="cs-diff-g lat" aria-hidden="true">−</span>
-                      <p><span className="cs-diff-k">{d.sum.before}</span><span className="cs-diff-t">{b.problem}</span></p>
-                    </div>
-                    <div className="cs-diff-line is-add">
-                      <span className="cs-diff-g lat" aria-hidden="true">+</span>
-                      <p><span className="cs-diff-k">{d.sum.after}</span><span className="cs-diff-t">{b.does}</span></p>
-                    </div>
-                    <ul className="cs-checks">
-                      {BRIEFS[p.slug]?.tests > 0 && <li><i aria-hidden="true">✓</i><b className="lat">{BRIEFS[p.slug].tests.toLocaleString('en-US')}</b>{d.outcome.tests}</li>}
-                      <li><i aria-hidden="true">✓</i><b className="lat">{pagesOf(p.shots)}</b>{d.outcome.pages}</li>
-                      <li><i aria-hidden="true">✓</i><b className="lat">2</b>{d.outcome.langs}</li>
-                    </ul>
-                  </div>
-                </section>
-              )}
-              <ul className="cs-stack cs-in" style={{ '--d': '.3s' }}>
-                {p.stack.slice(0, 6).map((x) => <li key={x} className="lat">{x}</li>)}
-              </ul>
-            </div>
-
-            <div className="cs-art cs-in" style={{ '--d': '.12s' }}>
-              <ProjectShot p={p} lang={lang} label={`${c.name}: ${c.kind}`} />
             </div>
           </div>
 
-          <p className="cs-cue cs-in" style={{ '--d': '.6s' }} aria-hidden="true"><i />{d.scroll}</p>
+          <div className="cs-art cs-in" style={{ '--d': '.12s' }}>
+            <ProjectShot p={p} lang={lang} label={`${c.name}: ${c.kind}`} wide />
+          </div>
+
+          <dl className="cs-facts">
+            <div><dt>{d.about.stack}</dt><dd className="lat">{(p.main || p.stack.slice(0, 6)).join(', ')}</dd></div>
+            <div><dt>{d.about.langs}</dt><dd>{d.about.langsV}</dd></div>
+            <div><dt>{d.about.screens}</dt><dd className="lat">{pages}</dd></div>
+            {brief?.tests > 0 && <div><dt>{d.about.tests}</dt><dd className="lat">{brief.tests.toLocaleString('en-US')}</dd></div>}
+          </dl>
         </header>
 
-        {/* ------------------------------------------------------- screen */}
-        {/* The product on a laptop that opens as it is reached, then tours
-            its working pages by itself (components/Laptop.jsx). */}
-        <div className="wrap">
-          <Laptop screens={tour} label={d.screenK} pauseL={d.tourPause} playL={d.tourPlay} className={phoneTour.length ? 'lt-wide' : ''} />
-          {phoneTour.length > 0 && <Laptop phone screens={phoneTour} label={d.screenK} pauseL={d.tourPause} playL={d.tourPlay} className="lt-narrow" />}
-        </div>
-
-        {/* ------------------------------------------------------- glance */}
-        {b && (
-          <section id="glance" className="wrap cs-sec scroll-mt-24" aria-label={d.ch.glance}>
-            <p className="sec-label cs-glance-k">{d.ch.glance}</p>
-            <Brief rtl={ar} label={d.ch.glance} items={[
-              { q: d.glance.who, a: b.who },
-              { q: d.glance.problem, a: b.problem },
-              { q: d.glance.does, a: b.does },
-              { q: d.glance.delivered, a: b.delivered },
-            ]} />
-          </section>
-        )}
-
-        {/* ------------------------------------------------------ context */}
-        {/* The problem as the people who had it would tell it, lit word by
-            word as it is read, then the pains it is made of. */}
+        {/* ------------------------------------------------------ problem */}
         {b && (
           <section id="context" className="wrap cs-sec scroll-mt-24" style={{ '--c': 'var(--accent)' }}>
-            <Head label={d.context.h} />
-            <p className="cs-read" data-m="read">{b.context}</p>
-            <ul className="cs-pains">
-              {b.pains.map((x, i) => (
-                <li key={x.h} className="rise" style={{ '--i': i }}>
-                  <span className="cs-x" aria-hidden="true"><Icon name="x" size={14} /></span>
-                  <b>{x.h}</b>
-                  <span>{x.b}</span>
-                </li>
+            <div className="cs-tell">
+              <Head label={d.story.label} h={b.story.h} />
+              <p>{b.story.p}</p>
+            </div>
+            <div className="cs-vs" role="table" aria-label={d.story.label}>
+              <div role="row" className="cs-vs-h"><span role="columnheader">{d.story.before}</span><span role="columnheader">{named(d.story.now)}</span></div>
+              {b.story.rows.map(([was, now]) => (
+                <div role="row" key={was} className="cs-vs-r rise">
+                  <p role="cell"><Icon name="x" size={15} />{was}</p>
+                  <p role="cell"><Icon name="check" size={15} />{now}</p>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         )}
 
-        {/* ------------------------------------------------------ journey */}
+        {/* -------------------------------------------------------- steps */}
         {steps.length > 0 && (
           <section id="journey" className="wrap cs-sec scroll-mt-24">
-            <Head label={d.ch.journey} h={d.journey.h} lede={d.journey.lede} />
-            <Journey steps={steps} labels={{ open: d.tourOpen }} />
+            <Head label={d.ch.journey} h={named(d.journey.h)} />
+            <Sheets steps={steps} open={d.tourOpen} />
           </section>
         )}
 
-        {/* ----------------------------------------------------- solution */}
-        {story && (
-          <section id="solution" className="wrap cs-sec scroll-mt-24" style={{ '--c': 'var(--h-api)' }}>
-            <Head label={d.story.solution} h={d.solutionH} lede={d.built.lede} />
-            <ol className="cs-steps">
-              {story.solution.map((x, i) => (
-                <li key={x.h} className="cs-step rise">
-                  <span className="cs-num lat" aria-hidden="true">{pad(i + 1)}</span>
-                  <h3>{x.h}</h3>
-                  <p>{x.b}</p>
-                </li>
-              ))}
-            </ol>
-
-            <p className="cs-k">{d.story.extras}</p>
-            <Fold small more={t.nav.more} less={t.nav.less}>
-            <ul className="cs-extras">
-              {story.extras.map((x, i) => (
-                <li key={x.h} className="rise" style={{ '--i': i }}>
-                  <h3>{x.h}</h3>
-                  <p>{x.b}</p>
-                </li>
-              ))}
-            </ul>
-            </Fold>
+        {/* --------------------------------------------------------- team */}
+        {team && (
+          <section id="team" className={`wrap cs-sec scroll-mt-24${phoneTeam ? '' : ' cs-wide'}`}>
+            <Head label={d.team.label} h={d.team.h} />
+            <Laptop screens={tour} label={d.screenK} pauseL={d.tourPause} playL={d.tourPlay} className="lt-wide" />
+            {phoneTeam && <Laptop phone screens={phoneTour} label={d.screenK} pauseL={d.tourPause} playL={d.tourPlay} className="lt-narrow" />}
           </section>
         )}
 
-        {/* ------------------------------------------------------ outcome */}
+        {/* ------------------------------------------------- all screens */}
+        {/* Right after the product has been shown: the rest of it, one click away. */}
+        <div id="gallery" className="wrap gx scroll-mt-24">
+          <Gallery lang={lang} project={p.shots} data={data} skip={cover.key} h={d.screensH.replace('{k}', pages)} b={named(d.screensP)} />
+        </div>
+
+        {/* ------------------------------------------------------- inside */}
+        {inside.length > 0 && (
+          <section id="solution" className="wrap cs-sec cs-in2 scroll-mt-24" style={{ '--c': 'var(--h-api)' }}>
+            <Head label={d.ch.solution} h={d.solutionH} />
+            <div className="cs-acc">
+              {inside.map((x, i) => (
+                <details key={x.h} open={i === 0}>
+                  <summary><h3>{x.h}</h3><i aria-hidden="true" /></summary>
+                  <p>{x.b}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* -------------------------------------------------------- ready */}
         <section id="outcome" className="wrap cs-sec scroll-mt-24" style={{ '--c': 'var(--h-test)' }}>
-          <Head label={d.outcomeK} h={d.outcome.h} />
-          <dl className="cs-figs">
-            {outcome.map(([n, l]) => (
-              <div key={l}>
-                <dd className="lat" data-m="count" data-to={n}>{n.toLocaleString('en-US')}</dd>
-                <dt>{l}</dt>
-              </div>
-            ))}
-          </dl>
-
+          <Head label={d.ch.outcome} h={d.outcome.h} />
           <div className="cs-done">
             {b && (
               <ul className="cs-delivered">
@@ -349,14 +280,11 @@ export default async function Project({ params }) {
               </ul>
             )}
 
-            {/* The part that says it still holds: the actual test files, set
-                as the run that proves them. Projects without one skip it. */}
+            {/* The test files that guard this project, by name. Projects
+                without one skip it. */}
             {held.length > 0 && (
               <div className="cs-run" aria-label={d.testsH} role="group">
-                <div className="cs-run-bar" aria-hidden="true">
-                  <span className="cs-run-dots"><i /><i /><i /></span>
-                  <span className="lat">./vendor/bin/pest</span>
-                </div>
+                <p className="cs-run-bar">{d.testsH}</p>
                 <ul>
                   {held.map((x, i) => (
                     <li key={x.file} className="rise" style={{ '--i': i + 1 }}>
@@ -370,14 +298,6 @@ export default async function Project({ params }) {
               </div>
             )}
           </div>
-        </section>
-
-        {/* ------------------------------------------------------ gallery */}
-        {/* The complete capture set, folded away as evidence rather than the
-            argument -- the journey above is what the page says. */}
-        <section id="gallery" className="wrap cs-sec scroll-mt-24">
-          <Head label={d.ch.gallery} h={d.galleryH} lede={d.galleryLede} />
-          <Gallery lang={lang} project={p.shots} data={data} collapsible />
         </section>
 
         {/* ------------------------------------------------- next project */}

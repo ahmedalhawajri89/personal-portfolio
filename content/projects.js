@@ -146,6 +146,7 @@ export const PROJECTS = [
     // Public repository under a proprietary licence (read and evaluate only),
     // so not labelled open source. Started as "Opsight"; renamed in 2026-11.
     status: 'public',
+    main: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Next.js 16', 'React 19', 'Tailwind 4'],
     stack: ['Next.js 16', 'React 19', 'Tailwind 4', 'GSAP', 'TanStack Query', 'Recharts', 'Laravel 12', 'PHP 8.2', 'Sanctum', 'REST API', 'MySQL / TiDB', 'Claude API', 'Pest', 'Vitest', 'Playwright', 'Larastan'],
     repo: 'https://github.com/ahmedalhawajri89/Baydar',
     // Demo mode: one-click sign-in for each role, restored from a snapshot nightly.
