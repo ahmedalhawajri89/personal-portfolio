@@ -2860,7 +2860,7 @@ html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch
 /* Phones: the whole hook, and the phone-width capture shown from its top. */
 @media (max-width:767.98px){
   .wx-hook{display:block;-webkit-line-clamp:unset;overflow:visible}
-  .wx-shot img{aspect-ratio:4/5;object-position:top}
+  .wx-shot img{aspect-ratio:auto}
 }
 
 /* ---- phones: the hero starts at the top (there is no header up there, the

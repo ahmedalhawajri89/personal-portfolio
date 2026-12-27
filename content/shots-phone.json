@@ -1,0 +1,62 @@
+{
+  "diwan": {
+    "ar": {
+      "file": "work-ar-m.webp",
+      "w": 740,
+      "h": 606
+    },
+    "en": {
+      "file": "work-en-m.webp",
+      "w": 740,
+      "h": 628
+    }
+  },
+  "booking": {
+    "ar": {
+      "file": "work-ar-m.webp",
+      "w": 756,
+      "h": 738
+    },
+    "en": {
+      "file": "work-en-m.webp",
+      "w": 756,
+      "h": 738
+    }
+  },
+  "baydar": {
+    "ar": {
+      "file": "work-ar-m.webp",
+      "w": 756,
+      "h": 1166
+    },
+    "en": {
+      "file": "work-en-m.webp",
+      "w": 756,
+      "h": 1166
+    }
+  },
+  "grad": {
+    "ar": {
+      "file": "work-ar-m.webp",
+      "w": 756,
+      "h": 1082
+    },
+    "en": {
+      "file": "work-en-m.webp",
+      "w": 756,
+      "h": 1082
+    }
+  },
+  "lamma": {
+    "ar": {
+      "file": "work-ar-m.webp",
+      "w": 756,
+      "h": 522
+    },
+    "en": {
+      "file": "work-en-m.webp",
+      "w": 756,
+      "h": 626
+    }
+  }
+}

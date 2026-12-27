@@ -2,7 +2,7 @@ import { LANGS, T } from '../../lib/i18n';
 import { PROJECTS, PROFILE } from '../../content/projects';
 import { SERVICES, CAPABILITIES, PROCESS, TIMELINE, TESTIMONIALS, HERO_TESTS } from '../../content/site';
 import { shotsOf, pagesOf, shotOf, coverOf, src } from '../../lib/shots';
-import { AT_WORK, MOBILE_WORK } from '../../content/atwork';
+import { AT_WORK } from '../../content/atwork';
 import { Nav, Dock, Footer, Reveal, ScrollProgress, SmoothScroll, ContactForm, BackToTop, TimelineScroll, Logo } from '../../components/Chrome';
 import LivePaper from '../../components/LivePaper';
 import Motion from '../../components/Motion';
@@ -29,6 +29,7 @@ import { HUE, LIGHT } from '../../lib/hues';
 import { curtainRoutes } from '../../lib/routes';
 import { CvButton } from '../../components/CvPanel';
 import Fold from '../../components/Fold';
+import PHONE_SHOTS from '../../content/shots-phone.json';
 
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
@@ -196,10 +197,8 @@ export default async function Home({ params }) {
               const at = AT_WORK[p.slug]?.[0];
               const shot = at ? shotOf(p.shots, at[0], lang) : coverOf(p, lang);
               const img = shot ? src(p.shots, shot.thumb || shot.file) : '';
-              // On a phone, the same kind of page captured at a phone's width, so its words can be read.
-              const mk = MOBILE_WORK[p.slug]?.[0]?.[0];
-              const ms = shotsOf(p.shots).shots.filter((x) => x.key === mk && x.device !== 'desktop');
-              const mshot = ms.find((x) => x.locale === lang) || ms[0];
+              // On a phone, one whole piece of a working page at full sharpness (scripts/shots-phone.mjs).
+              const mshot = PHONE_SHOTS[p.shots]?.[lang];
               return (
                 <li key={p.slug} className="wx" style={{ '--c': HUE[p.slug], '--i': i }}>
                   <span className="wx-n lat" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -217,7 +216,7 @@ export default async function Home({ params }) {
                     <figure className="wx-shot" aria-hidden="true">
                       <div className="wx-bar"><i /><i /><i /><span className="lat">{host(p.demo)}</span></div>
                       <picture>
-                        {mshot && <source media="(max-width: 767.98px)" srcSet={src(p.shots, mshot.thumb || mshot.file)} width={mshot.tw} height={mshot.th} />}
+                        {mshot && <source media="(max-width: 767.98px)" srcSet={src(p.shots, mshot.file)} width={mshot.w} height={mshot.h} />}
                         <img src={img} alt="" width={shot.tw || shot.w} height={shot.th || shot.h} loading="lazy" decoding="async" />
                       </picture>
                     </figure>
