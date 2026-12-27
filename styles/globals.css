@@ -1069,37 +1069,41 @@ html[lang="ar"] .ik-typed{font-family:'AlexAr','AlexLat',system-ui,sans-serif;fo
 .ik-caret{display:inline-block;width:.55em;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-inline-start:2px}
 :root[data-theme="dark"] .ik-key.is-mid{color:#141414}
 /* ------------------------------------------------------------ page curtain */
-/* A title card that rises over the page when a link leaves for another page
-   of the site, in the colour of where it leads, and lifts off the next one
-   (components/Curtain.jsx). Type in the page colour on the hue holds its
-   contrast in both themes: near-black on the bright dark-theme hues, paper
-   on the deeper light-theme ones. */
-.curtain{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:24px;background:var(--c,var(--ink));color:var(--bg);
-  visibility:hidden;pointer-events:none;will-change:transform}
-html.curtain-in .curtain{visibility:visible;animation:curtain-safety 0s 3.4s forwards}
+/* The page being opened, as its printed file (components/Curtain.jsx): a
+   ground in the project's hue, a sheet of the site's dotted paper on it,
+   and on the sheet the name, a bar that draws while the page loads, and the
+   product's own window. The rules here are the file at rest, which is how
+   the next page first paints it. */
+.curtain{position:fixed;inset:0;z-index:96;overflow:clip;visibility:hidden;pointer-events:none;color:var(--ink)}
+html.curtain-in .curtain{visibility:visible;animation:curtain-safety 0s 3.8s forwards}
 @keyframes curtain-safety{to{visibility:hidden}}
-.ct-card{display:grid;justify-items:center;gap:10px;width:min(100%,1100px);text-align:center}
-/* Room above and below inside each mask, so an Arabic dot is never cut
-   while the line rises through it. */
-.ct-mask{display:block;overflow:hidden;padding-block:.14em;margin-block:-.14em}
-.ct-up{display:block;will-change:transform}
-.ct-k .ct-up{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:700}
-.ct-k .lat{font-family:'GeistMono',ui-monospace,monospace;font-size:13px;font-weight:500;opacity:.7}
-.ct-k,.ct-name,.ct-kind{margin:0}
-.ct-name{font-size:clamp(56px,10vw,150px);font-weight:700;line-height:1.05;letter-spacing:-.045em}
-[dir="rtl"] .ct-name{letter-spacing:0;line-height:1.3}
-.ct-kind{font-size:clamp(15px,1.4vw,19px);font-weight:600;opacity:.75}
-/* The wait: a short segment gliding along a faint track, and on the page
-   that arrives, the track filling before the curtain lifts. */
-.ct-line{position:relative;display:block;width:min(260px,60%);height:3px;margin-top:22px;overflow:hidden;border-radius:3px;
-  background:color-mix(in srgb,var(--bg) 22%,transparent)}
-.ct-line i{position:absolute;inset:0;border-radius:inherit;background:var(--bg)}
-.ct-seg{width:34%;animation:ct-glide 1.1s cubic-bezier(.65,0,.35,1) infinite}
-[dir="rtl"] .ct-seg{animation-name:ct-glide-r}
-.ct-fill{transform:scaleX(0);transform-origin:left}
-[dir="rtl"] .ct-fill{transform-origin:right}
-@keyframes ct-glide{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
-@keyframes ct-glide-r{from{transform:translateX(110%)}to{transform:translateX(-310%)}}
+.ct-hue{position:absolute;inset:0;background:var(--c,var(--ink))}
+.ct-paper{position:absolute;inset:16px;border:1.5px solid var(--ink);background-color:var(--bg);background-image:radial-gradient(var(--dots) 1px,transparent 1.3px);background-size:28px 28px}
+.ct-strip{position:absolute;inset:16px 16px auto;height:52px;display:flex;align-items:center;gap:22px;padding-inline:clamp(18px,2.6vw,40px);border:1.5px solid var(--ink);background:var(--c);color:var(--bg);font-size:14px;font-weight:600}
+.ct-strip .lat{font-family:var(--mono);font-size:13px;font-weight:500}
+.ct-strip .lat:last-child{margin-inline-start:auto}
+.ct-title{position:absolute;inset-inline-start:clamp(34px,4.4vw,72px);bottom:clamp(48px,9vh,88px)}
+/* Set exactly as the case study sets its name (.cs-name), so one can turn
+   into the other. */
+.ct-name{width:max-content;margin:0;font-size:min(15.5vw,29vh);font-weight:700;line-height:1.25;white-space:nowrap;color:var(--ink);clip-path:inset(-1em -100vw -.1em -100vw)}
+html:not([lang="ar"]) .ct-name{font-family:'Bricolage',system-ui,sans-serif;font-weight:600;line-height:.95;letter-spacing:-.05em}
+.ct-home .ct-name{font-size:min(10vw,24vh)}
+.ct-up{display:block}
+.ct-bar{position:absolute;inset-inline-start:0;top:calc(100% + 1.6vh);width:100%;height:12px;border-radius:4px;background:var(--c);transform:scaleX(.8);transform-origin:left}
+[dir="rtl"] .ct-bar{transform-origin:right}
+.ct-win{position:absolute;inset-inline-end:clamp(34px,4.4vw,72px);top:calc(16px + 52px + 5vh);width:min(43vw,70vh);height:min(29.5vw,48vh);display:flex;flex-direction:column;overflow:hidden;border:1.5px solid var(--ink);border-radius:4px;background:var(--card-2);box-shadow:10px 10px 0 var(--c)}
+[dir="rtl"] .ct-win{box-shadow:-10px 10px 0 var(--c)}
+.ct-wbar{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding-inline:12px;border-bottom:1.5px solid var(--ink);background:var(--bg);font-family:var(--mono);font-size:12px;direction:ltr}
+.ct-wbar i{width:8px;height:8px;border:1.3px solid var(--ink)}
+.ct-wbar i:first-child{background:var(--c)}
+.ct-wbar span{margin-inline-start:8px}
+.ct-view{position:relative;flex:1;min-height:0;overflow:hidden}
+.ct-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+/* A case study reached through its file: the name, its bar and the window
+   are carried in by the file, so they are simply there under it; the rest
+   waits for them to land. */
+html.from-card .cs-rise,html.from-card .cs-name::after,html.from-card .cs-art{animation:none}
+html.from-card.curtain-in .cs-in:not(.cs-art){animation-play-state:paused;animation-delay:0s}
 @media (prefers-reduced-motion:reduce){.ct-seg{animation:none}}
 
 /* ------------------------------------------------------------ language cut */
@@ -3273,14 +3277,14 @@ html.curtain-in[data-curtain="lines"] .lk-name.is-here .lk-k{width:1.1em}
 html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch:75%}
 
 /* ---- the work, as an index (app/[lang]/page.jsx + components/WorkIndex.jsx):
-   one ruled row per project, the name set large; on a computer the working
-   screen follows the mouse, on a phone it sits above its row ---- */
+   one ruled row per project, the name set large; on a phone the working
+   screen sits above its row ---- */
 .wx-list{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;border-bottom:1.5px solid var(--ink)}
 .wx{position:relative;display:grid;grid-template-columns:3.2rem minmax(0,1fr) minmax(0,25rem) 3rem;align-items:center;column-gap:clamp(16px,2.4vw,40px);
   padding:clamp(22px,2.6vw,38px) 0;border-top:1.5px solid var(--ink);transition:opacity .35s ease}
 .wx-n{align-self:start;margin-top:.9em;font-family:var(--mono);font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
 .wx-n::before{content:"";width:9px;height:9px;border:1.5px solid var(--ink);background:transparent;transition:background .3s ease,transform .3s ease}
-.wx-name{margin:0;min-width:0;overflow:clip;padding-block:.06em}
+.wx-name{margin:0 0 -.16em;min-width:0;overflow:clip;padding-block:.06em .22em}
 .wx-link{display:inline-block;color:var(--ink);text-decoration:none;outline:none}
 .wx-link::after{content:"";position:absolute;inset:0;z-index:1}
 .wx-t{display:inline-block;font-family:'Bricolage','Instrument',system-ui,sans-serif;font-size:clamp(52px,8.2vw,132px);font-weight:600;line-height:.95;letter-spacing:-.05em;white-space:nowrap;
@@ -3296,7 +3300,7 @@ html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch
 .wx-go{justify-self:end;display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--ink);color:var(--ink);transition:background .3s ease,color .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
 .wx-go svg{transform:rotate(-45deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 [dir="rtl"] .wx-go svg{transform:rotate(45deg)}
-/* The row's own picture: shown on phones and wherever the mouse frame is off. */
+/* The row's own picture: shown on phones and wherever there is no mouse. */
 .wx-shot{grid-column:2 / 4;margin:18px 0 0;border:1.5px solid var(--ink);background:var(--bg);box-shadow:6px 6px 0 var(--c)}
 [dir="rtl"] .wx-shot{box-shadow:-6px 6px 0 var(--c)}
 .wx-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -3307,16 +3311,17 @@ html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch
 
 /* Hover and focus: the name steps in and takes its colour's marker, the
    rest of the list steps back. */
-.wx-live .wx-shot{display:none}
-.wx-list.is-hot .wx:not(.is-on){opacity:.3}
-.wx.is-on .wx-t,.wx:focus-within .wx-t{transform:translateX(.18em);background-size:100% .16em}
-[dir="rtl"] .wx.is-on .wx-t,[dir="rtl"] .wx:focus-within .wx-t{transform:translateX(-.18em)}
-.wx.is-on .wx-n::before,.wx:focus-within .wx-n::before{background:var(--c);transform:rotate(45deg)}
-.wx.is-on .wx-go,.wx:focus-within .wx-go{background:var(--ink);color:var(--bg)}
-.wx.is-on .wx-go svg,.wx:focus-within .wx-go svg{transform:rotate(0)}
-[dir="rtl"] .wx.is-on .wx-go svg,[dir="rtl"] .wx:focus-within .wx-go svg{transform:rotate(0)}
+@media (hover:hover) and (pointer:fine) and (min-width:768px){
+  .wx-shot{display:none}
+  .wx-list:hover .wx:not(:hover){opacity:.3}
+}
+.wx:hover .wx-t,.wx:focus-within .wx-t{transform:translateX(.18em);background-size:100% .16em}
+[dir="rtl"] .wx:hover .wx-t,[dir="rtl"] .wx:focus-within .wx-t{transform:translateX(-.18em)}
+.wx:hover .wx-n::before,.wx:focus-within .wx-n::before{background:var(--c);transform:rotate(45deg)}
+.wx:hover .wx-go,.wx:focus-within .wx-go{background:var(--ink);color:var(--bg)}
+.wx:hover .wx-go svg,.wx:focus-within .wx-go svg{transform:rotate(0)}
+[dir="rtl"] .wx:hover .wx-go svg,[dir="rtl"] .wx:focus-within .wx-go svg{transform:rotate(0)}
 .wx-link:focus-visible .wx-t{outline:2px solid var(--ink);outline-offset:6px}
-.wx-live .wx{cursor:pointer}
 
 /* The rows arrive once: the rule draws from the reading side, the name rises. */
 .wx-anim .wx{border-top-color:transparent}
@@ -3327,17 +3332,6 @@ html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch
 .wx-anim .wx.is-in::before{transform:scaleX(1)}
 .wx-anim .wx.is-in .wx-t{translate:0 0}
 .wx-anim .wx.is-in .wx-n,.wx-anim .wx.is-in .wx-info,.wx-anim .wx.is-in .wx-go{opacity:1}
-
-/* The frame that follows the mouse. */
-.wx-prev{position:fixed;left:0;top:0;z-index:60;width:clamp(280px,22vw,380px);pointer-events:none;transform-origin:50% 50%;visibility:hidden;will-change:transform}
-.wx-pf{border:1.5px solid var(--ink);background:var(--bg);box-shadow:9px 9px 0 var(--c);transition:box-shadow .35s ease}
-[dir="rtl"] .wx-pf{box-shadow:-9px 9px 0 var(--c)}
-.wx-pv{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2)}
-.wx-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transform-origin:50% 0}
-.wx-pc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;font-family:var(--mono);font-size:12.5px}
-.wx-pp{padding:5px 9px;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink)}
-.wx-pc b{font-weight:500;padding:6px 10px;background:var(--ink);color:var(--bg)}
-[dir="rtl"] .wx-pc{font-family:inherit;font-size:13.5px}
 
 @media (max-width:1023.98px){
   .wx{grid-template-columns:2.6rem minmax(0,1fr) 2.75rem}
@@ -3365,3 +3359,56 @@ html.curtain-in[data-curtain="lines"] .lk-name.is-here[data-l="en"]{font-stretch
   .wx-hook{display:block;-webkit-line-clamp:unset;overflow:visible}
   .wx-shot img{aspect-ratio:4/5;object-position:top}
 }
+
+/* ---- phones: the hero starts at the top (there is no header up there, the
+   bar is at the bottom), with his availability on the first line, the two
+   lesser buttons side by side, and the test run whole in the first screen ---- */
+.hr-status{display:none}
+@media (max-width:767.98px){
+  .hero{min-height:0;padding-top:22px}
+  .hr{padding-top:0}
+  .hr-status{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:7px 12px;border:1.5px solid var(--ink);font-size:12.5px;color:var(--ink);background:var(--bg)}
+  .hr-status i{width:8px;height:8px;border-radius:50%;background:#1FA85B;box-shadow:0 0 0 3px color-mix(in srgb,#1FA85B 25%,transparent);animation:hr-live 2.4s ease-in-out infinite}
+  [dir="rtl"] .hr-status{font-family:inherit;font-size:13.5px}
+  .hr-who{margin-bottom:0}
+  .hr-lede{line-height:1.7}
+  .hr-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hr-ctas > .btn-primary{grid-column:1 / -1;justify-content:center}
+  .hr-ctas > *{min-height:48px;justify-content:center;text-align:center}
+  .hr-ctas > :nth-child(n+2){padding-inline:10px;border:1.5px solid var(--ink)}
+}
+@keyframes hr-live{50%{box-shadow:0 0 0 6px color-mix(in srgb,#1FA85B 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.hr-status i{animation:none}}
+@media (max-width:767.98px){ #why{padding-top:52px} }
+
+/* ---- the name plate: portrait, name, and a key holding the other script.
+   The name rolls over word by word into the script on the key. ---- */
+.hr-who{display:inline-flex;align-items:stretch;gap:0;max-width:100%;border:1.5px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--accent);cursor:default;
+  transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)}
+[dir="rtl"] .hr-who{box-shadow:-6px 6px 0 var(--accent)}
+.hr-face{width:84px;height:84px;border:0;border-radius:0;box-shadow:none;border-inline-end:1.5px solid var(--ink)}
+.hr-names{display:grid;align-items:center;overflow:clip;padding-inline:20px}
+.hr-nm{grid-area:1/1;display:flex;gap:.26em;justify-self:start;white-space:nowrap;color:var(--ink)}
+.hr-nm[lang="en"]{font:600 clamp(23px,2.1vw,32px)/1.3 'Bricolage','Instrument',system-ui,sans-serif;letter-spacing:-.035em}
+.hr-nm[lang="ar"]{font:700 clamp(23px,2.1vw,32px)/1.5 'AlexAr',system-ui,sans-serif;letter-spacing:0}
+.hr-nm > span{transition:translate .6s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--k)*70ms)}
+.hr-nm-b > span{translate:0 90px}
+.is-other .hr-nm-a > span{translate:0 -90px}
+.is-other .hr-nm-b > span{translate:0 0}
+.hr-key{position:relative;flex:none;width:44px;overflow:clip;border-inline-start:1.5px solid var(--ink);background:var(--mark);color:#16161A}
+.hr-key i{position:absolute;inset:0;display:grid;place-items:center;font:600 16px/1 'AlexAr','Bricolage',system-ui,sans-serif;transition:translate .6s cubic-bezier(.7,0,.2,1) .1s}
+.hr-key i + i{translate:0 100%}
+.is-other .hr-key i{translate:0 -100%}
+.is-other .hr-key i + i{translate:0 0}
+@media (hover:hover) and (pointer:fine){
+  .hr-who:hover{translate:3px 3px;box-shadow:3px 3px 0 var(--accent)}
+  [dir="rtl"] .hr-who:hover{translate:-3px 3px;box-shadow:-3px 3px 0 var(--accent)}
+}
+@media (max-width:767.98px){
+  .hr-who{margin-bottom:22px}
+  .hr-face{width:64px;height:64px}
+  .hr-names{padding-inline:14px}
+  .hr-key{width:40px}
+}
+@media (prefers-reduced-motion:reduce){.hr-who,.hr-nm > span,.hr-key i{transition:none}}
+@media (min-width:768px){.hr-who{margin-bottom:clamp(26px,4vh,40px)}}

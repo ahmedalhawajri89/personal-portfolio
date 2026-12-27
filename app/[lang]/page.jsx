@@ -145,6 +145,7 @@ export default async function Home({ params }) {
           <Hero
             rtl={ar}
             who={t.hero.who}
+            who2={t.hero.who2}
             line1={t.hero.h1}
             pre={t.hero.pre}
             mark={t.hero.mark}
@@ -152,6 +153,7 @@ export default async function Home({ params }) {
             cta1={t.hero.cta1}
             cta2={t.hero.cta2}
             scroll={t.hero.scroll}
+            status={t.hero.status}
             tests={allTests}
             chips={[
               { k: 'lang', ic: ar ? 'En' : 'ع', b: t.hero.langA, t: t.hero.langB },
@@ -172,8 +174,9 @@ export default async function Home({ params }) {
         {/* ---------------------------------------------------------- work */}
         {/* The five projects as an index: one row each, the name set large,
             what it is and the problem it answers beside it. On a computer the
-            screen a client's staff would work in follows the mouse over the
-            list (components/WorkIndex.jsx); on a phone it sits above its row.
+            list is type alone, and the product is seen when its row is
+            opened (components/Curtain.jsx); on a phone the screen a client's
+            staff would work in sits above its row.
             Diwan opens the list because its idea is the one a client grasps
             in a line. */}
         <section id="work" className="wrap scroll-mt-24 pt-28 sm:pt-36">
@@ -186,13 +189,12 @@ export default async function Home({ params }) {
               const at = AT_WORK[p.slug]?.[0];
               const shot = at ? shotOf(p.shots, at[0], lang) : coverOf(p, lang);
               const img = shot ? src(p.shots, shot.thumb || shot.file) : '';
-              const page = at ? (ar ? at[1] : at[2]) : '';
               // On a phone, the same kind of page captured at a phone's width, so its words can be read.
               const mk = MOBILE_WORK[p.slug]?.[0]?.[0];
               const ms = shotsOf(p.shots).shots.filter((x) => x.key === mk && x.device !== 'desktop');
               const mshot = ms.find((x) => x.locale === lang) || ms[0];
               return (
-                <li key={p.slug} className="wx" style={{ '--c': HUE[p.slug], '--i': i }} data-img={img} data-host={host(p.demo)} data-page={page}>
+                <li key={p.slug} className="wx" style={{ '--c': HUE[p.slug], '--i': i }}>
                   <span className="wx-n lat" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="wx-name"><a href={href} className="wx-link"><span className="wx-t">{c.name}</span></a></h3>
                   <div className="wx-info">
@@ -488,7 +490,7 @@ export default async function Home({ params }) {
 
       <Footer lang={lang} links={PROFILE.links} home />
       <BackToTop lang={lang} />
-      <WorkIndex rtl={ar} view={t.work.open} />
+      <WorkIndex />
       <ShapeMotion />
       <Dock lang={lang} home />
     </>

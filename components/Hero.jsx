@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { loadMotion, MOTION_OK, POINTER_OK, motionWanted } from '../lib/motion';
 import Icon from './Icons';
 
-/* The opening, person first. On one side who he is: his name in the
-   typewriter face with his portrait beside it, the headline -- what he is
+/* The opening, person first. On one side who he is: a printed name plate
+   with his portrait, whose name rolls over into its other script (once by
+   itself on a desktop, then under a mouse or a tap), the headline -- what he is
    and where from, the place under a marker stroke -- a line on what he
    builds, and two doors. On the other his work as it is: a real dashboard
    in a browser window, a real admin on a phone, and the facts that hold
@@ -15,8 +16,9 @@ import Icon from './Icons';
    move by their depth under a mouse and come apart as the page scrolls.
    On a phone, or for reduced motion, it is the same picture, still. */
 
-export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scroll, tests = 0, chips = [], children }) {
+export default function Hero({ rtl, who, who2, line1, pre, mark, lede, cta1, cta2, scroll, status, tests = 0, chips = [], children }) {
   const root = useRef(null);
+  const [other, setOther] = useState(false); // the plate shows the other script
 
   useEffect(() => {
     if (!motionWanted()) return;
@@ -41,8 +43,9 @@ export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scr
         const enter = () => gsap.timeline({ defaults: { ease: 'expo.out' } })
           .from(q('.hr-line > span'), { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.15)
           .from(el.querySelector('.hr-who'), { y: 16, opacity: 0, duration: 0.9 }, 0.1)
-          .from(el.querySelector('.hr-face'), { scale: 0, rotate: -30 * dir, duration: 1, ease: 'back.out(1.8)' }, 0.35)
-          .from(el.querySelector('.hr-dash'), { scaleX: 0, duration: 0.8 }, 0.5)
+          .from(el.querySelector('.hr-face'), { clipPath: 'inset(100% 0 0 0)', duration: 1 }, 0.35)
+          .add(() => setOther(true), 2.4)
+          .add(() => setOther(false), 4.8)
           .fromTo(path, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.9)
           .from(q('.hr-reveal'), { y: 20, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.7)
           .from(q('.hs'), { y: -90, rotate: (i) => [-9, 7, -6][i] * dir, opacity: 0, duration: 1.1, stagger: 0.16, ease: 'expo.out' }, 0.3)
@@ -124,9 +127,26 @@ export default function Hero({ rtl, who, line1, pre, mark, lede, cta1, cta2, scr
   return (
     <div className="hr" ref={root}>
       <div className="hr-copy">
-        <p className="hr-who hr-mono">
-          <span>{who}</span><span className="hr-dash" aria-hidden="true" />
+        {status && <p className="hr-status hr-mono"><i aria-hidden="true" />{status}</p>}
+        <p
+          className={`hr-who${other ? ' is-other' : ''}`}
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOther(true); }}
+          onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOther(false); }}
+          onPointerUp={(e) => { if (e.pointerType !== 'mouse') setOther((v) => !v); }}
+        >
+          <span className="sr-only">{who}</span>
           <span className="hr-face" aria-hidden="true"><img src="/ahmed.webp" alt="" width="400" height="400" decoding="async" /></span>
+          <span className="hr-names" aria-hidden="true">
+            {[who, who2].map((n, i) => {
+              const l = (i === 0) === !!rtl ? 'ar' : 'en';
+              return (
+                <span key={l} className={`hr-nm hr-nm-${i ? 'b' : 'a'}`} lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'}>
+                  {n.split(' ').map((w, k) => <span key={w} style={{ '--k': k }}>{w}</span>)}
+                </span>
+              );
+            })}
+          </span>
+          <span className="hr-key" aria-hidden="true"><i>{rtl ? 'En' : 'ع'}</i><i>{rtl ? 'ع' : 'En'}</i></span>
         </p>
         <h1 className="hr-h" aria-label={`${line1} ${pre}${mark}`}>
           <span className="hr-line" aria-hidden="true"><span>{line1}</span></span>
