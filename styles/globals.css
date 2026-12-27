@@ -3677,3 +3677,5 @@ a.cvx-fact:hover .cvx-ico{background:var(--accent);color:#141413}
 /* hidden labels inside the swiping cards are placed against the row, so they
    scroll with it instead of widening the page */
 @media (max-width:767.98px){.pvs,.pj-steps{position:relative}}
+/* small phones: the Arabic headline keeps to its two lines */
+@media (max-width:767px){html[lang="ar"] .hr-h{font-size:clamp(28px,9.6vw,40px)}}
