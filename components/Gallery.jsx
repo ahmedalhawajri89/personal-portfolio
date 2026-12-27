@@ -1,243 +1,203 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { T } from '../lib/i18n';
+import { loadMotion, motionWanted } from '../lib/motion';
 import Icon from './Icons';
 
-/**
- * Project gallery.
- *
- * Desktop pages sit in a browser frame with their path in the address bar;
- * phone pages sit in a phone bezel. Sections (storefront, admin, …) are tabs.
- * The lightbox shows the full-page capture inside a scrollable frame, so a
- * visitor scrolls through the real page rather than squinting at a crop.
- */
-export default function Gallery({ lang, project, data, collapsible = false }) {
+/* Every screen of the project, for whoever wants to look around.
+
+   On the page it is one card: what is inside, and a few of the screens laid
+   over each other, which spread under the pointer. Nothing else loads.
+
+   It opens a viewer over the page: the screens listed by section down one
+   side, the chosen one in a window on the other. A screen is one entry in the
+   list whatever its captures; language and device are switches on the window,
+   so switching keeps the reader on the same screen. Arrow keys and a swipe
+   turn the pages. On a phone the list is a sheet behind the counter. */
+export default function Gallery({ lang, project, data, h, b, skip }) {
+  const t = T[lang].detail;
+  const { groups = {}, shots = [] } = data;
+  const [open, setOpen] = useState(false);
+  const btn = useRef(null);
+  const close = useCallback(() => { setOpen(false); btn.current?.focus(); }, []);
+
+  // One entry per page, in the order of its sections.
+  const pages = useMemo(() => {
+    const by = new Map();
+    shots.forEach((s) => by.set(s.key, [...(by.get(s.key) || []), s]));
+    const order = Object.keys(groups);
+    // The label up to its first pause, unless that leaves two screens alike.
+    const full = (s) => (lang === 'ar' ? s.labelAr : s.labelEn);
+    const short = (s) => full(s).split(/: |، |, /)[0];
+    const seen = new Set();
+    const name = (s) => { const x = `${s.group}/${short(s)}`; if (seen.has(x)) return full(s); seen.add(x); return short(s); };
+    return [...by.entries()]
+      .map(([key, all]) => {
+        const s = all.find((x) => x.locale === lang) || all[0];
+        return { key, all, group: s.group, name: name(s) };
+      })
+      .sort((x, y) => order.indexOf(x.group) - order.indexOf(y.group));
+  }, [shots, groups, lang]);
+
+  const deck = useMemo(() => {
+    const wide = pages.map((p) => p.all.find((s) => s.device === 'desktop' && s.locale === lang)).filter((s) => s && s.key !== skip);
+    const n = Math.min(5, wide.length);
+    return Array.from({ length: n }, (_, i) => wide[Math.floor((i + 0.5) * wide.length / n)]);
+  }, [pages, lang, skip]);
+
+  return (
+    <>
+      <button ref={btn} type="button" className="gx-card" onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <span className="gx-copy">
+          <span className="gx-h">{h}</span>
+          <span className="gx-p">{b}</span>
+          <span className="gx-go"><Icon name="layout" size={17} />{t.browse}</span>
+        </span>
+        <span className="gx-deck" aria-hidden="true" style={{ '--n': deck.length }}>
+          {deck.map((s, i) => (
+            <span key={s.file} className="gx-leaf" style={{ '--i': i }}>
+              <span className="gx-dots"><i /><i /><i /></span>
+              <img src={`/shots/${project}/${s.thumb}`} alt="" width={s.tw} height={s.th} loading="lazy" decoding="async" />
+            </span>
+          ))}
+        </span>
+      </button>
+      {open && createPortal(<Viewer lang={lang} project={project} groups={groups} pages={pages} title={h} onClose={close} />, document.body)}
+    </>
+  );
+}
+
+function Viewer({ lang, project, groups, pages, title, onClose }) {
   const t = T[lang].detail;
   const rtl = lang === 'ar';
-  const { groups = {}, shots = [] } = data;
+  const [at, setAt] = useState(0);
+  const [device, setDevice] = useState(() => (matchMedia('(max-width: 767.98px)').matches ? 'mobile' : 'desktop'));
+  const [loc, setLoc] = useState(lang);
+  const [listed, setListed] = useState(false);   // the list, on a phone
+  const [leaving, setLeaving] = useState(false);
+  const [loaded, setLoaded] = useState('');
+  const root = useRef(null);
+  const swipe = useRef(null);
+
+  const n = pages.length;
+  const page = pages[at];
+  const pick = (p, d, l) =>
+    p.all.find((s) => s.device === d && s.locale === l) || p.all.find((s) => s.device === d) || p.all.find((s) => s.locale === l) || p.all[0];
+  const cur = pick(page, device, loc);
   const src = (f) => `/shots/${project}/${f}`;
-  const label = (s) => (rtl ? s.labelAr : s.labelEn);
+  const has = (d, l) => page.all.some((s) => s.device === d && s.locale === l);
 
-  const locales = [...new Set(shots.map((s) => s.locale))];
-  const hasBoth = locales.length > 1;
-  const hasMobile = shots.some((s) => s.device === 'mobile');
-  const groupIds = Object.keys(groups).filter((g) => shots.some((s) => s.group === g));
-
-  const [device, setDevice] = useState('desktop');
-  const [loc, setLoc] = useState(locales.includes(lang) ? lang : locales[0]);
-  const [group, setGroup] = useState('all');
-  const [open, setOpen] = useState(-1);
-  const [dir, setDir] = useState(0);          // -1 / 1: which way the last step went
-  const [closing, setClosing] = useState(false);
-  const [loaded, setLoaded] = useState('');   // file name of the full image that has loaded
-  // Folded away where a curated tour has already made the argument: the full
-  // set is evidence somebody can ask for, not the first thing they are handed.
-  // Closed, none of its thumbnails load — every one of them is lazy.
-  const [openAll, setOpenAll] = useState(!collapsible);
-
-  const base = useMemo(
-    () => shots.filter((s) => s.device === device && (!hasBoth || s.locale === loc)),
-    [shots, device, loc, hasBoth]
-  );
-  const list = useMemo(() => (group === 'all' ? base : base.filter((s) => s.group === group)), [base, group]);
-  const countIn = (g) => base.filter((s) => s.group === g).length;
-
-  useEffect(() => { if (group !== 'all' && !countIn(group)) setGroup('all'); }, [device, loc]); // eslint-disable-line
-
-  // Close plays a short exit animation before the overlay unmounts.
-  // Focus goes back to the thumbnail that opened the lightbox.
-  const opener = useRef(null);
+  const go = useCallback((i) => { setAt((i + n) % n); if (listed) { setListed(false); root.current.focus(); } }, [n, listed]);
   const close = useCallback(() => {
-    setClosing(true);
-    setTimeout(() => { setOpen(-1); setClosing(false); opener.current?.focus?.(); }, 220);
-  }, []);
-  const step = useCallback((d) => {
-    setDir(d);
-    setOpen((i) => (i < 0 ? i : (i + d + list.length) % list.length));
-  }, [list.length]);
-  const jump = (i) => { setDir(i > open ? 1 : -1); setOpen(i); };
-  const show = (i) => { opener.current = document.activeElement; setDir(0); setOpen(i); };
+    setLeaving(true);
+    setTimeout(onClose, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
+  }, [onClose]);
 
-  /* lightbox: keys, body scroll lock, preload neighbours, strip follows */
-  const overlayRef = useRef(null);
-  const stripRef = useRef(null);
+  // The page behind stands still.
   useEffect(() => {
-    if (open < 0) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    overlayRef.current?.focus();
-    const onKey = (e) => {
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowRight') step(rtl ? -1 : 1);
-      else if (e.key === 'ArrowLeft') step(rtl ? 1 : -1);
-      else if (e.key === 'Home') jump(0);
-      else if (e.key === 'End') jump(list.length - 1);
-    };
-    window.addEventListener('keydown', onKey);
-    // Warm the cache two steps either way so a step never shows an empty frame.
-    [1, -1, 2, -2].forEach((d) => {
-      const s = list[(open + d + list.length) % list.length];
-      if (s) { new Image().src = src(s.thumb); new Image().src = src(s.file); }
-    });
-    stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
-  }, [open, close, step, rtl, list]); // eslint-disable-line
+    let lenis, gone = false;
+    if (motionWanted()) loadMotion().then((m) => { if (!gone) { lenis = m.lenis; lenis?.stop(); } });
+    root.current.focus();
+    return () => { gone = true; document.body.style.overflow = prev; lenis?.start(); };
+  }, []);
 
-  const cur = open >= 0 ? list[open] : null;
-  const Seg = ({ value, onChange, items }) => (
-    <div className="seg" role="group">
-      {items.map(([v, l, n, icon]) => (
-        <button key={v} aria-pressed={value === v} onClick={() => onChange(v)}>
-          {icon && <Icon name={icon} size={14} />}{l}{n != null && <span className="n">{n}</span>}
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); if (listed) setListed(false); else close(); }
+      else if (e.key === 'ArrowRight') go(at + (rtl ? -1 : 1));
+      else if (e.key === 'ArrowLeft') go(at + (rtl ? 1 : -1));
+      else if (e.key === 'Tab') {
+        const f = [...root.current.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter((x) => x.offsetParent && getComputedStyle(x).visibility !== 'hidden');
+        const first = f[0], last = f[f.length - 1], on = document.activeElement;
+        if (!root.current.contains(on)) { e.preventDefault(); first.focus(); return; }
+        if (e.shiftKey && (on === first || on === root.current)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && on === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [at, go, close, listed, rtl]);
+
+  // The neighbours are fetched ahead, and the list follows the page.
+  useEffect(() => {
+    [1, -1].forEach((d) => { new Image().src = src(pick(pages[(at + d + n) % n], device, loc).file); });
+    const list = root.current.querySelector('.gv-list');
+    const row = list?.querySelector('[aria-current="true"]');
+    if (row) list.scrollTop = row.offsetTop - list.clientHeight / 2 + row.offsetHeight / 2;
+  }, [at, device, loc, listed]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const touch = {
+    onTouchStart: (e) => { swipe.current = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; },
+    onTouchEnd: (e) => {
+      if (!swipe.current) return;
+      const dx = e.changedTouches[0].clientX - swipe.current[0], dy = e.changedTouches[0].clientY - swipe.current[1];
+      swipe.current = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) go(at + ((dx < 0) === rtl ? -1 : 1));
+    },
+  };
+
+  const Seg = ({ value, set, items }) => (
+    <div className="gv-seg" role="group">
+      {items.map(([v, name, face, ok]) => (
+        <button key={v} type="button" aria-pressed={value === v} disabled={!ok} onClick={() => set(v)} aria-label={name} title={name}>
+          {face}
         </button>
       ))}
     </div>
   );
 
   return (
-    <section className="mt-20">
-      {collapsible && (
-        <button type="button" onClick={() => setOpenAll((v) => !v)}
-                aria-expanded={openAll} aria-controls="gallery-all"
-                className="btn btn-ghost w-full justify-center sm:w-auto">
-          <Icon name={openAll ? 'x' : 'layout'} size={16} />
-          {openAll ? t.hideAll : t.exploreAll}
-          <span className="lat" style={{ color: 'var(--ink-3)' }}>({shots.length})</span>
-        </button>
-      )}
-      <div id="gallery-all" hidden={!openAll}>
-      <div className={`mb-6 flex flex-wrap items-end justify-between gap-4${collapsible ? ' mt-10' : ''}`}>
-        <div>
-          <p className="eyebrow">{t.gallery}</p>
-          <p className="mt-3 text-[15px]" style={{ color: 'var(--ink-3)' }}>
-            {t.galleryLede} · <span className="lat">{shots.length}</span> {t.screens}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {hasMobile && (
-            <Seg value={device} onChange={setDevice}
-                 items={[['desktop', t.desktop, null, 'layout'], ['mobile', t.mobile, null, 'phone']]} />
-          )}
-          {hasBoth && (
-            <Seg value={loc} onChange={setLoc} items={locales.map((l) => [l, l === 'ar' ? t.ar : t.en])} />
-          )}
+    <div className={`gv${leaving ? ' is-leaving' : ''}`} ref={root} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}>
+      <div className={`gv-side${listed ? ' is-open' : ''}`}>
+        <div className="gv-list" id="gv-list">
+          {Object.keys(groups).filter((g) => pages.some((p) => p.group === g)).map((g) => (
+            <div key={g} role="group" aria-label={rtl ? groups[g].ar : groups[g].en}>
+              <p>{rtl ? groups[g].ar : groups[g].en}</p>
+              {pages.map((p, i) => p.group === g && (
+                <button key={p.key} type="button" aria-current={i === at} onClick={() => go(i)}>{p.name}</button>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
-      {groupIds.length > 1 && (
-        <div className="mb-7 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
-          <Seg value={group} onChange={setGroup}
-               items={[['all', t.allGroups, base.length], ...groupIds.map((g) => [g, rtl ? groups[g].ar : groups[g].en, countIn(g)])]} />
+      <div className="gv-main">
+        <div className="gv-top">
+          <p className="gv-name" aria-live="polite">{page.name}</p>
+          <Seg value={cur.device} set={setDevice}
+               items={[['desktop', t.desktop, <Icon key="d" name="layout" size={17} />, page.all.some((s) => s.device === 'desktop')], ['mobile', t.mobile, <Icon key="m" name="phone" size={17} />, page.all.some((s) => s.device === 'mobile')]]} />
+          <Seg value={cur.locale} set={setLoc}
+               items={[['ar', t.ar, 'ع', has(cur.device, 'ar')], ['en', t.en, 'EN', has(cur.device, 'en')]]} />
+          <button type="button" className="gv-x" onClick={close} aria-label={t.close}><Icon name="x" size={19} /></button>
         </div>
-      )}
 
-      {device === 'desktop' ? (
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {list.map((s, i) => (
-            <li key={s.file} className={i > 2 ? 'rise' : undefined} style={{ '--i': i % 3 }}>
-              <button className="shot" onClick={() => show(i)} aria-label={`${label(s)} — ${t.openImage}`}>
-                <span className="chrome"><i /><i /><i /><span className="url">{s.path}</span></span>
-                <span className="pic block" style={{ aspectRatio: '16 / 10' }}>
-                  <img src={src(s.thumb)} alt={label(s)} width={s.tw} height={s.th} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
-                  <span className="veil"><span><Icon name="maximize" size={15} />{t.fullPage}</span></span>
-                </span>
-                <span className="flex items-center justify-between gap-3 px-4 py-3">
-                  <span className="text-[14.5px] font-bold">{label(s)}</span>
-                  <span className="chip px-2 py-0.5 text-[11px]">{rtl ? groups[s.group]?.ar : groups[s.group]?.en}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {list.map((s, i) => (
-            <li key={s.file} className={i > 4 ? 'rise' : undefined} style={{ '--i': i % 5 }}>
-              <button className="phone" onClick={() => show(i)} aria-label={`${label(s)} — ${t.openImage}`}>
-                <span className="bezel block">
-                  <span className="glass-screen block">
-                    <img src={src(s.thumb)} alt={label(s)} width={s.tw} height={s.th} loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
-                  </span>
-                </span>
-                <span className="mt-3 block text-center text-[13.5px] font-bold">{label(s)}</span>
-                <span className="lat block text-center text-[11px]" style={{ color: 'var(--ink-3)' }}>{s.path}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      </div>
-
-      {cur && (
-        <div ref={overlayRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label(cur)}
-             className={`lb${closing ? ' lb-closing' : ''}`} onClick={(e) => e.target === e.currentTarget && close()}>
-          <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <div className="flex min-w-0 items-center gap-3">
-              <div key={cur.file} className="lb-fade min-w-0">
-                <p className="truncate text-[15px] font-bold">{label(cur)}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px]" style={{ color: 'var(--ink-3)' }}>
-                  <span>{rtl ? groups[cur.group]?.ar : groups[cur.group]?.en}</span>
-                  <span>·</span>
-                  <span className="lat">{cur.path}</span>
-                  <span>·</span>
-                  <span>{cur.full ? t.fullPage : t.viewport}</span>
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="lat chip px-3 py-1 text-[12px]">{open + 1} / {list.length}</span>
-              <a href={src(cur.file)} target="_blank" rel="noopener noreferrer" className="lb-btn" aria-label={t.openImage} title={t.openImage}>
-                <Icon name="external" size={17} />
-              </a>
-              <button onClick={close} aria-label={t.close} className="lb-btn"><Icon name="x" size={18} /></button>
-            </div>
-          </div>
-
-          <div className="lb-stage" onClick={(e) => e.target === e.currentTarget && close()}>
-            <button className="lb-btn hidden sm:grid" onClick={() => step(-1)} aria-label={rtl ? t.next : t.prev}>
-              <Icon name="chevronLeft" size={20} />
-            </button>
-            <div key={cur.file}
-                 className={`lb-frame${cur.device === 'mobile' ? ' is-phone' : ''} ${dir === 0 ? 'lb-pop' : (dir > 0) !== rtl ? 'lb-from-end' : 'lb-from-start'}`}>
-              {cur.device === 'desktop' && (
-                <div className="shot chrome flex items-center gap-2 px-3" style={{ borderRadius: 0, boxShadow: 'none', border: 0, borderBottom: '1px solid var(--line)', height: 34, cursor: 'default' }}>
-                  <i /><i /><i /><span className="url">{cur.path}</span>
-                </div>
-              )}
-              <div className="lb-scroll">
-                {/* The grid thumbnail stands in until the full capture arrives. */}
-                {loaded !== cur.file && (
-                  <img className="lb-placeholder" src={src(cur.thumb)} alt="" aria-hidden="true"
-                       width={cur.tw} height={cur.th} />
-                )}
-                <img src={src(cur.file)} alt={label(cur)} width={cur.w} height={cur.h} decoding="async"
-                     className={loaded === cur.file ? 'is-loaded' : undefined}
+        <div className="gv-stage" {...touch}>
+          <div key={cur.file} className={`gv-win${cur.device === 'mobile' ? ' is-phone' : ''}`}>
+            <div className="gv-bar"><i /><i /><i /><span className="lat">{cur.path}</span></div>
+            <div className="gv-scroll" tabIndex={0} role="group" aria-label={page.name}>
+              <div style={{ aspectRatio: `${cur.w} / ${cur.h}`, backgroundImage: loaded === cur.file ? undefined : `url(${src(cur.thumb)})` }}>
+                <img src={src(cur.file)} alt={page.name} width={cur.w} height={cur.h} decoding="async"
+                     className={loaded === cur.file ? 'is-in' : undefined}
+                     ref={(el) => { if (el?.complete && el.naturalWidth && loaded !== cur.file) setLoaded(cur.file); }}
                      onLoad={() => setLoaded(cur.file)} />
               </div>
             </div>
-            <button className="lb-btn hidden sm:grid" onClick={() => step(1)} aria-label={rtl ? t.prev : t.next}>
-              <Icon name="chevronRight" size={20} />
-            </button>
-          </div>
-
-          {cur.full && cur.h > cur.w * 0.8 && (
-            <p className="mt-2 text-center text-[12.5px]" style={{ color: 'var(--ink-3)' }}>
-              <Icon name="mouse" size={13} className="inline-block align-[-2px]" /> {t.scrollHint}
-            </p>
-          )}
-
-          <div ref={stripRef} className="lb-strip">
-            {list.map((s, i) => (
-              <button key={s.file} className={s.device === 'mobile' ? 'is-phone' : undefined} aria-current={i === open}
-                      onClick={() => jump(i)} aria-label={label(s)}>
-                <img src={src(s.thumb)} alt="" loading="lazy" decoding="async" />
-              </button>
-            ))}
           </div>
         </div>
-      )}
-    </section>
+
+        <div className="gv-foot">
+          <button type="button" onClick={() => go(at - 1)}><Icon name={rtl ? 'chevronRight' : 'chevronLeft'} size={19} /><span>{t.prevScreen}</span></button>
+          <span className="gv-count lat">{at + 1} / {n}</span>
+          <button type="button" className="gv-more" aria-expanded={listed} aria-controls="gv-list" onClick={() => setListed((v) => !v)}>
+            <Icon name={listed ? 'x' : 'layout'} size={17} />{t.allScreens}<span className="lat">{at + 1}/{n}</span>
+          </button>
+          <button type="button" onClick={() => go(at + 1)}><span>{t.nextScreen}</span><Icon name={rtl ? 'chevronLeft' : 'chevronRight'} size={19} /></button>
+        </div>
+      </div>
+    </div>
   );
 }
