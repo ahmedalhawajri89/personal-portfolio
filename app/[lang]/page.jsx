@@ -213,7 +213,7 @@ export default async function Home({ params }) {
                   </div>
                   <span className="wx-go" aria-hidden="true"><Icon name={arrow} size={22} /></span>
                   {img && (
-                    <figure className="wx-shot" aria-hidden="true">
+                    <figure className="wx-shot" aria-hidden="true" style={mshot ? { '--m-ar': `${mshot.w} / ${mshot.h}` } : undefined}>
                       <div className="wx-bar"><i /><i /><i /><span className="lat">{host(p.demo)}</span></div>
                       <picture>
                         {mshot && <source media="(max-width: 767.98px)" srcSet={src(p.shots, mshot.file)} width={mshot.w} height={mshot.h} />}
