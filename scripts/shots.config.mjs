@@ -29,6 +29,24 @@
 
 const PW = 'password';
 
+// Diwan: one sofa in the customer's bag, and the bag open. Only into an empty
+// bag, so running the shots again does not pile up sofas. The bag is read by
+// its remove buttons: an empty one still links to pieces lately looked at.
+async function fillBag(page) {
+  const at = (path) => new URL(path, page.url()).href;
+  const cart = at('/cart');
+  // A product page in a language switches the session to it: ask for the reader's.
+  const l = await page.evaluate(() => document.documentElement.lang.slice(0, 2));
+  await page.goto(cart, { waitUntil: 'networkidle' });
+  const lines = () => page.locator('form[action*="/cart/"] input[name=_method][value=DELETE], form[action*="/cart/remove"]').count();
+  if (await lines()) return;
+  await page.goto(at(`/${l}/product/modern-sofa`), { waitUntil: 'networkidle' });
+  await Promise.all([page.waitForResponse((r) => r.url().endsWith('/cart/add')), page.click('#addToBag')]);
+  await page.waitForLoadState('networkidle');
+  await page.goto(cart, { waitUntil: 'networkidle' });
+  if (!(await lines())) throw new Error('the bag is still empty');
+}
+
 export const PROJECTS = {
   /* ------------------------------------------------------------ diwan */
   diwan: {
@@ -66,19 +84,12 @@ export const PROJECTS = {
       // Signed in as a customer: put one piece in the bag so the cart and
       // checkout are photographed with something in them.
       { key: 'cart', path: '/{l}/product/modern-sofa', ar: 'السلة', en: 'Cart', group: 'account', as: 'customer', mobile: true,
-        // Only into an empty bag, so running the shots again does not pile up sofas.
-        prep: async (page) => {
-          const product = page.url();
-          await page.goto(new URL('/cart', product).href, { waitUntil: 'networkidle' });
-          if (await page.locator('a[href*="/product/"]').count()) return;
-          await page.goto(product, { waitUntil: 'networkidle' });
-          await page.click('form[action$="/cart/add"] button[type=submit]').catch(() => {});
-          await page.waitForLoadState('networkidle').catch(() => {});
-          await page.goto(new URL('/cart', product).href, { waitUntil: 'networkidle' });
-        } },
+        prep: (page) => fillBag(page) },
       // The city sets the delivery fee; the day is booked from the shop's own delivery days.
       { key: 'checkout', path: '/checkout', ar: 'إتمام الطلب: المدينة ورسومها وموعد التوصيل', en: 'Checkout: city, fee and delivery day', group: 'account', as: 'customer', full: true, mobile: true,
         prep: async (page) => {
+          await fillBag(page);
+          await page.goto(new URL('/checkout', page.url()).href, { waitUntil: 'networkidle' });
           const zone = page.locator('select[name=delivery_zone_id]');
           if (await zone.count()) await zone.selectOption({ index: 1 }).catch(() => {});
           await page.waitForTimeout(400);

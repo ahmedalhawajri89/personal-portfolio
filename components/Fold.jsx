@@ -5,7 +5,7 @@ import { useId, useRef, useState } from 'react';
 /* On a phone a long section shows its opening, then a button to read the rest.
    From 768px up the fold does nothing: the section is shown whole. Folding
    back returns the reader to where the section starts. */
-export default function Fold({ more, less, children }) {
+export default function Fold({ more, less, small, children }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const box = useRef(null);
@@ -14,7 +14,7 @@ export default function Fold({ more, less, children }) {
     if (open) box.current?.scrollIntoView({ block: 'start' });
   };
   return (
-    <div className="fold" data-open={open ? 'true' : 'false'}>
+    <div className={`fold${small ? ' fold-sm' : ''}`} data-open={open ? 'true' : 'false'}>
       <div className="fold-body" id={id} ref={box}>{children}</div>
       <div className="fold-bar">
         <button type="button" className="fold-btn" aria-expanded={open} aria-controls={id} onClick={toggle}>

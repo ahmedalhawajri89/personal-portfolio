@@ -13,7 +13,8 @@ export const AT_WORK = {
 export const MOBILE_WORK = {
   diwan: [['adm-dash', 'لوحة الإدارة', 'Admin overview'], ['checkout', 'إتمام الشراء', 'Checkout'], ['cart', 'السلة', 'Cart'], ['invoice', 'الفاتورة', 'Invoice']],
   booking: [['board', 'لوحة اليوم', 'Today’s board'], ['bookings', 'الحجوزات', 'Bookings'], ['book', 'الحجز', 'Booking']],
-  baydar: [['dashboard', 'لوحة المالك', 'Owner’s dashboard'], ['analytics', 'التحليلات', 'Analytics'], ['orders', 'الطلبات', 'Orders'], ['order', 'تفاصيل طلب', 'An order']],
+  // The dashboard is a step of its own further down the page, so it comes last.
+  baydar: [['analytics', 'التحليلات', 'Analytics'], ['orders', 'الطلبات', 'Orders'], ['order', 'تفاصيل طلب', 'An order'], ['dashboard', 'لوحة المالك', 'Owner’s dashboard']],
   takharruj: [['stu-dash', 'لوحة الطالب', 'Student board'], ['sup-dash', 'لوحة المشرف', 'Supervisor board'], ['dash', 'لوحة الإدارة', 'Admin overview'], ['students', 'الطلاب', 'Students']],
   lamma: [['adm-dash', 'لوحة الإدارة', 'Admin overview'], ['adm-orphans', 'الأطفال', 'Children'], ['portal', 'بوابة الكافل', 'Sponsor portal']],
 };

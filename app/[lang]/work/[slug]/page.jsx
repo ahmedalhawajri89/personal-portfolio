@@ -22,6 +22,7 @@ import Scenes from '../../../../components/Scenes';
 import Curtain from '../../../../components/Curtain';
 import Pointer from '../../../../components/Pointer';
 import Icon from '../../../../components/Icons';
+import Fold from '../../../../components/Fold';
 
 const LIVE = PROJECTS.filter((p) => shotsOf(p.shots).shots.length > 0);
 const pad = (n) => String(n).padStart(2, '0');
@@ -312,6 +313,7 @@ export default async function Project({ params }) {
             </ol>
 
             <p className="cs-k">{d.story.extras}</p>
+            <Fold small more={t.nav.more} less={t.nav.less}>
             <ul className="cs-extras">
               {story.extras.map((x, i) => (
                 <li key={x.h} className="rise" style={{ '--i': i }}>
@@ -320,6 +322,7 @@ export default async function Project({ params }) {
                 </li>
               ))}
             </ul>
+            </Fold>
           </section>
         )}
 
@@ -372,7 +375,7 @@ export default async function Project({ params }) {
         {/* ------------------------------------------------------ gallery */}
         {/* The complete capture set, folded away as evidence rather than the
             argument -- the journey above is what the page says. */}
-        <section className="wrap cs-sec">
+        <section id="gallery" className="wrap cs-sec scroll-mt-24">
           <Head label={d.ch.gallery} h={d.galleryH} lede={d.galleryLede} />
           <Gallery lang={lang} project={p.shots} data={data} collapsible />
         </section>
@@ -380,7 +383,7 @@ export default async function Project({ params }) {
         {/* ------------------------------------------------- next project */}
         {/* The next project as a scene of its own, in its own colour: its
             cover playing, its name large, the promise it makes. */}
-        <nav className="wrap cs-sec" aria-label={d.next_project}>
+        <nav id="next" className="wrap cs-sec" aria-label={d.next_project}>
           <a href={`/${lang}/work/${next.slug}/`} className="cs-next" style={{ '--c': HUE[next.slug] }} data-cursor="view">
             <span className="cs-next-copy">
               <span className="cs-next-k"><span className="lat">{pad(((idx + 1) % LIVE.length) + 1)}</span>{d.next_project}</span>
@@ -397,7 +400,7 @@ export default async function Project({ params }) {
 
       <Footer lang={lang} links={PROFILE.links} />
       <BackToTop lang={lang} />
-      <Dock lang={lang} path={`/work/${slug}/`} chapters={chapters.map(({ id, name }) => ({ id, name }))} title={c.name} />
+      <Dock lang={lang} path={`/work/${slug}/`} chapters={[...chapters.map(({ id, name }) => ({ id, name })), { id: 'next', name: d.next_project }]} title={c.name} />
     </>
   );
 }

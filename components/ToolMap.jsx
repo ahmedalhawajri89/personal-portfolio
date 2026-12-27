@@ -8,8 +8,9 @@ import { useState } from 'react';
    project really uses the tool, and the count beside it. Pointing at a project
    in the legend leaves lit only the keys that project was built with; pointing
    at a key leaves lit only the projects that use it. The keyboard does the
-   same on focus. */
-export default function ToolMap({ projects, groups, label, notUsed }) {
+   same on focus. A tool offered but not in a project yet is a dashed key that
+   says so, with no squares to count. */
+export default function ToolMap({ projects, groups, label, notUsed, onRequest }) {
   const [col, setCol] = useState(-1);
   const [key, setKey] = useState(null);
   const off = () => { setCol(-1); setKey(null); };
@@ -56,6 +57,14 @@ export default function ToolMap({ projects, groups, label, notUsed }) {
                   </li>
                 );
               })}
+              {g.extra?.map((name) => (
+                <li key={name}>
+                  <div className="tk-key tk-ask">
+                    <b className="tk-name lat">{name}</b>
+                    <span className="tk-use">{onRequest}</span>
+                  </div>
+                </li>
+              ))}
             </ul>
           </section>
         ))}

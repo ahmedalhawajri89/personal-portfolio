@@ -538,7 +538,7 @@
     "labelEn": "Checkout: city, fee and delivery day",
     "path": "/checkout",
     "w": 1600,
-    "h": 2738,
+    "h": 2936,
     "tw": 960,
     "th": 600,
     "full": true
@@ -554,7 +554,7 @@
     "labelEn": "Checkout: city, fee and delivery day",
     "path": "/checkout",
     "w": 780,
-    "h": 4562,
+    "h": 6754,
     "tw": 480,
     "th": 1040,
     "full": true
@@ -570,7 +570,7 @@
     "labelEn": "Checkout: city, fee and delivery day",
     "path": "/checkout",
     "w": 1600,
-    "h": 2750,
+    "h": 2956,
     "tw": 960,
     "th": 600,
     "full": true
@@ -586,7 +586,7 @@
     "labelEn": "Checkout: city, fee and delivery day",
     "path": "/checkout",
     "w": 780,
-    "h": 4644,
+    "h": 7074,
     "tw": 480,
     "th": 1040,
     "full": true

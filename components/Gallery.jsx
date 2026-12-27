@@ -96,7 +96,7 @@ export default function Gallery({ lang, project, data, collapsible = false }) {
   );
 
   return (
-    <section id="gallery" className="mt-20 scroll-mt-24">
+    <section className="mt-20">
       {collapsible && (
         <button type="button" onClick={() => setOpenAll((v) => !v)}
                 aria-expanded={openAll} aria-controls="gallery-all"

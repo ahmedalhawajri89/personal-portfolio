@@ -58,7 +58,8 @@ for (const sv of SERVICES) {
 }
 for (const x of HERO_TESTS) {
   if (!slugs.has(x.project)) fail(`test ${x.file}: project "${x.project}" is not a project`);
-  for (const k of ['ar', 'en', 'probAr', 'probEn', 'decAr', 'decEn']) filled(x[k], `test ${x.file}.${k}`);
+  for (const k of ['ar', 'en']) filled(x[k], `test ${x.file}.${k}`);
+  if (x.card) for (const l of ['ar', 'en']) for (const k of ['h', 'before', 'after']) filled(x.card[l]?.[k], `test ${x.file}.card.${l}.${k}`);
 }
 same(PROCESS.ar, PROCESS.en, 'content/site.js PROCESS');
 

@@ -465,8 +465,7 @@ export function Nav({ lang, path = '', home = false, title = '' }) {
         <a href={`/${lang}/`} className="tb-brand">
           <span className="tb-logo"><Logo /></span>
           <span className="tb-id">
-            <span className="tb-name">{PROFILE.name[lang]}</span>
-            <span className={`tb-role${lang === 'ar' ? '' : ' lat'}`}>{t.about.role}</span>
+            <Wordmark name={PROFILE.name[lang]} ar={lang === 'ar'} />
           </span>
         </a>
 
@@ -497,8 +496,10 @@ export function Nav({ lang, path = '', home = false, title = '' }) {
           <ThemeToggle lang={lang} />
           </span>
           <a href={link('contact')} className="tb-cta" data-magnetic aria-label={t.nav.cta}>
-            {roll(t.nav.cta)}
-            <span className="tb-cta-dot" aria-hidden="true" />
+            <span className="tb-cta-t">{roll(t.nav.cta)}</span>
+            <span className="tb-cta-dot" aria-hidden="true">
+              {[0, 1].map((k) => <svg key={k} width="18" height="18" viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" /></svg>)}
+            </span>
           </a>
         </div>
       </header>
@@ -507,11 +508,27 @@ export function Nav({ lang, path = '', home = false, title = '' }) {
   );
 }
 
+/* The name as a wordmark: two lines set to one width. In English the first
+   name is heavy and the family name light and smaller; in Arabic a kashida
+   stretches the first name to the length of the second. Hovering draws the
+   marker under it. */
+function Wordmark({ name, ar }) {
+  const [first, ...rest] = name.split(' ');
+  return (
+    <span className="nmk">
+      <span className="sr-only">{name}</span>
+      <span className="nmk-1" aria-hidden="true">
+        {ar ? <>{first.slice(0, -1)}{'\u200D'}<span className="nmk-k"><span>{'ـ'.repeat(12)}</span></span>{'\u200D'}{first.slice(-1)}</> : first}
+      </span>
+      <span className="nmk-2" aria-hidden="true">{rest.join(' ')}</span>
+    </span>
+  );
+}
+
 /* The mark. A and H sharing a stem -- the A's right leg is the H's left --
    and the bar that joins them is an orange check mark: the name, and a
-   passing test for the way the work is held up. On load the letters write
-   themselves and the check is ticked after them; on
-   hover the check is ticked again. The same geometry as /favicon.svg, so the
+   passing test for the way the work is held up. It is whole from the first
+   frame (without its check it reads "AI"); on hover the check is ticked. The same geometry as /favicon.svg, so the
    tab and the page carry one mark, and it inverts with the theme through the
    ink and paper tokens. Still for reduced motion. */
 export function Logo({ size = 34 }) {

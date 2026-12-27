@@ -12,8 +12,19 @@ export const CV_FILE = '/cv/Ahmed-Al-Hawajri-CV.pdf';
 // Made from the PDF by scripts/cv-pages.py; run it again whenever the PDF
 // changes, or the pictures will show the old one.
 const PAGES = [
-  { src: '/cv/page-1.webp', w: 1240, h: 1605 },
-  { src: '/cv/page-2.webp', w: 1240, h: 1605 },
+  { src: '/cv/page-1.webp', w: 1240, h: 1755 },
+  { src: '/cv/page-2.webp', w: 1240, h: 1755 },
+];
+// The document's own sections, as measured in the PDF: the page, the top of
+// the heading and its two sides, in percent of the page. They drive the index
+// above the pages and the marker drawn over a heading. Measure them again if
+// the PDF changes. The names are in lib/i18n.js (cv.parts), in this order.
+const PARTS = [
+  { page: 0, y: 16.99, x: 8.07, w: 22.75 },
+  { page: 0, y: 26.88, x: 8.07, w: 16.44 },
+  { page: 0, y: 47.72, x: 8.07, w: 9.23 },
+  { page: 1, y: 47.1, x: 8.07, w: 10.06 },
+  { page: 1, y: 52.35, x: 8.07, w: 10.95 },
 ];
 // Where each fact goes when it is followed.
 const HREF = {
@@ -48,13 +59,13 @@ export function CvButton({ lang, variant = 'ghost', compact = false }) {
   );
 }
 
-/* The résumé as paper on a desk. One side carries the person -- the mark,
-   the name, the facts, each one something to act on -- and the two ways to
-   take the document away; the other is the desk, with the two pages lying
-   on it to read, and a count of the page in view.
+/* The résumé as a file on a desk. One side is the cover: the photo, the
+   name, the facts, each one something to act on, and the two ways to take
+   the document away. The other is the desk with the pages on it, under an
+   index of the document's own sections: a section's tab brings it up and
+   draws the marker over its heading, and the tabs follow the reading.
 
-   It opens like the site's curtain: the room dims, the sheet is wiped up
-   from the bottom, the mark draws itself, the name rises out of its mask,
+   The sheet is wiped up from the bottom, the name rises out of its mask,
    the facts follow, and the pages are laid down one after the other, each
    turning straight as it lands. Closing plays it backwards, quicker. For
    reduced motion it simply appears and goes. */
@@ -65,7 +76,8 @@ function CvViewer({ lang, onClose }) {
   const desk = useRef(null);
   const tl = useRef(null);
   const leaving = useRef(false);
-  const [page, setPage] = useState(1);
+  const [part, setPart] = useState(-1);
+  const held = useRef(false);
   const [copied, setCopied] = useState(false);
 
   const close = () => {
@@ -101,21 +113,16 @@ function CvViewer({ lang, onClose }) {
   useEffect(() => {
     let gone = false;
     if (!matchMedia(MOTION_OK).matches) return;
-    Promise.all([loadMotion(), import('gsap/DrawSVGPlugin')]).then(([{ gsap }, { DrawSVGPlugin }]) => {
+    loadMotion().then(({ gsap }) => {
       if (gone || !root.current) return;
-      gsap.registerPlugin(DrawSVGPlugin);
       const el = root.current;
       const $ = (s) => el.querySelectorAll(s);
       const lean = rtl ? -1 : 1;
-      // Full screen on a phone, so square corners there.
-      const r = matchMedia('(min-width: 900px)').matches ? 22 : 0;
       tl.current = gsap.timeline({ defaults: { ease: 'expo.out' } })
         .fromTo(el.querySelector('.cvx-veil'), { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' })
         .fromTo(el.querySelector('.cvx-sheet'),
-          { clipPath: `inset(100% 0% 0% 0% round ${r}px)` },
-          { clipPath: `inset(0% 0% 0% 0% round ${r}px)`, duration: 0.85, ease: 'expo.inOut' }, 0.05)
-        .fromTo($('.cvx-a'), { drawSVG: 0 }, { drawSVG: '100%', duration: 0.6, ease: 'power2.inOut' }, 0.55)
-        .fromTo($('.cvx-check'), { drawSVG: 0 }, { drawSVG: '100%', duration: 0.35, ease: 'power2.out' }, '>-0.05')
+          { clipPath: 'inset(100% -14px -14px -14px)' },
+          { clipPath: 'inset(0% -14px -14px -14px)', duration: 0.85, ease: 'expo.inOut' }, 0.05)
         .from($('.cvx-rise'), { yPercent: 110, duration: 0.9, stagger: 0.07 }, 0.6)
         .from($('.cvx-in'), { y: 18, opacity: 0, duration: 0.7, stagger: 0.05 }, 0.75)
         .from($('.cvx-page'), {
@@ -125,16 +132,33 @@ function CvViewer({ lang, onClose }) {
     return () => { gone = true; tl.current?.kill(); };
   }, [rtl]);
 
-  // The page in view, for the count in the desk's bar. The desk scrolls on
-  // a wide screen; on a phone the whole sheet does.
+  // The section being read, for the index. The desk scrolls on a wide
+  // screen; on a phone the whole sheet does. A tab that was pressed stays lit
+  // until the reader scrolls: the last sections may not reach the top.
+  const scroller = () => (matchMedia('(min-width: 900px)').matches ? desk.current : root.current.querySelector('.cvx-sheet'));
+  const marks = () => [...desk.current.querySelectorAll('.cvx-hl')];
   useEffect(() => {
-    const scroller = matchMedia('(min-width: 900px)').matches ? desk.current : root.current.querySelector('.cvx-sheet');
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) setPage(Number(e.target.dataset.n));
-    }), { root: scroller, threshold: 0.4 });
-    desk.current.querySelectorAll('.cvx-page').forEach((p) => io.observe(p));
-    return () => io.disconnect();
+    const el = scroller();
+    const free = () => { held.current = false; };
+    const read = () => {
+      if (held.current) return;
+      const line = el.getBoundingClientRect().top + el.clientHeight * 0.4;
+      let k = -1;
+      marks().forEach((m, n) => { if (m.getBoundingClientRect().top < line) k = n; });
+      setPart(k);
+    };
+    const ev = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    el.addEventListener('scroll', read, { passive: true });
+    ev.forEach((x) => el.addEventListener(x, free, { passive: true }));
+    return () => { el.removeEventListener('scroll', read); ev.forEach((x) => el.removeEventListener(x, free)); };
   }, []);
+  const go = (k) => {
+    const el = scroller(), m = marks()[k];
+    held.current = true;
+    setPart(k);
+    const top = el.scrollTop + m.getBoundingClientRect().top - el.getBoundingClientRect().top - (el === desk.current ? 40 : 90);
+    el.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
   const copy = async (txt) => {
     try { await navigator.clipboard.writeText(txt); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {}
@@ -146,17 +170,17 @@ function CvViewer({ lang, onClose }) {
       <div className="cvx-sheet" role="dialog" aria-modal="true" aria-labelledby="cvx-name" tabIndex={-1}>
         <aside className="cvx-side">
           <div className="cvx-head">
-            <svg className="cvx-mark" viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="14" />
-              <path className="cvx-a" d="M12 50 L27 14 V50 M52 14 V50" />
-              <path className="cvx-check" d="M18 36 L25 42 L52 24" />
-            </svg>
-            <p className="cvx-k"><span className="cvx-mask"><span className="cvx-rise">{t.title}</span></span></p>
+            <p className="sec-label">{t.title}</p>
             <button type="button" onClick={close} className="cvx-x" aria-label={T[lang].detail.close}><Icon name="x" size={18} /></button>
           </div>
 
-          <h2 id="cvx-name" className="cvx-name"><span className="cvx-mask"><span className="cvx-rise">{t.name}</span></span></h2>
-          <p className="cvx-role"><span className="cvx-mask"><span className="cvx-rise">{t.role}</span></span></p>
+          <div className="cvx-who">
+            <img src="/ahmed.webp" alt="" width="400" height="400" decoding="async" />
+            <div>
+              <h2 id="cvx-name" className="cvx-name"><span className="cvx-mask"><span className="cvx-rise">{t.name}</span></span></h2>
+              <p className="cvx-role"><span className="cvx-mask"><span className="cvx-rise">{t.role}</span></span></p>
+            </div>
+          </div>
 
           <ul className="cvx-facts">
             {t.facts.map(([icon, txt]) => {
@@ -166,11 +190,11 @@ function CvViewer({ lang, onClose }) {
               return (
                 <li key={txt} className="cvx-in">
                   {href
-                    ? <a href={href} target={icon === 'mail' ? undefined : '_blank'} rel="noopener noreferrer" className="cvx-fact">{body}<span className="cvx-go" aria-hidden="true">↗</span></a>
+                    ? <a href={href} target={icon === 'mail' ? undefined : '_blank'} rel="noopener noreferrer" className="cvx-fact">{body}</a>
                     : <span className="cvx-fact">{body}</span>}
                   {icon === 'mail' && (
-                    <button type="button" className="cvx-copy" onClick={() => copy(txt)} aria-label={copied ? t.copied : t.copy}>
-                      <Icon name={copied ? 'check' : 'copy'} size={14} /><span>{copied ? t.copied : t.copy}</span>
+                    <button type="button" className="cvx-copy" onClick={() => copy(txt)} aria-label={copied ? t.copied : t.copy} title={copied ? t.copied : t.copy}>
+                      <Icon name={copied ? 'check' : 'copy'} size={17} />
                     </button>
                   )}
                 </li>
@@ -179,21 +203,24 @@ function CvViewer({ lang, onClose }) {
           </ul>
 
           <div className="cvx-acts cvx-in">
-            <a href={CV_FILE} download className="btn btn-primary"><Icon name="download" size={16} />{t.download}</a>
-            <a href={CV_FILE} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Icon name="external" size={16} />{t.open}</a>
+            <a href={CV_FILE} download className="cvx-dl"><span>{t.download}</span><i aria-hidden="true"><Icon name="download" size={20} /><Icon name="download" size={20} /></i></a>
+            <a href={CV_FILE} target="_blank" rel="noopener noreferrer" className="cvx-open">{t.open}<Icon name="external" size={16} /></a>
           </div>
           <p className="cvx-meta cvx-in">{t.meta}</p>
         </aside>
 
         <div className="cvx-desk">
-          <div className="cvx-bar">
-            <span className="lat">Ahmed-Al-Hawajri-CV.pdf</span>
-            <span className="cvx-count lat" aria-live="polite">{t.page} {page} / {PAGES.length}</span>
-          </div>
+          <nav className="cvx-bar" aria-label={t.index}>
+            {t.parts.map((x, k) => <button key={x} type="button" aria-current={part === k ? 'true' : undefined} onClick={() => go(k)}>{x}</button>)}
+          </nav>
           <div className="cvx-paper" ref={desk} tabIndex={0} aria-label={t.title}>
             {PAGES.map((p, k) => (
-              <img key={p.src} className="cvx-page" data-n={k + 1} src={p.src} width={p.w} height={p.h}
-                   alt={`${t.title}, ${t.page} ${k + 1}`} decoding="async" loading={k ? 'lazy' : 'eager'} />
+              <div key={p.src} className="cvx-page">
+                <img src={p.src} width={p.w} height={p.h} alt={`${t.title}, ${t.page} ${k + 1}`} decoding="async" />
+                {PARTS.map((m, n) => m.page === k && (
+                  <span key={n} className={`cvx-hl${part === n ? ' is-on' : ''}`} style={{ top: `${m.y - 0.25}%`, left: `${m.x - 0.7}%`, width: `${m.w + 1.4}%` }} aria-hidden="true" />
+                ))}
+              </div>
             ))}
           </div>
         </div>

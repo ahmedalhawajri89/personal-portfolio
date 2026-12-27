@@ -15,7 +15,8 @@ import { ShapeDefs, Shape } from '../../components/Shapes';
 import BigHead from '../../components/BigHead';
 import ShapeMotion from '../../components/ShapeMotion';
 import BehindScreen from '../../components/BehindScreen';
-import RuleStack from '../../components/RuleStack';
+import Rules from '../../components/Rules';
+import Process from '../../components/Process';
 import Problems from '../../components/Problems';
 import AlsoSentence from '../../components/AlsoSentence';
 import ToolMap from '../../components/ToolMap';
@@ -83,8 +84,8 @@ export default async function Home({ params }) {
   const arrow = ar ? 'arrowLeft' : 'arrowRight';
   // The one big word each section opens with (components/BigHead.jsx).
   const BIG = ar
-    ? { work: 'أعمالي', services: 'خدماتي', problems: 'مشكلات', proof: 'من الداخل', rules: 'قواعدي', skills: 'أدواتي', process: 'طريقتي', about: 'من أنا', together: 'الاتفاق', contact: 'تواصل' }
-    : { work: 'Portfolio', services: 'Services', problems: 'Problems', proof: 'Inside', rules: 'Rules', skills: 'Toolkit', process: 'Process', about: 'About Me', together: 'Terms', contact: 'Contact' };
+    ? { work: 'أعمالي', services: 'خدماتي', problems: 'حلولي', proof: 'كيف يعمل', rules: 'قواعدي', skills: 'أدواتي', process: 'الخطوات', about: 'من أنا', together: 'الاتفاق', contact: 'تواصل' }
+    : { work: 'Portfolio', services: 'Services', problems: 'Solutions', proof: 'How it works', rules: 'Rules', skills: 'Toolkit', process: 'Process', about: 'About Me', together: 'Terms', contact: 'Contact' };
   const live = PROJECTS.filter((p) => shotsOf(p.shots).shots.length > 0);
   const totalPages = live.reduce((n, p) => n + pagesOf(p.shots), 0);
   const host = (u) => { try { return new URL(u).host; } catch { return ''; } };
@@ -94,10 +95,6 @@ export default async function Home({ params }) {
   // `Vue 3.5` and `Tailwind CSS` finds `Tailwind 4`. Used by the tools.
   const head = (x) => x.toLowerCase().split(/[\s.]/)[0];
 
-  // Words used inside the rule scenes. Code identifiers stay in English.
-  const V = ar
-    ? { stored: 'مُخزَّن', derived: 'مُشتقّ', approved: 'مُعتمَد', reversal: 'قيد مضاد', rows: 'عدد السجلات', query: 'زمن الاستعلام', server: 'من جهة الخادم' }
-    : { stored: 'stored', derived: 'derived', approved: 'approved', reversal: 'counter-entry', rows: 'rows', query: 'query time', server: 'server-side' };
   // Where each rule came from: the projects it was learned in.
   const ORIGINS = [
     ['diwan', 'booking', 'takharruj', 'lamma', 'baydar'],
@@ -268,44 +265,40 @@ export default async function Home({ params }) {
         </section>
 
         {/* ------------------------------------------------------ problems */}
-        {/* What this work actually taught: real situations from the projects,
-            each with the decision taken and the test that keeps it solved. */}
+        {/* Real situations from the projects, each drawn as it went wrong and
+            as it works now (components/Problems.jsx). */}
         <section id="problems" className="wrap scroll-mt-24 pt-28 sm:pt-36">
-          <BigHead word={BIG.problems} rtl={ar} />
+          <BigHead word={BIG.problems} rtl={ar}><SectionHead eyebrow={t.problems.eyebrow} h={t.problems.h} lede={t.problems.lede} hue="var(--h-test)" /></BigHead>
           <Problems
             lang={lang}
-            tests={HERO_TESTS}
+            tests={['PassageTest', 'ConcurrentBookingTest', 'OrderHistoryTest', 'FieldRedactionTest', 'DisbursementRecordTest', 'OrphanGridSortTest'].map((f) => HERO_TESTS.find((x) => x.file === `${f}.php`))}
             projects={Object.fromEntries(PROJECTS.map((pr) => [pr.slug, { name: pr[lang].name, repo: pr.repo, hue: HUE[pr.slug] }]))}
-            labels={{ solved: t.problems.solved, passed: t.proof.passed, decision: t.problems.decision, repo: t.proof.repo }}
-          >
-            <SectionHead eyebrow={t.problems.eyebrow} h={t.problems.h} lede={t.problems.lede} hue="var(--h-test)" />
-          </Problems>
+            labels={{ before: t.problems.before, after: t.problems.after, passed: t.proof.passed, repo: t.proof.repo }}
+            scenes={t.problems.scenes}
+          />
         </section>
 
         {/* --------------------------------------------------- behind the screen */}
-        {/* One order, seen from further and further in: a window whose screen
-            lifts away layer by layer (components/BehindScreen.jsx). */}
+        {/* Two customers and the last chair: the system on one board, a step
+            at a time (components/BehindScreen.jsx). */}
         <section id="proof" className="scroll-mt-24 pt-28 sm:pt-36">
           <div className="wrap bs-head">
             <BigHead word={BIG.proof} rtl={ar}><SectionHead eyebrow={t.proof.eyebrow} h={t.proof.h} lede={t.proof.lede} hue="var(--h-test)" /></BigHead>
           </div>
-          <Fold more={t.nav.more} less={t.nav.less}>
           <BehindScreen
-            parts={t.proof.parts}
-            ui={{ item: t.services.ui.item, left: t.services.ui.left, add: t.services.ui.add, reserved: t.services.ui.reserved, lock: t.proof.lock }}
-            tests={HERO_TESTS.slice(0, 3).map((x) => x.file.replace('.php', ''))}
-            outside={t.proof.outside}
-            jumpLabel={t.proof.jump}
+            steps={t.proof.steps} ui={t.proof.board} jumpLabel={t.proof.jump}
+            tests={['StockTest.php', 'ConcurrentBookingTest.php', 'OrderHistoryTest.php'].map((f) => HERO_TESTS.find((x) => x.file === f)).map((x) => ({
+              file: x.file, rule: x[lang], at: `${PROJECTS.find((pr) => pr.slug === x.project).slug}/tests/${x.file}`,
+            }))}
           />
-          </Fold>
         </section>
 
         {/* --------------------------------------------------------- rules */}
-        <section id="rules" className="rp-sec scroll-mt-24 pt-28 sm:pt-36">
-          {/* Six rules on a stage that holds the screen: each floods in from
-              its number and covers the last (components/RuleStack.jsx). */}
-          <div className="wrap"><BigHead word={BIG.rules} rtl={ar} /></div>
-          <Fold more={t.nav.more} less={t.nav.less}><RuleStack eyebrow={t.rules.eyebrow} h={t.rules.h} lede={t.rules.lede} rules={PROCESS[lang]} origins={ORIGINS} V={V} fromLabel={t.rules.from} jumpLabel={t.rules.eyebrow} /></Fold>
+        {/* Six rules, each with a small example the reader can try to break
+            (components/Rules.jsx). */}
+        <section id="rules" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+          <BigHead word={BIG.rules} rtl={ar}><SectionHead eyebrow={t.rules.eyebrow} h={t.rules.h} lede={t.rules.lede} hue="var(--h-api)" /></BigHead>
+          <Fold more={t.nav.more} less={t.nav.less}><Rules lang={lang} rules={PROCESS[lang]} play={t.rules.play} origins={ORIGINS} fromLabel={t.rules.from} /></Fold>
         </section>
 
         {/* ---------------------------------------------------------- tools */}
@@ -317,10 +310,10 @@ export default async function Home({ params }) {
         <section id="skills" className="wrap scroll-mt-24 pt-28 sm:pt-36">
           <BigHead word={BIG.skills} rtl={ar}><SectionHead eyebrow={t.skills.eyebrow} h={t.skills.h} lede={t.skills.lede} hue="var(--h-db)" /></BigHead>
           <ToolMap
-            label={t.skills.h} notUsed={t.skills.notUsed}
+            label={t.skills.h} notUsed={t.skills.notUsed} onRequest={t.skills.onRequest}
             projects={PROJECTS.map((pr) => ({ slug: pr.slug, name: pr[lang].name, hue: HUE[pr.slug], href: `/${lang}/work/${pr.slug}/` }))}
             groups={CAPABILITIES.map((cap) => ({
-              key: cap.key, h: cap[lang].h, b: cap[lang].b, hue: CAP_HUE[cap.key],
+              key: cap.key, h: cap[lang].h, b: cap[lang].b, hue: CAP_HUE[cap.key], extra: cap.onRequest,
               // Laravel is PHP: a project listing only `Laravel 12` still uses PHP.
               tools: cap.items.map((label) => {
                 const key = head(label);
@@ -335,32 +328,12 @@ export default async function Home({ params }) {
         {/* What happens after a client writes, stage by stage: the order is
             the real one, so the stages are numbered. The engineering rules
             above are how the work is done; this is how working together goes. */}
-        {/* A route: the heading holds still on one side while the five
-            stages pass on the other, along a line that fills as they are
-            read; each stage's number thickens and lights as it is reached. */}
+        {/* Told on one example, with one sheet that turns from the message
+            into the working app (components/Process.jsx). */}
         <section id="process" className="wrap scroll-mt-24 pt-28 sm:pt-36">
-          <BigHead word={BIG.process} rtl={ar} />
-          <div className="rt">
-            <div className="rt-head">
-              <SectionHead eyebrow={t.process.eyebrow} h={t.process.h} lede={t.process.lede} hue="var(--accent)" />
-              <a href="#contact" className="pill wf-cta">{t.hero.cta2} <Icon name={arrow} size={15} /></a>
-            </div>
-            <div className="rt-list" data-m="route">
-              <span className="rt-rail" aria-hidden="true"><span className="rt-fill" /></span>
-              <ol className="rt-ol">
-              {t.process.steps.map((st, i) => (
-                <li key={st.h} className="rt-step">
-                  <span className="rt-dot" aria-hidden="true" />
-                  <span className="rt-n lat" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <div className="rt-copy">
-                    <h3 className="rt-h">{st.h}</h3>
-                    <p className="rt-b">{st.b}</p>
-                  </div>
-                </li>
-              ))}
-              </ol>
-            </div>
-          </div>
+          <BigHead word={BIG.process} rtl={ar}><SectionHead eyebrow={t.process.eyebrow} h={t.process.h} lede={t.process.lede} hue="var(--accent)" /></BigHead>
+          <Process steps={t.process.steps} x={t.process.example} labels={t.process.labels} />
+          <a href="#contact" className="pill wf-cta">{t.hero.cta2} <Icon name={arrow} size={15} /></a>
         </section>
 
         {/* --------------------------------------------------------- about */}

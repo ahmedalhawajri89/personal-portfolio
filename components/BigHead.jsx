@@ -66,7 +66,7 @@ export default function BigHead({ word, rtl, art, children, className = '' }) {
           // The word slides in from the reading side as the section arrives.
           gsap.from([w.current, over.current].filter(Boolean), {
             xPercent: rtl ? -22 : 22, ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: 0.6, onUpdate: clip, onRefresh: clip },
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 45%', scrub: 0.6, onUpdate: clip, onRefresh: clip },
           });
           // The stretch follows the scroll in, then gives a little under a hover.
           const words = [w.current, over.current].filter(Boolean);
@@ -84,9 +84,9 @@ export default function BigHead({ word, rtl, art, children, className = '' }) {
           let full = room();
           const grow = ks.length
             ? gsap.fromTo(ks, { width: 0 }, { width: () => full, ease: 'power2.inOut', immediateRender: true,
-                scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 30%', scrub: 0.9, invalidateOnRefresh: true, onRefresh: () => { full = room(); } } })
+                scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: 0.9, invalidateOnRefresh: true, onRefresh: () => { full = room(); } } })
             : gsap.fromTo(words, { fontStretch: '75%', letterSpacing: '-0.075em' }, { fontStretch: '100%', letterSpacing: '-0.055em', ease: 'power2.inOut',
-                scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 30%', scrub: 0.9 } });
+                scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: 0.9 } });
           const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
           if (fine) {
             const enter = () => (ks.length

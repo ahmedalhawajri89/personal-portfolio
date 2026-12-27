@@ -36,9 +36,9 @@ export default function Motion() {
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray('[data-m="lines"]').forEach((el) => {
           SplitText.create(el, {
-            type: 'lines', mask: 'lines', autoSplit: true, aria: 'none',
+            type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true, aria: 'none',
             onSplit: (self) => gsap.from(self.lines, {
-              yPercent: 105, duration: 1, ease: 'expo.out', stagger: 0.09,
+              yPercent: 150, duration: 1, ease: 'expo.out', stagger: 0.09,
               scrollTrigger: { trigger: el, start: 'top 88%', once: true },
             }),
           });
@@ -128,22 +128,6 @@ export default function Motion() {
           gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 80%', once: true } })
             .fromTo(a, { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', immediateRender: false })
             .fromTo(c, { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out', immediateRender: false });
-        });
-
-        // How I work: the line fills with the reading, and each stage is
-        // reached (its number thickens, its dot lights) as it crosses the
-        // middle of the screen; the one in the middle is the current one.
-        gsap.utils.toArray('[data-m="route"]').forEach((el) => {
-          const fill = el.querySelector('.rt-fill'), steps = el.querySelectorAll('.rt-step');
-          if (!fill || !steps.length) return;
-          el.classList.add('is-live');
-          gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top 55%', end: 'bottom 55%', scrub: 0.4 } });
-          steps.forEach((st) => {
-            ScrollTrigger.create({ trigger: st, start: 'top 55%', end: 'bottom 55%',
-              onToggle: (s) => st.classList.toggle('is-now', s.isActive),
-              onEnter: () => st.classList.add('is-reached'), onLeaveBack: () => st.classList.remove('is-reached') });
-          });
         });
 
         // The tool map: the dots arrive in a wave across the grid, from the
