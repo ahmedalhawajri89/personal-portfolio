@@ -1957,7 +1957,7 @@ html:not([lang="ar"]) .pill{font-family:var(--mono);font-size:13px;font-weight:5
 .ct-n{border-radius:2px}
 
 /* small labels read as code in English */
-html:not([lang="ar"]) :is(.pc-kind,.cs-crumb,.cs-next-k,.ab2-role){font-family:var(--mono);font-weight:400;letter-spacing:0}
+html:not([lang="ar"]) :is(.pc-kind,.cs-crumb,.cs-next-k){font-family:var(--mono);font-weight:400;letter-spacing:0}
 
 /* case page headline gets the site's English face */
 html:not([lang="ar"]) .cs-name{font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.05em}
@@ -1984,7 +1984,7 @@ html:not([lang="ar"]) .cs-name{font-family:'Bricolage',system-ui,sans-serif;font
 .bh-copy > .sec-head{margin-bottom:0}
 .bh:not(:has(.bh-copy > *)) .bh-grid{display:none}
 .bh:not(:has(.bh-copy > *)) .bh-word{margin-bottom:0}
-html:not([lang="ar"]) .bh-copy .sec-lede{font-family:var(--mono);font-size:15.5px;line-height:1.95;letter-spacing:-.01em}
+html:not([lang="ar"]) .bh-copy .sec-lede{font-size:16.5px;line-height:1.7;letter-spacing:0}
 
 /* with a picture: it rises over the word, and the word turns to outline there */
 .bh.has-art .bh-word{margin-bottom:-.34em}
@@ -2004,8 +2004,8 @@ html:not([lang="ar"]) .bh-copy .sec-lede{font-family:var(--mono);font-size:15.5p
 .ab3-face .ab2-seal{inset-inline-start:-18px;inset-inline-end:auto;bottom:-18px;border-radius:var(--edge);border:1.5px solid var(--ink)}
 .bh-about .ab2-name{margin-top:14px;font-size:clamp(34px,3.6vw,56px)}
 html:not([lang="ar"]) .bh-about .ab2-name{font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.045em}
-html:not([lang="ar"]) .bh-about :is(.ab2-prose,.ab2-role){font-family:var(--mono);font-size:15px;line-height:1.95;letter-spacing:-.01em}
-html:not([lang="ar"]) .bh-about .ab2-role{font-size:13px;font-weight:400}
+html:not([lang="ar"]) .bh-about :is(.ab2-prose,.ab2-role){font-size:16.5px;line-height:1.7;letter-spacing:0}
+html:not([lang="ar"]) .bh-about .ab2-role{font-size:15px;font-weight:400}
 .bh-about .ab2-quote{font-size:clamp(20px,1.8vw,26px)}
 .bh{overflow-x:clip}
 /* without a picture: the heading on one side, its words on the other */
@@ -2042,7 +2042,7 @@ html:not([lang="ar"]) .tk-p{font-family:var(--mono);font-weight:400;font-size:13
 html:not([lang="ar"]) .tk-gh h3{font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.03em}
 .tk-gh h3 span{background:linear-gradient(color-mix(in srgb,var(--c) 32%,transparent),color-mix(in srgb,var(--c) 32%,transparent)) no-repeat 0 88%/100% .38em}
 .tk-gh p{margin:8px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
-html:not([lang="ar"]) .tk-gh p{font-family:var(--mono);font-size:12.5px;letter-spacing:-.01em}
+html:not([lang="ar"]) .tk-gh p{font-size:14.5px;letter-spacing:0}
 .tk-keys{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 @media (max-width:639.98px){.tk-keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* a key: square edges, a hard shadow it presses into */
@@ -2173,7 +2173,7 @@ html:not([lang="ar"]) .pc-copy .pc-q{font-family:var(--mono);font-size:13.5px;li
   --accent-solid:inherit;--on-accent:inherit;--accent-ink:inherit;--glass:inherit;--ok:inherit;color-scheme:inherit;
   background:transparent;border-top:1.5px solid var(--ink)}
 html:not([lang="ar"]) :is(.finale,.ct2-h){font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.045em}
-html:not([lang="ar"]) .ct2-b{font-family:var(--mono);font-size:15px;line-height:1.95;letter-spacing:-.01em}
+html:not([lang="ar"]) .ct2-b{font-size:16.5px;line-height:1.7;letter-spacing:0}
 /* small labels: sentence case, mono, with the accent dash the section labels carry */
 .ct-h{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--ink-2)}
 .ct-h::before{content:'';width:22px;height:1.5px;background:var(--accent)}
@@ -2199,7 +2199,7 @@ html:not([lang="ar"]) .chip{font-family:var(--mono);font-weight:400;font-size:12
 .foot{border-top:1.5px solid var(--ink)}
 .foot-copy{border-radius:2px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--mono);font-weight:400}
 .foot-copy:hover{background:var(--ink);color:var(--bg)}
-html:not([lang="ar"]) .foot-base-row{font-family:var(--mono);font-size:12.5px}
+html:not([lang="ar"]) .foot-base-row{font-size:14px}
 .foot-base-row{border-top:1.5px solid var(--ink)}
 
 /* ---- the phone's bar, the same block as the header ---- */
@@ -2221,7 +2221,7 @@ html:not([lang="ar"]) .isl-links a{font-family:'Bricolage',system-ui,sans-serif;
 html:not([lang="ar"]) .isl-cta{font-family:var(--mono);font-weight:500;font-size:14px}
 
 /* ---- working together, on paper ---- */
-html:not([lang="ar"]) .wt-q p{font-family:var(--mono);font-size:14px;line-height:1.95;letter-spacing:-.01em}
+html:not([lang="ar"]) .wt-q p{font-size:16px;line-height:1.7;letter-spacing:0}
 .wt-faq{border-top:1.5px solid var(--ink)}
 .wt-faq-h{padding-top:24px}
 html:not([lang="ar"]) .wt-faq-h{font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.035em}
@@ -2235,7 +2235,7 @@ html:not([lang="ar"]) .wt-faq-h{font-family:'Bricolage',system-ui,sans-serif;fon
 html:not([lang="ar"]) .sv-label{font-family:var(--mono);font-weight:500;font-size:13.5px}
 html:not([lang="ar"]) .sv-say{font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.035em}
 .sv-facts dt{color:var(--ink)}
-html:not([lang="ar"]) .sv-facts dt,html:not([lang="ar"]) .sv-facts dd{font-family:var(--mono);font-size:13.5px}
+html:not([lang="ar"]) .sv-facts dt,html:not([lang="ar"]) .sv-facts dd{font-size:15px}
 .sv{border-bottom:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 
 /* ---- case pages, on paper ---- */
@@ -2641,7 +2641,7 @@ html:not([lang="ar"]) .oc-say h3{font-family:'Bricolage',system-ui,sans-serif;fo
 .oc-say h3 span{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 88%/100% .24em}
 [dir="rtl"] .oc-say h3 span{background-position:100% 88%}
 .oc-say p{max-width:46ch;margin:12px 0 0;font-size:16.5px;line-height:1.8;color:var(--ink-2)}
-html:not([lang="ar"]) .oc-say p{font-family:var(--mono);font-size:15px;line-height:1.85;letter-spacing:-.01em}
+html:not([lang="ar"]) .oc-say p{font-size:16px;line-height:1.7;letter-spacing:0}
 .js .oc-say li{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .js .oc-say li.is-past{transform:translateY(-18px)}
 .js .oc-say li.is-on{opacity:1;transform:none;transition-delay:.15s}
@@ -3630,3 +3630,9 @@ html:not([lang="ar"]) .gx-h{font-family:'Bricolage',system-ui,sans-serif;font-we
 @media (max-width:400px){.cs-crumb > i{display:none}}
 /* an image that failed is being fetched again (see the boot script) */
 img[data-retry]{opacity:0!important}
+/* English reads in the text face; the code face stays for labels and code */
+html[lang="en"] .hr-lede{font-family:inherit;font-size:16.5px;line-height:1.7;letter-spacing:0}
+html[lang="en"] .wx-hook{font-family:inherit;font-size:15px;line-height:1.6}
+/* the footer's email: a full finger's height to tap, the underline where it was */
+.foot-mail a{position:relative}
+.foot-mail a::after{content:"";position:absolute;inset:50% 0 auto;height:48px;transform:translateY(-50%)}
