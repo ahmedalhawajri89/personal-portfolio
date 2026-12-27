@@ -3619,3 +3619,14 @@ html:not([lang="ar"]) .gx-h{font-family:'Bricolage',system-ui,sans-serif;font-we
   .gv-foot button:not(.gv-more) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media (prefers-reduced-motion:reduce){.gv,.gv.is-leaving,.gv-win{animation:none}.gx-leaf,.gv-side,.gv-side.is-open,.gv-scroll img{transition:none}}
+@media (max-width:1023.98px){
+  /* a long address must not widen its sheet */
+  .sh > li,.sh-b,.sh-bar{min-width:0}
+}
+@media (max-width:639.98px){
+  .cs-facts > div:nth-child(2){grid-column:1/-1}
+  .cs-facts > div:nth-child(3){border-bottom:0;border-inline-end:1px solid var(--line-2)}
+}
+@media (max-width:400px){.cs-crumb > i{display:none}}
+/* an image that failed is being fetched again (see the boot script) */
+img[data-retry]{opacity:0!important}

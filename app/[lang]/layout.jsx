@@ -59,6 +59,8 @@ export async function generateMetadata({ params }) {
 // A curtain page never runs the intro, and neither does a phone: there the
 // curtain held the headline back for up to five seconds on a slow device,
 // so a phone opens straight onto the page.
+// It also fetches an image again when it fails, up to three times, and keeps
+// the browser's broken-image icon out of sight meanwhile.
 const BOOT = `(function(){try{
 var d=localStorage.getItem('theme')==='dark';
 document.documentElement.setAttribute('data-theme',d?'dark':'light');
@@ -68,7 +70,11 @@ document.documentElement.classList.add('js');
 if(location.hash)document.documentElement.classList.add('cv-off');
 var c=sessionStorage.getItem('curtain');if(c){sessionStorage.removeItem('curtain');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('curtain-in');if(c.indexOf('lines:')===0){document.documentElement.setAttribute('data-curtain','lines');document.documentElement.setAttribute('data-lfx',c.slice(6));}else if(location.pathname.indexOf('/work/')>-1&&!location.hash){document.documentElement.classList.add('from-card');setTimeout(function(){document.documentElement.classList.remove('curtain-in');},4000);}}}
 if(!location.hash&&!document.documentElement.classList.contains('curtain-in')&&['/','/ar','/ar/','/en','/en/'].indexOf(location.pathname)>-1&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(min-width: 768px)').matches&&!sessionStorage.getItem('intro')){sessionStorage.setItem('intro','1');document.documentElement.classList.add('intro');}
-}catch(e){}})();`;
+}catch(e){}
+var tries=new WeakMap();
+addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var n=tries.get(i)||0;tries.set(i,n+1);i.setAttribute('data-retry','');if(n<3)setTimeout(function(){i.src=i.src;},[1200,4000,10000][n]);},true);
+document.addEventListener('load',function(e){if(e.target.tagName==='IMG')e.target.removeAttribute('data-retry');},true);
+})();`;
 
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
