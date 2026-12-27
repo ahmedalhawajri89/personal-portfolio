@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { T, other } from '../lib/i18n';
 import { PROFILE, PROJECTS } from '../content/projects';
-import Icon, { P as ICON_PATHS } from './Icons';
+import Icon from './Icons';
+import FootName from './FootName';
 import BrandIcon from './BrandIcon';
 import LangFx from './LangFx';
 import { loadMotion, whenIdle, motionWanted } from '../lib/motion';
@@ -970,11 +971,12 @@ export function GazaTime({ label }) {
   return <li><span className="sr-only">{label}: </span><span className="lat">{now}</span></li>;
 }
 
+/* Three short rows and the name: how to reach him, where to go, whether he is
+   free. The question that used to open it repeated the contact section. */
 export function Footer({ lang, links, home = false }) {
   const t = T[lang];
   const f = t.foot;
   const ar = lang === 'ar';
-  const root = useRef(null);
   const link = (id) => (home ? `#${id}` : `/${lang}/#${id}`);
   const nav = [['work', t.nav.work], ['services', t.nav.services], ['problems', t.nav.proof], ['process', t.nav.process], ['about', t.nav.about], ['contact', t.nav.contact]];
   const [copied, setCopied] = useState(false);
@@ -987,180 +989,35 @@ export function Footer({ lang, links, home = false }) {
     ['linkedin', ar ? 'لينكد إن' : 'LinkedIn', links.linkedin],
     ['github', 'GitHub', links.github],
   ] : [];
-  const roll = (label) => <span className="roll" aria-hidden="true"><span className="roll-in" data-t={label}>{label}</span></span>;
-
-  // The name at the foot, in pieces GSAP can move: letters in English, words
-  // in Arabic, where a span between two letters would break the join.
-  const name = PROFILE.name[lang];
-  const units = ar ? name.split(' ') : [...name];
-
-  /* The footer's motion. As the page reaches its end the giant name rises
-     out of the page edge piece by piece, from the middle outwards, tied to
-     the scroll; the columns above it come up from behind. The name is set in
-     the headline faces (Bricolage, Kufam) and breathes on their weight axis:
-     a wave from the middle outwards when it comes into view, again every few
-     seconds while it stays. A mouse over it lifts and thins the pieces
-     nearest to it, and throws off small icons of the work -- a table, code, a
-     screen, a shield, a tick -- in the site's colours, which rise, turn and
-     fade. Each piece keeps the width it was set at, so the name never
-     shifts. Off on a phone, for reduced motion and, for the pointer, for
-     touch. */
-  useEffect(() => {
-    let mm, gone = false;
-    if (!motionWanted()) return;
-    const cancel = whenIdle(async () => {
-      const { gsap, ScrollTrigger } = await loadMotion();
-      if (gone || !root.current) return;
-      const el = root.current;
-      const mark = el.querySelector('.foot-mark');
-      const parts = Array.from(mark.querySelectorAll('.fm-u'));
-      mm = gsap.matchMedia();
-      mm.add({ motion: '(prefers-reduced-motion: no-preference)', pointer: '(hover: hover) and (pointer: fine)' }, (ctx) => {
-        const { motion, pointer } = ctx.conditions;
-        if (!motion) return;
-        gsap.fromTo(parts, { yPercent: 105 }, {
-          yPercent: 0, ease: 'none', stagger: { each: 0.04, from: 'center' },
-          scrollTrigger: { trigger: mark, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
-        });
-        gsap.from(el.querySelector('.foot-in'), {
-          y: 70, ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 45%', scrub: true },
-        });
-
-        // Weight, on the face's own axis: full at rest, thinner when touched.
-        const FULL = 700, THIN = ar ? 420 : 320;
-        const lock = () => parts.forEach((u) => { u.style.width = ''; u.style.width = `${u.getBoundingClientRect().width}px`; });
-        const breathe = () => gsap.to(parts, {
-          '--w': THIN, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1,
-          stagger: { each: ar ? 0.12 : 0.045, from: 'center' }, overwrite: 'auto',
-        });
-        let again;
-        const loop = () => { breathe(); again = gsap.delayedCall(6, loop); };
-        document.fonts.load(`${FULL} 1em '${ar ? 'AlexAr' : 'Bricolage'}'`, name).then(() => { if (!gone) lock(); });
-        const seen = ScrollTrigger.create({
-          trigger: mark, start: 'top 85%', end: 'bottom top',
-          onToggle: (self) => { again?.kill(); if (self.isActive) loop(); },
-        });
-
-        if (!pointer) return () => { seen.kill(); again?.kill(); };
-        const lift = parts.map((u) => gsap.quickTo(u, 'y', { duration: 0.5, ease: 'power3' }));
-        const thin = parts.map((u) => gsap.quickTo(u, '--w', { duration: 0.5, ease: 'power3' }));
-
-        // The sparks: one small icon every few frames of movement, from where
-        // the pointer is, at most a handful alive at once.
-        const layer = el.querySelector('.fm-sparks');
-        const KINDS = ['database', 'code', 'layout', 'shield', 'check', 'layers'];
-        const HUES = ['var(--h-db)', 'var(--h-api)', 'var(--h-ui)', 'var(--h-test)', 'var(--h-sec)', 'var(--accent)'];
-        const rand = gsap.utils.random;
-        let last = 0, lx = 0, ly = 0, alive = 0;
-        const spark = (x, y) => {
-          if (alive > 14) return;
-          const box = layer.getBoundingClientRect();
-          const kind = KINDS[Math.floor(Math.random() * KINDS.length)];
-          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('class', 'fm-spark');
-          svg.innerHTML = `<path d="${ICON_PATHS[kind]}"/>`;
-          const s = rand(22, 36);
-          svg.style.cssText = `left:${x - box.left - s / 2}px;top:${y - box.top - s / 2}px;width:${s}px;height:${s}px;color:${HUES[Math.floor(Math.random() * HUES.length)]}`;
-          layer.append(svg);
-          alive += 1;
-          gsap.timeline({ onComplete: () => { svg.remove(); alive -= 1; } })
-            .fromTo(svg, { scale: 0.3, autoAlpha: 0, rotation: rand(-30, 30) }, { scale: 1, autoAlpha: 1, duration: 0.25, ease: 'back.out(3)' })
-            .to(svg, { y: rand(-140, -70), x: rand(-60, 60), rotation: `+=${rand(-90, 90)}`, duration: 1.1, ease: 'power2.out' }, 0.05)
-            .to(svg, { autoAlpha: 0, scale: 0.6, duration: 0.45, ease: 'power1.in' }, 0.7);
-        };
-
-        const move = (e) => {
-          const size = parseFloat(getComputedStyle(mark).fontSize) || 120;
-          parts.forEach((u, k) => {
-            const r = u.getBoundingClientRect();
-            const f = Math.max(0, 1 - Math.abs(e.clientX - (r.left + r.width / 2)) / (size * 1.6));
-            lift[k](-f * size * 0.22);
-            thin[k](FULL - (FULL - THIN) * f);
-          });
-          const now = performance.now();
-          if (now - last > 90 && Math.hypot(e.clientX - lx, e.clientY - ly) > 24) {
-            last = now; lx = e.clientX; ly = e.clientY;
-            spark(e.clientX, e.clientY);
-          }
-        };
-        const rest = () => { lift.forEach((q) => q(0)); thin.forEach((q) => q(FULL)); };
-        mark.addEventListener('pointermove', move);
-        mark.addEventListener('pointerleave', rest);
-        return () => {
-          mark.removeEventListener('pointermove', move); mark.removeEventListener('pointerleave', rest);
-          seen.kill(); again?.kill(); layer.replaceChildren();
-        };
-      });
-    });
-    return () => { gone = true; cancel(); mm?.revert(); };
-  }, [lang]);
 
   return (
-    <footer className="foot" ref={root}>
-      <div className="wrap foot-in">
-        {/* The last thing the page says, and the one way to answer it. */}
-        <div className="foot-cta">
-          <p className="foot-ask">{f.ask}</p>
-          {links && (
-            <a href={`mailto:${links.email}`} className="foot-big" data-magnetic aria-label={f.write}>
-              {roll(f.write)}
-              <span className="foot-big-dot" aria-hidden="true"><Icon name={ar ? 'arrowLeft' : 'arrowRight'} size={18} /></span>
-            </a>
-          )}
-        </div>
-
-        {/* Four columns a visitor scans in the order they need them: who this
-            is, where to go, how to reach him, and whether he is free. */}
-        <div className="foot-grid">
-          <div>
-            <p className="foot-name">{PROFILE.name[lang]}</p>
-            <p className="foot-role">{t.about.role}</p>
-            <p className="foot-line">{f.line}</p>
-          </div>
-          <nav aria-label={f.nav}>
-            <p className="foot-h">{f.nav}</p>
-            <ul className="foot-list">
-              {nav.map(([id, label]) => <li key={id}><a href={link(id)} aria-label={label}>{roll(label)}</a></li>)}
-            </ul>
-          </nav>
-          <div>
-            <p className="foot-h">{f.contact}</p>
-            <ul className="foot-list">
-              {links && (
-                <li className="foot-mail">
-                  <a href={`mailto:${links.email}`} className="lat">{links.email}</a>
-                  <button type="button" onClick={copy} className={`foot-copy${copied ? ' is-done' : ''}`} aria-live="polite">{copied ? f.copied : f.copy}</button>
-                </li>
-              )}
+    <footer className="foot">
+      <div className="wrap">
+        {links && (
+          <div className="foot-reach">
+            <div className="foot-mail">
+              <a href={`mailto:${links.email}`} dir="ltr">{links.email}</a>
+              <button type="button" onClick={copy} className={`foot-copy${copied ? ' is-done' : ''}`} aria-live="polite">{copied ? f.copied : f.copy}</button>
+            </div>
+            <ul className="foot-chs">
               {channels.map(([key, label, href]) => (
-                <li key={key}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="foot-ch" style={{ '--b': `var(--brand-${key})` }}><BrandIcon name={key} size={17} />{roll(label)} <span className="foot-arr" aria-hidden="true">↗</span></a></li>
+                <li key={key}><a href={href} target="_blank" rel="noopener noreferrer" className="foot-ch" style={{ '--b': `var(--brand-${key})` }}><BrandIcon name={key} size={18} />{label}</a></li>
               ))}
             </ul>
           </div>
-          <div>
-            <p className="foot-h">{f.status}</p>
-            <ul className="foot-list foot-status">
-              <li><span className="foot-dot" aria-hidden="true" />{t.hero.status}</li>
-              <li>{PROFILE.location[lang]}</li>
-              <GazaTime label={f.time} />
+        )}
+        <div className="foot-go">
+          <nav aria-label={f.nav}>
+            <ul className="foot-list">
+              {nav.map(([id, label]) => <li key={id}><a href={link(id)}>{label}</a></li>)}
             </ul>
-          </div>
+          </nav>
+          <ul className="foot-status">
+            <li><span className="foot-dot" aria-hidden="true" />{t.hero.status}</li>
+            <GazaTime label={f.time} />
+          </ul>
         </div>
-      </div>
-
-      {/* The name set as a signature across the full width, rising out of
-          the page edge. Decorative: the same name is in the first column as
-          text, so screen readers hear it once. */}
-      <div className="fm-sparks" aria-hidden="true" />
-      <p className="foot-mark" aria-hidden="true">
-        {units.map((u, k) => (
-          <span key={k} className={`fm-u${u === ' ' ? ' is-space' : ''}`}>{u === ' ' ? ' ' : u}{ar && k < units.length - 1 ? ' ' : ''}</span>
-        ))}
-      </p>
-
-      <div className="wrap">
+        <FootName lang={lang} label={PROFILE.name[lang]} />
         <div className="foot-base-row">
           <p className="lat">© {new Date().getFullYear()} Ahmed Al-Hawajri</p>
           <p>{t.footer}</p>

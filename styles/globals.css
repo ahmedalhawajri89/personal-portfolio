@@ -287,59 +287,49 @@ html[lang="en"] body{font-family:'Instrument',system-ui,sans-serif}
 
 
 /* --------------------------------------------------------------- footer */
-/* Plain paper under a hairline: no glass, no glow, no grid. The weight of
-   the footer is the name set large at the bottom, cropped by the edge. */
-.foot{position:relative;padding-top:clamp(72px,9vw,128px);overflow:hidden}
-/* the footer's call to action: the last sentence the page says, set large,
-   and one button that answers it */
-.foot-cta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px;
-  padding-bottom:clamp(48px,6vw,80px);margin-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
-.foot-ask{margin:0;max-width:18ch;font-size:clamp(32px,4.6vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
-[dir="rtl"] .foot-ask{letter-spacing:0;line-height:1.4}
-.foot-big{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding-inline:28px 10px;border-radius:999px;
-  font-size:18px;font-weight:700;color:var(--on-accent);background:var(--accent-solid);text-decoration:none}
-.foot-big:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.foot-big-dot{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.foot-big:hover .foot-big-dot{transform:rotate(-45deg) scale(1.08)}
-[dir="rtl"] .foot-big:hover .foot-big-dot{transform:rotate(45deg) scale(1.08)}
+/* Plain paper: how to reach him, where to go, then the drawn name. */
+.foot{position:relative;padding-top:clamp(40px,4.5vw,64px);overflow:hidden}
+.foot-reach,.foot-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.foot-mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;min-width:0}
+.foot-mail a{font-family:'Bricolage','Instrument',system-ui,sans-serif;font-size:clamp(20px,2.5vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.3;color:var(--ink);text-decoration:none;
+  background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 3px no-repeat;transition:background-size .3s}
+.foot-mail a:hover{background-size:100% 10px}
+.foot-copy{min-height:44px;padding:0 16px;font-size:14px;cursor:pointer}
 .foot-copy.is-done{border-color:var(--ok);color:var(--ok)}
-.foot-grid{display:grid;gap:36px 24px;grid-template-columns:1fr}
-@media (min-width:640px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1024px){.foot-grid{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}}
-.foot-name{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
-.foot-role{margin:4px 0 0;font-size:13.5px;color:var(--ink-2)}
-.foot-line{margin:14px 0 0;max-width:28ch;font-size:14px;line-height:1.7;color:var(--ink-3)}
-.foot-line::first-letter{text-transform:uppercase}
-.foot-h{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-[dir="rtl"] .foot-h{letter-spacing:0;text-transform:none}
-.foot-list{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-.foot-list a{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-size:14.5px;color:var(--ink-2);text-decoration:none;transition:color .2s}
-.foot-list a:hover{color:var(--ink)}
-.foot-list a .foot-arr{font-size:12px;color:var(--ink-3)}
-.foot-mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.foot-mail a{font-family:'GeistMono',ui-monospace,monospace;font-size:13px}
-.foot-copy{min-height:26px;padding:0 9px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-chip);cursor:pointer}
-.foot-copy:hover{border-color:var(--ink-3);color:var(--ink)}
-.foot-status li{display:flex;align-items:center;gap:8px;min-height:28px;font-size:14.5px;color:var(--ink-2)}
-.foot-dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
-/* The signature. Sized to the viewport so it spans the width without ever
-   overflowing it. Not cropped: cutting the baseline took the tail off the j
-   ("Hawaiiri") and the lower strokes off the Arabic -- a name has to read. */
-.foot-mark{margin:calc(clamp(56px,8vw,110px) - .3em) 0 0;padding-top:.3em;padding-inline:clamp(12px,2vw,24px);line-height:1;white-space:nowrap;overflow:hidden;text-align:center;
-  font-size:clamp(40px,10.4vw,168px);font-weight:700;letter-spacing:-.035em;color:var(--ink);cursor:default}
-/* each piece of the name rises out of the page edge on its own (Footer) */
-.fm-u{display:inline-block;padding-bottom:.1em;will-change:transform;text-align:center}
-/* The name in the headline faces, its weight read from --w so it can breathe. */
-html[lang="en"] .foot-mark{font-family:'Bricolage','Instrument',system-ui,sans-serif;letter-spacing:-.045em}
-html[lang="ar"] .foot-mark{font-family:'AlexAr','AlexLat',system-ui,sans-serif;font-weight:700}
-.fm-u{--w:700;font-variation-settings:"wght" var(--w)}
-html[lang="ar"] .fm-u{--w:700}
-/* Small icons thrown off by the pointer (Footer). */
-.fm-sparks{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.fm-spark{position:absolute;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;will-change:transform,opacity}
-[dir="rtl"] .fm-u{padding-bottom:.3em}
-[dir="rtl"] .foot-mark{line-height:1.35}
-[dir="rtl"] .foot-mark{letter-spacing:0;font-size:clamp(44px,12vw,184px)}
+.foot-chs{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.foot-ch{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--edge);transition:transform .2s,box-shadow .2s}
+.foot-ch .brand{flex:none;color:var(--b)}
+.foot-ch:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--accent)}
+[dir="rtl"] .foot-ch:hover{transform:translate(2px,-2px);box-shadow:-4px 4px 0 var(--accent)}
+.foot-go{margin-top:clamp(22px,2.6vw,36px);padding-top:clamp(12px,1.4vw,20px);border-top:1.5px solid var(--ink)}
+.foot-list{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;padding:0;list-style:none}
+.foot-list a{display:flex;align-items:center;min-height:44px;font-size:16px;color:var(--ink);text-decoration:none}
+.foot-list a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.foot-status{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0;list-style:none;font-size:14.5px;color:var(--ink-2)}
+.foot-status li{display:flex;align-items:center;gap:8px}
+.foot-dot{width:8px;height:8px;background:var(--ok)}
+/* the drawn name (FootName): both words share one height, so one baseline */
+.fn{display:flex;gap:3.4%;margin-block:clamp(36px,5vw,76px) clamp(22px,2.6vw,38px);cursor:default}
+.fn svg{display:block;flex-basis:0;min-width:0;height:auto;fill:none;stroke:var(--ink);stroke-width:24;stroke-miterlimit:6}
+.fn .fn-defs{position:absolute;flex:none;width:0;height:0}
+/* clipped only while the pieces fly in */
+.fn.is-in svg{overflow:visible}
+.fn .is-thin{stroke-width:14}
+.fn .is-tick{stroke:var(--accent);stroke-width:15}
+.fn .is-sq{fill:var(--accent);stroke:none}
+[dir="rtl"] .fn{gap:2.6%;margin-block:clamp(24px,3vw,44px) clamp(12px,1.4vw,20px)}
+@media (max-width:767.98px){
+  .foot-mail{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:10px}
+  .foot-mail a{font-size:clamp(14.5px,4.6vw,20px)}
+  .foot-chs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .foot-ch{width:100%;padding:0 4px;font-size:13.5px;gap:5px}
+  .foot-go nav{width:100%}
+  .foot-list{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .fn,[dir="rtl"] .fn{flex-direction:column;gap:14px}
+  .fn svg:not(.fn-defs){width:100%;flex:none}
+  /* the two Arabic boxes keep room under and over the letters: close it */
+  [dir="rtl"] .fn svg:last-child{margin-top:-27%}
+}
 .foot-base-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:18px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
 .foot-base-row p{margin:0}
 /* the phone dock floats over the footer; leave it room */
@@ -1947,8 +1937,6 @@ html[lang="en"] .hw-h{max-width:16em}
 .ch-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'GeistMono',ui-monospace,monospace;font-size:12px;color:var(--ink-3);direction:ltr;text-align:start}
 .ch > svg{flex:none;color:var(--ink-3)}
 @media (max-width:520px){.ch-list{grid-template-columns:minmax(0,1fr)}}
-.foot-ch{display:inline-flex;align-items:center;gap:9px}
-.foot-ch .brand{flex:none;color:var(--b)}
 .band{--brand-github:#181717;--brand-linkedin:#0A66C2}
 /* On a phone nothing moves the lines, so they are plain inline text: one
    headline block, the page's largest element and painted first. */
@@ -2439,12 +2427,12 @@ html:not([lang="ar"]) .pc-copy .pc-q{font-family:var(--mono);font-size:13.5px;li
 .band{--bg:inherit;--bg-2:inherit;--card:inherit;--card-2:inherit;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--line:inherit;--line-2:inherit;
   --accent-solid:inherit;--on-accent:inherit;--accent-ink:inherit;--glass:inherit;--ok:inherit;color-scheme:inherit;
   background:transparent;border-top:1.5px solid var(--ink)}
-html:not([lang="ar"]) :is(.finale,.ct2-h,.foot-ask){font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.045em}
+html:not([lang="ar"]) :is(.finale,.ct2-h){font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.045em}
 html:not([lang="ar"]) .ct2-b{font-family:var(--mono);font-size:15px;line-height:1.95;letter-spacing:-.01em}
 /* small labels: sentence case, mono, with the accent dash the section labels carry */
-.ct-h,.foot-h{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--ink-2)}
-.ct-h::before,.foot-h::before{content:'';width:22px;height:1.5px;background:var(--accent)}
-html:not([lang="ar"]) :is(.ct-h,.foot-h){font-family:var(--mono);font-weight:400}
+.ct-h{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--ink-2)}
+.ct-h::before{content:'';width:22px;height:1.5px;background:var(--accent)}
+html:not([lang="ar"]) .ct-h{font-family:var(--mono);font-weight:400}
 .ct-n{border:1.5px solid var(--ink);background:var(--bg)}
 .ct-steps li:first-child .ct-n{border-color:var(--ink)}
 .ct-steps li:not(:last-child)::after{background:var(--ink);opacity:.25}
@@ -2464,16 +2452,9 @@ html:not([lang="ar"]) .chip{font-family:var(--mono);font-weight:400;font-size:12
 #contact .btn-primary{border-radius:var(--edge)}
 /* footer */
 .foot{border-top:1.5px solid var(--ink)}
-.foot-big{border-radius:var(--edge);border:1.5px solid var(--ink);transition:transform .2s,box-shadow .2s}
-.foot-big:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--accent)}
-[dir="rtl"] .foot-big:hover{transform:translate(3px,-3px);box-shadow:-6px 6px 0 var(--accent)}
-.foot-big-dot{border-radius:2px}
-html:not([lang="ar"]) .foot-big{font-family:var(--mono);font-weight:500;font-size:15px}
 .foot-copy{border-radius:2px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--mono);font-weight:400}
 .foot-copy:hover{background:var(--ink);color:var(--bg)}
-.foot-dot{border-radius:1px}
-html:not([lang="ar"]) .foot-name{font-family:'Bricolage',system-ui,sans-serif;font-weight:600;letter-spacing:-.03em}
-html:not([lang="ar"]) :is(.foot-role,.foot-line,.foot-base-row){font-family:var(--mono);font-size:12.5px}
+html:not([lang="ar"]) .foot-base-row{font-family:var(--mono);font-size:12.5px}
 .foot-base-row{border-top:1.5px solid var(--ink)}
 
 /* ---- the phone's bar, the same block as the header ---- */
@@ -2671,9 +2652,6 @@ html[lang="en"] .nf .btn[lang="ar"]{font-family:'AlexAr',system-ui,sans-serif;fo
   /* 9. Targets a thumb can hit: 44px, 8px apart */
   .chip{min-height:44px;padding:0 16px}
   .chip + .chip{margin:0}
-  .foot-list{gap:2px}
-  .foot-list a{min-height:44px}
-  .foot-copy{min-height:44px;padding:0 16px}
   .lang-seg a,.lang-seg button,.lang-seg > *{min-height:40px;min-width:44px;display:inline-grid;place-items:center}
   .icon-btn{width:44px;height:44px}
   .lt-pages button{min-height:44px;padding:0 16px}
