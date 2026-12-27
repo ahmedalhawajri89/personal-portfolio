@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import Icon from './Icons';
 import { Shape } from './Shapes';
 
@@ -10,23 +10,30 @@ import { Shape } from './Shapes';
 // what it is and where it was built. The first is shown to begin with.
 export default function AlsoSentence({ lead, and, items, arrow, rtl }) {
   const [on, setOn] = useState(0);
-  const sep = rtl ? '، ' : ', ';
   return (
     <div className="as">
       <p className="as-say">
         <span className="as-lead">{lead} </span>
-        {items.map((it, k) => (
-          <span key={it.key}>
-            {k > 0 && (k === items.length - 1 ? <span className="as-lead as-sep">{` ${and}`}</span> : <span className="as-lead as-sep">{sep}</span>)}
-            {k === items.length - 1 && !rtl && ' '}
-            <button type="button" className={`as-w${k === on ? ' is-on' : ''}`} style={{ '--c': it.hue }}
-                    aria-expanded={k === on} aria-controls={`as-${it.key}`}
-                    onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(k)} onFocus={() => setOn(k)} onClick={() => setOn(k)}>
-              {it.phrase}
-            </button>
-          </span>
-        ))}
-        <span className="as-lead as-sep">.</span>
+        {items.map((it, k) => {
+          const last = k === items.length - 1;
+          return (
+            <Fragment key={it.key}>
+              {k > 0 && ' '}
+              {last && !rtl && <span className="as-lead as-sep">{`${and} `}</span>}
+              {/* The comma stays on the line of the phrase before it, and the
+                  Arabic "and" on the line of the phrase after it. */}
+              <span className="as-i">
+                {last && rtl && <span className="as-lead as-sep">{and}</span>}
+                <button type="button" className={`as-w${k === on ? ' is-on' : ''}`} style={{ '--c': it.hue }}
+                        aria-expanded={k === on} aria-controls={`as-${it.key}`}
+                        onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(k)} onFocus={() => setOn(k)} onClick={() => setOn(k)}>
+                  {it.phrase}
+                </button>
+                {last ? <span className="as-lead as-sep">.</span> : k < items.length - 2 && <span className="as-lead as-sep">{rtl ? '،' : ','}</span>}
+              </span>
+            </Fragment>
+          );
+        })}
       </p>
       {items.map((it, k) => (
         <div key={it.key} id={`as-${it.key}`} className="as-read" hidden={k !== on} style={{ '--c': it.hue }}>
