@@ -3628,3 +3628,12 @@ a.cvx-fact:hover .cvx-ico{background:var(--accent);color:#141413}
   .wt-qs{margin-top:0}
   .wt-acts{order:3}
 }
+/* phones: a phrase is a button and cannot break across lines, so the commas
+   were left alone on a line. There the sentence is a list, one phrase a line. */
+@media (max-width:767px){
+  .as-say{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .as-sep{display:none}
+  /* the seal hung past the photo and the page edge cut it: keep it inside */
+  .ab3-face .ab2-seal{inset-inline-start:12px;bottom:12px}
+}
+@media (max-width:767px){[dir="rtl"] .as-say{font-size:clamp(18px,5.7vw,28px)}}

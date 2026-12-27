@@ -17,7 +17,7 @@ export default function AlsoSentence({ lead, and, items, arrow, rtl }) {
         <span className="as-lead">{lead} </span>
         {items.map((it, k) => (
           <span key={it.key}>
-            {k > 0 && (k === items.length - 1 ? <span className="as-lead">{` ${and}`}</span> : <span className="as-lead">{sep}</span>)}
+            {k > 0 && (k === items.length - 1 ? <span className="as-lead as-sep">{` ${and}`}</span> : <span className="as-lead as-sep">{sep}</span>)}
             {k === items.length - 1 && !rtl && ' '}
             <button type="button" className={`as-w${k === on ? ' is-on' : ''}`} style={{ '--c': it.hue }}
                     aria-expanded={k === on} aria-controls={`as-${it.key}`}
@@ -26,7 +26,7 @@ export default function AlsoSentence({ lead, and, items, arrow, rtl }) {
             </button>
           </span>
         ))}
-        <span className="as-lead">.</span>
+        <span className="as-lead as-sep">.</span>
       </p>
       {items.map((it, k) => (
         <div key={it.key} id={`as-${it.key}`} className="as-read" hidden={k !== on} style={{ '--c': it.hue }}>
