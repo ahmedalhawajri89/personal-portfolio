@@ -8,8 +8,8 @@
 export const SERVICES = [
   {
     icon: 'store', proof: 'diwan', visual: 'shop',
-    ar: { h: 'متاجر إلكترونية', b: 'متجر عربي كامل فيه الكتالوج والمخزون والسلّة والطلبات والفواتير. قاعدة البيانات هي التي تضبط المخزون، فآخر قطعة تُباع مرّة واحدة فقط.' },
-    en: { h: 'E-commerce', b: 'A full Arabic store with a catalogue, stock, cart, orders and invoices. The database keeps track of stock, so the last piece can only be sold once.' },
+    ar: { h: 'متاجر إلكترونية', b: 'متجر كامل بالعربية والإنجليزية، من عرض المنتجات حتى الفاتورة. وآخر قطعة في المخزون لا تُباع مرّتين.' },
+    en: { h: 'E-commerce', b: 'A full store in Arabic and English, from the product pages to the invoice. The last piece in stock can’t be sold twice.' },
     tier: 'core',
     for: { ar: 'متجر يبيع أونلاين، وخاصة بالعربية.', en: 'A shop that sells online, especially in Arabic.' },
     get: { ar: 'واجهة متجر وسلّة ودفع، ومخزون وطلبات وفواتير، ولوحة تحكم.', en: 'A storefront, cart and checkout, stock, orders and invoices, and an admin panel.' },
@@ -20,20 +20,20 @@ export const SERVICES = [
     en: { h: 'Booking systems', b: 'Customers book from their phone without making an account. Times come from your actual working hours, and two people can’t book the same slot.' },
     tier: 'core',
     for: { ar: 'عيادات وصالونات ومراكز تدريب، وكل عمل يقوم على المواعيد.', en: 'Clinics, salons, training centres: any business that runs on appointments.' },
-    get: { ar: 'صفحة حجز لعملائك، ولوحة يدير منها فريقك يومه. والأوقات تُحسب من دوامك الحقيقي.', en: 'A booking page for your customers and a console your team runs the day from. Times are worked out from your real hours.' },
+    get: { ar: 'صفحة حجز لعملائك، ولوحة يدير منها فريقك المواعيد، وتذكير للعميل قبل موعده.', en: 'A booking page for your customers, a console where your team runs the day, and reminders before each appointment.' },
   },
   {
     icon: 'layout', proof: 'baydar', visual: 'dash',
-    ar: { h: 'أنظمة أعمال ولوحات تحكم', b: 'أدوار وصلاحيات وسير عمل. والجداول تبقى سريعة حتى مع آلاف السجلات.' },
-    en: { h: 'Business systems and dashboards', b: 'Roles, permissions and workflows. Tables stay fast even with thousands of rows.' },
+    ar: { h: 'أنظمة أعمال ولوحات تحكم', b: 'نظام داخلي لفريقك: الطلبات والعملاء والمخزون والمصاريف في مكان واحد. وكل موظف يرى ما يخصّه فقط.' },
+    en: { h: 'Business systems and dashboards', b: 'An internal system for your team, with orders, customers, stock and expenses in one place. Each person sees only what concerns them.' },
     tier: 'core',
-    for: { ar: 'منشأة يعمل فيها أكثر من دور على البيانات نفسها.', en: 'A business where several roles work on the same data.' },
-    get: { ar: 'أدوار وصلاحيات يفحصها الخادم، وسير عمل، وجداول تبقى سريعة مع آلاف السجلات.', en: 'Roles and permissions checked on the server, workflows, and tables that stay fast at thousands of rows.' },
+    for: { ar: 'شركة يعمل فيها أكثر من شخص على البيانات نفسها.', en: 'A company where several people work on the same data.' },
+    get: { ar: 'لوحة تحكم، وصلاحيات لكل موظف، وتقارير، وجداول تبقى سريعة مع آلاف السجلات.', en: 'An admin panel, permissions for each person, reports, and tables that stay fast at thousands of rows.' },
   },
   {
     icon: 'database', proof: 'lamma', visual: 'api',
-    ar: { h: 'قواعد بيانات وواجهات برمجية', phrase: 'قواعد بيانات وواجهات برمجية', b: 'مخطّط لا يقبل البيانات الخاطئة من الأصل، وAPI موثّق تغطّيه اختبارات.' },
-    en: { h: 'Database design and APIs', phrase: 'database design and APIs', b: 'A schema that won’t accept bad data in the first place, and a documented API with tests behind it.' },
+    ar: { h: 'قواعد بيانات وواجهات برمجية', phrase: 'قواعد بيانات وواجهات برمجية', b: 'قاعدة بيانات لا تقبل البيانات الخاطئة، وAPI موثّق يتصل به تطبيقك أو أنظمتك الأخرى.' },
+    en: { h: 'Database design and APIs', phrase: 'database design and APIs', b: 'A database that won’t accept bad data, and a documented API your app or other systems can connect to.' },
   },
   {
     // Figma to code. No project here claims a Figma source, so this one cites
@@ -48,15 +48,15 @@ export const SERVICES = [
     // all five projects, Playwright in three, and the booking system's
     // concurrency test opens two real sessions. A skill, not a job title.
     icon: 'shield', proof: 'booking', visual: 'tests',
-    ar: { h: 'اختبارات وضمان جودة', phrase: 'اختبارات وضمان جودة', b: 'اختبارات آلية لتطبيق لارافيل قائم، حتى يبقى الخطأ الذي أصلحناه مُصلَحاً بعد التعديل التالي.' },
-    en: { h: 'Testing & QA', phrase: 'testing & QA', b: 'Automated tests for a Laravel app you already have, so a bug we fixed stays fixed after the next change.' },
+    ar: { h: 'اختبارات وضمان جودة', phrase: 'اختبارات وضمان جودة', b: 'اختبارات آلية لتطبيق Laravel موجود عندك. إذا أصلحنا خطأً، لا يعود مع التعديل التالي.' },
+    en: { h: 'Testing & QA', phrase: 'testing & QA', b: 'Automated tests for a Laravel app you already have. Once we fix a bug, the next change doesn’t bring it back.' },
   },
   {
     // Shown in Diwan's assistant and description drafts; listed without a
     // proof label by choice.
     icon: 'spark', proof: null, visual: 'ai',
-    ar: { h: 'ربط الذكاء الاصطناعي بتطبيقك', phrase: 'ربط الذكاء الاصطناعي بتطبيقك', b: 'أربط النموذج الذي تختاره، مثل Claude أو ChatGPT أو Gemini، ببيانات تطبيقك وقواعده. يجيب المساعد من بياناتك الحقيقية، وتُكتب النصوص من سجلّاتك. لا يستخدم إلا ما هو موجود فعلاً، وتغطّيه اختبارات.' },
-    en: { h: 'AI integration', phrase: 'AI integration', b: 'I connect the model you choose, such as Claude, ChatGPT or Gemini, to your app’s own data and rules. The assistant answers from your real data, and text is drafted from your records. It only uses what actually exists, and it’s covered by tests.' },
+    ar: { h: 'ربط الذكاء الاصطناعي بتطبيقك', phrase: 'ربط الذكاء الاصطناعي بتطبيقك', b: 'أربط تطبيقك بالنموذج الذي تختاره، مثل Claude أو ChatGPT أو Gemini. يجيب المساعد من بيانات تطبيقك، كالمنتجات والأسعار، ويكتب لك مسودّات تراجعها.' },
+    en: { h: 'AI integration', phrase: 'AI integration', b: 'I connect your app to the model you choose, such as Claude, ChatGPT or Gemini. The assistant answers from your app’s data, like products and prices, and writes drafts for you to review.' },
   },
   {
     icon: 'code', proof: null, visual: 'diff', note: 'Laravel · PHP',
@@ -75,8 +75,8 @@ export const SERVICES = [
 export const CAPABILITIES = [
   {
     key: 'backend',
-    ar: { h: 'الخلفية وقواعد البيانات', b: 'منطق العمل والصلاحيات والمعاملات على الخادم. وقواعد MySQL أصمّمها من الصفر.' },
-    en: { h: 'Backend & database', b: 'Business logic, permissions and transactions on the server. I design the MySQL schemas from scratch.' },
+    ar: { h: 'الخلفية وقواعد البيانات', b: 'كل ما يجري على الخادم: الحسابات والصلاحيات وحفظ الطلبات. وأصمّم قاعدة البيانات من الصفر.' },
+    en: { h: 'Backend & database', b: 'Everything that happens on the server: calculations, permissions and saving orders. I design the database from scratch.' },
     items: ['Laravel', 'PHP', 'MySQL', 'REST API'],
   },
   {
@@ -87,14 +87,14 @@ export const CAPABILITIES = [
   },
   {
     key: 'ui',
-    ar: { h: 'بناء الواجهة', b: 'واجهات متجاوبة بالعربية والإنجليزية، من اليمين لليسار ومن اليسار لليمين.' },
-    en: { h: 'UI development', b: 'Responsive interfaces in Arabic and English, right to left and left to right.' },
+    ar: { h: 'بناء الواجهة', b: 'صفحات تعمل على الجوال والكمبيوتر، بالعربية والإنجليزية.' },
+    en: { h: 'UI development', b: 'Pages that work on phones and computers, in Arabic and English.' },
     items: ['Tailwind CSS', 'Bootstrap'],
   },
   {
     key: 'testing',
-    ar: { h: 'الهندسة والاختبار', b: 'اختبارات PHP للقواعد، وVitest لمنطق الواجهة، وPlaywright في المتصفح.' },
-    en: { h: 'Engineering & testing', b: 'PHP tests for the rules, Vitest for the interface logic, Playwright in the browser.' },
+    ar: { h: 'الاختبارات', b: 'اختبارات PHP للقواعد، وVitest لمنطق الواجهة، وPlaywright في المتصفح.' },
+    en: { h: 'Testing', b: 'PHP tests for the rules, Vitest for the interface logic, Playwright in the browser.' },
     items: ['Pest', 'PHPUnit', 'Vitest', 'Playwright'],
   },
   {
@@ -118,8 +118,8 @@ export const TESTIMONIALS = [];
 export const HERO_TESTS = [
   {
     file: 'ConcurrentBookingTest.php', project: 'booking',
-    ar: 'إذا أكّد مشغّلان الموعد نفسه في الثانية نفسها، يخسر الثاني',
-    en: 'If two operators confirm the same slot in the same second, the second one loses',
+    ar: 'إذا أكّد موظفان الموعد نفسه في الثانية نفسها، يُرفض الثاني',
+    en: 'If two staff members confirm the same slot in the same second, the second is refused',
     card: {
       scene: 'slot',
       ar: { h: 'موعد واحد لزبونين', before: 'زبونان يطلبان الموعد نفسه في اللحظة نفسها، فيُحجز الموعد مرّتين.', after: 'يأخذ النظام الطلبين واحداً بعد الآخر. الأول يحجز الموعد، والثاني يُرفض طلبه.' },
@@ -147,8 +147,8 @@ export const HERO_TESTS = [
     en: 'Whoever recorded a disbursement can’t approve it',
     card: {
       scene: 'sign',
-      ar: { h: 'موظف يوافق على صرفه بنفسه', before: 'شخص واحد يسجّل عملية صرف، ثم يعتمدها هو نفسه.', after: 'من سجّل العملية لا يستطيع اعتمادها، فلا بدّ من شخص ثانٍ. وبعد الاعتماد لا يُعدَّل السجل، ويُصحَّح بقيد مقابل.' },
-      en: { h: 'Signing off your own payment', before: 'One person records a payment, then approves it themselves.', after: 'Whoever recorded it can’t approve it, so a second person has to. After approval the record is never edited. A counter-entry corrects it.' },
+      ar: { h: 'موظف يوافق على صرفه بنفسه', before: 'شخص واحد يسجّل عملية صرف، ثم يعتمدها هو نفسه.', after: 'من سجّل العملية لا يستطيع اعتمادها، فلا بدّ من شخص ثانٍ. وبعد الاعتماد لا يُعدَّل السجل، ويُصحَّح بسطر جديد يعكسه.' },
+      en: { h: 'Signing off your own payment', before: 'One person records a payment, then approves it themselves.', after: 'Whoever recorded it can’t approve it, so a second person has to. After approval the record is never edited. A new line reversing it corrects it.' },
     },
   },
   {
@@ -167,18 +167,18 @@ export const HERO_TESTS = [
     en: 'A piece is never said to get in while any step on the way is unmeasured',
     card: {
       scene: 'sofa',
-      ar: { h: 'كنبة تعلق في المصعد', before: 'الكنبة تتّسع للغرفة، فيشتريها الزبون. ثم تعلق في المصعد أو عند منعطف الدرج.', after: 'يفحص المتجر الطريق إلى الغرفة خطوة خطوة، بهامش ٢ سم من كل جانب. وأضيق خطوة هي التي تقرّر، قبل الشراء.' },
+      ar: { h: 'كنبة تعلق في المصعد', before: 'الكنبة تتّسع للغرفة، فيشتريها الزبون. ثم تعلق في المصعد أو عند منعطف الدرج.', after: 'يفحص المتجر الطريق إلى الغرفة خطوة خطوة، بهامش 2 سم من كل جانب. وأضيق خطوة هي التي تقرّر، قبل الشراء.' },
       en: { h: 'A sofa stuck in the lift', before: 'The sofa fits the room, so the customer buys it. Then it sticks in the lift or at the turn of the stairs.', after: 'The shop checks the way to the room step by step, with a 2 cm margin on each side. The tightest step decides, before anyone pays.' },
     },
   },
   {
     file: 'OrphanGridSortTest.php', project: 'lamma',
-    ar: 'شبكة الأيتام تُفرز بالفهرس دون filesort',
-    en: 'The orphan grid sorts using the index, with no filesort',
+    ar: 'صفحة الأيتام تبقى سريعة حين يزيد عددهم',
+    en: 'The children’s page stays fast as more are added',
     card: {
       scene: 'rows',
-      ar: { h: 'صفحة تبطؤ كلما كبرت', before: 'الصفحة التي تُظهر الأقلّ كفالةً كانت تبطؤ كلّما زاد عدد الأيتام.', after: 'رتّبتُ فهرس قاعدة البيانات بترتيب الصفحة نفسه، فصارت تقرأ الصفوف جاهزة دون أن تفرز الجدول كله.' },
-      en: { h: 'A page that slowed as it grew', before: 'The page that finds the least-funded children slowed down as more were added.', after: 'I ordered the database index the way the page sorts, so it reads rows already in order and never sorts the whole table.' },
+      ar: { h: 'صفحة تبطؤ كلما كبرت', before: 'الصفحة التي تُظهر الأقلّ كفالةً كانت تبطؤ كلّما زاد عدد الأيتام.', after: 'صارت قاعدة البيانات تحتفظ بقائمة مرتّبة مسبقاً، فتقرأ الصفحة ما تعرضه فقط ولا تمرّ على الجدول كله.' },
+      en: { h: 'A page that slowed as it grew', before: 'The page that finds the least-funded children slowed down as more were added.', after: 'The database now keeps a ready-sorted list, so the page reads only what it shows and doesn’t go through the whole table.' },
     },
   },
 ];

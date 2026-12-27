@@ -162,10 +162,20 @@ export default async function Home({ params }) {
 
         {/* ----------------------------------------------------------- why */}
         {/* Why him, in one paragraph, read at reading speed: the words
-            light up as the reader scrolls through them. */}
+            light up as the reader scrolls through them. Under it, four
+            reasons a client can check, each leading to its proof. */}
         <section id="why" className="wrap why">
           <p className="sec-label" style={{ '--c': 'var(--accent)' }}>{t.why.eyebrow}</p>
           <p className="why-text" data-m="read">{t.why.text}</p>
+          <ul className="why-pts">
+            {t.why.points.map((x) => (
+              <li key={x.to}>
+                <h3>{x.h}</h3>
+                <p>{x.b.replace('{n}', allTests.toLocaleString('en-US'))}</p>
+                <a href={`#${x.to}`}>{x.go}</a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ---------------------------------------------------------- work */}
@@ -407,11 +417,10 @@ export default async function Home({ params }) {
         )}
 
         {/* ---------------------------------------------- working together */}
-        {/* The road from a first message to handover, with the payments on
-            it, then the questions a client asks before writing. */}
+        {/* The price, the payments, and what a client asks before writing. */}
         <section id="together" className="wrap scroll-mt-24 pt-28 sm:pt-36">
           <BigHead word={BIG.together} rtl={ar}><SectionHead eyebrow={t.together.eyebrow} h={t.together.h} lede={t.together.lede} hue="var(--accent)" /></BigHead>
-          <Together t={t.together} whatsapp={PROFILE.links.whatsapp} rtl={ar} shapes={['msg', 'doc', 'layers', 'ok']} />
+          <Together t={t.together} whatsapp={PROFILE.links.whatsapp} rtl={ar} />
         </section>
 
         {/* ------------------------------------------------------- contact */}

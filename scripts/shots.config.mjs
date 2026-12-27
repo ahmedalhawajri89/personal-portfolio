@@ -308,7 +308,7 @@ export const PROJECTS = {
       { key: 'checkout', path: '/checkout?id=KFL-1045', ar: 'بدء كفالة', en: 'Start a sponsorship', group: 'public', full: true, mobile: true },
       { key: 'login', path: '/login', ar: 'تسجيل الدخول', en: 'Sign in', group: 'public' },
       { key: 'register', path: '/register', ar: 'إنشاء حساب', en: 'Register', group: 'public' },
-      { key: 'notfound', path: '/this-page-does-not-exist', ar: 'صفحة ٤٠٤', en: '404 page', group: 'public' },
+      { key: 'notfound', path: '/this-page-does-not-exist', ar: 'صفحة 404', en: '404 page', group: 'public' },
       { key: 'portal', path: '/dashboard', ar: 'بوابة الكافل', en: 'Sponsor portal', group: 'portal', as: 'sponsor', full: true, mobile: true },
       { key: 'adm-login', path: '/admin/login', ar: 'دخول الإدارة', en: 'Admin sign in', group: 'admin' },
       { key: 'adm-dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true },

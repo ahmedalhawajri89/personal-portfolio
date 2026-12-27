@@ -20,11 +20,11 @@ const PAGES = [
 // above the pages and the marker drawn over a heading. Measure them again if
 // the PDF changes. The names are in lib/i18n.js (cv.parts), in this order.
 const PARTS = [
-  { page: 0, y: 16.99, x: 8.07, w: 22.75 },
-  { page: 0, y: 26.88, x: 8.07, w: 16.44 },
-  { page: 0, y: 47.72, x: 8.07, w: 9.23 },
-  { page: 1, y: 47.1, x: 8.07, w: 10.06 },
-  { page: 1, y: 52.35, x: 8.07, w: 10.95 },
+  { page: 0, y: 16.9, x: 8.07, w: 22.77 },
+  { page: 0, y: 27.05, x: 8.07, w: 16.45 },
+  { page: 0, y: 48.08, x: 8.07, w: 9.24 },
+  { page: 1, y: 46.83, x: 8.07, w: 10.06 },
+  { page: 1, y: 52.17, x: 8.07, w: 10.95 },
 ];
 // Where each fact goes when it is followed.
 const HREF = {

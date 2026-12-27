@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- The résumé's source. After an edit:
+     1. print it to public/cv/Ahmed-Al-Hawajri-CV.pdf (Chrome or Edge, A4,
+        no headers or footers; the margins are set below),
+     2. run  python -I scripts/cv-pages.py,
+     3. measure PARTS in components/CvPanel.jsx again if a heading moved. -->
+<html lang="en"><head><meta charset="utf-8"><title>Ahmed Al-Hawajri – CV</title>
+<style>
+@page{size:A4;margin:42pt 47.5pt 42pt 48pt}
+*{box-sizing:border-box}
+body{margin:0;font:10pt/13.4pt "Liberation Sans",Arial,sans-serif;color:#111}
+p,h1,h2,h3,ul{margin:0}
+a{color:inherit;text-decoration:none}
+h1{font-size:18pt;line-height:25pt}
+.role{font-size:11.5pt;line-height:17pt;margin-bottom:3pt;font-weight:700;color:#1a3a5c}
+.c{line-height:15pt}
+h2{margin:10.5pt 0 5pt;padding-bottom:3pt;border-bottom:.75pt solid #1a3a5c;font-size:10.2pt;line-height:12.5pt;color:#1a3a5c;break-after:avoid}
+.sk{margin-bottom:2.3pt}
+.g{color:#444;margin-bottom:2.2pt}
+article{break-inside:avoid;margin-bottom:7pt}
+h3{display:flex;justify-content:space-between;font-size:10.8pt;line-height:15pt}
+.y{font-size:10pt;font-weight:400}
+.st{color:#444;margin-bottom:.8pt}
+ul{padding-left:14pt}
+li{margin-bottom:1.8pt}
+.ed{display:flex;justify-content:space-between}
+</style></head><body>
+<h1>AHMED AL-HAWAJRI</h1>
+<p class="role">Full-Stack Web Developer — Laravel, PHP, MySQL</p>
+<p class="c">Gaza, Palestine &nbsp;|&nbsp; Open to remote work</p>
+<p class="c">+972 599 520 085 &nbsp;|&nbsp; <a href="mailto:ahmedalhawajri89@gmail.com">ahmedalhawajri89@gmail.com</a></p>
+<p class="c"><a href="https://github.com/ahmedalhawajri89">github.com/ahmedalhawajri89</a> &nbsp;|&nbsp; <a href="https://ahmedalhawajri.vercel.app/">ahmedalhawajri.vercel.app</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/ahmedalhawajri">linkedin.com/in/ahmedalhawajri</a></p>
+<h2>PROFESSIONAL SUMMARY</h2>
+<p>Laravel/PHP developer who builds complete web applications on MySQL, using Vue 3 or React/Next.js where the project calls for it. Focused on database design, business rules, permissions and transaction safety. Five independent projects published with public repositories and live demos, each covered by an automated test suite. Seeking a junior full-stack or backend developer role, remote or on-site in Palestine.</p>
+<h2>TECHNICAL SKILLS</h2>
+<p class="sk"><b>Backend:</b> PHP 8.2, Laravel 12, Eloquent ORM, migrations, REST APIs, Laravel Sanctum, Spatie Permission, Laravel Excel, Yajra DataTables</p>
+<p class="sk"><b>Frontend:</b> Vue 3, Pinia, React 19, Next.js 16, Blade, Alpine.js, Tailwind CSS 4, Bootstrap 5, JavaScript, HTML5, CSS3</p>
+<p class="sk"><b>Database:</b> MySQL — schema design, transactions, row-level locking, unique indexes, generated columns</p>
+<p class="sk"><b>Testing &amp; Quality:</b> Pest, PHPUnit, Vitest, Playwright, Larastan (PHPStan), Laravel Pint</p>
+<p class="sk"><b>Tools &amp; Deployment:</b> Git, GitHub, GitHub Actions, Composer, npm, Postman, Claude API; Vercel and TiDB Cloud (MySQL-compatible) for the hosted demos</p>
+<p class="sk"><b>Other:</b> role-based access control (policies, middleware), Arabic RTL and Arabic/English localisation, server-side pagination, Excel/CSV import and export, Content Security Policy</p>
+<h2>PROJECTS</h2>
+<p class="g">Independent projects, built end to end. Each has a live demo with demo accounts and a written case study on the portfolio site.</p>
+<article>
+<h3><span>Lamma — Orphan Sponsorship Platform</span><span class="y">2026</span></h3>
+<p class="st">Laravel REST API · Vue 3 admin console · Spatie Permission</p>
+<ul>
+<li>Built a public site, sponsor portal and admin console with roles for sponsors, administrators, accountants and field supervisors.</li>
+<li>Protected money flows in MySQL: a generated column with a unique index blocks duplicate active sponsorships while allowing re-sponsorship after cancellation, a unique idempotency key on payments blocks double charges, and a disbursement must be approved by someone other than the person who recorded it.</li>
+<li>384 automated tests: 331 Pest feature tests on MySQL and 53 Playwright tests against the real API; Pest and Larastan run in GitHub Actions.</li>
+</ul>
+<p>Code: <a href="https://github.com/ahmedalhawajri89/Lamma">github.com/ahmedalhawajri89/Lamma</a> &nbsp;·&nbsp; Demo: <a href="https://lamma-sponsorship.vercel.app/">lamma-sponsorship.vercel.app</a></p>
+</article>
+<article>
+<h3><span>Waeda — Appointment Booking for Service Businesses</span><span class="y">2026</span></h3>
+<p class="st">Laravel REST API · Vue 3.5 single-page app · Tailwind CSS 4 · Claude API</p>
+<ul>
+<li>Built a customer booking page that needs no account and an operator day board with drag-to-reschedule, calendar and analytics; slots are generated from service duration, buffer time and business hours.</li>
+<li>Prevented double booking under concurrent requests with a row lock and a half-open interval check in one transaction, proven by a test that races two live database connections.</li>
+<li>Built an "appointment guard" that sends reminders and reads customer replies with the Claude API, falling back to rule-based word lists if the model fails.</li>
+<li>414 automated tests: 217 PHPUnit on MySQL and 197 Vitest, plus a Playwright walkthrough of every screen; both suites run in GitHub Actions.</li>
+</ul>
+<p>Code: <a href="https://github.com/ahmedalhawajri89/waeda-booking">github.com/ahmedalhawajri89/waeda-booking</a> &nbsp;·&nbsp; Demo: <a href="https://waeda-booking.vercel.app/">waeda-booking.vercel.app</a></p>
+</article>
+<article>
+<h3><span>Baydar — Profit Platform for Gulf Online Merchants</span><span class="y">2026</span></h3>
+<p class="st">Next.js 16 / React 19 front end · Laravel REST API · Larastan</p>
+<ul>
+<li>Built a multi-business dashboard that combines orders, stock and expenses, compares each period with the previous one and flags ten rule-based insights, with owner, manager, analyst and staff roles.</li>
+<li>Enforced 48 abilities through Laravel policies; cost and profit fields are redacted on the server for staff accounts, with a test proving they never receive them.</li>
+<li>Prevented double stock deduction with a row lock at order confirmation, verified by a concurrency test; 1,427 automated tests (Pest, Vitest, Playwright) and Larastan run on every push in GitHub Actions.</li>
+</ul>
+<p>Code: <a href="https://github.com/ahmedalhawajri89/Baydar">github.com/ahmedalhawajri89/Baydar</a> &nbsp;·&nbsp; Demo: <a href="https://baydar-demo.vercel.app/">baydar-demo.vercel.app</a></p>
+</article>
+<article>
+<h3><span>Diwan — Arabic-First Furniture Store</span><span class="y">2026</span></h3>
+<p class="st">Blade · Tailwind CSS 4 · Alpine.js</p>
+<ul>
+<li>Built a bilingual storefront and admin panel with checkout, returns and VAT invoicing, and a room-fit check that tells the customer whether a piece fits their room and doorway.</li>
+<li>Locked the product row inside the order transaction to prevent overselling; 510 Pest tests, including design-rule checks over the Blade templates, run in GitHub Actions.</li>
+</ul>
+<p>Code: <a href="https://github.com/ahmedalhawajri89/diwan-e-commerce">github.com/ahmedalhawajri89/diwan-e-commerce</a> &nbsp;·&nbsp; Demo: <a href="https://diwan-xi.vercel.app/">diwan-xi.vercel.app</a></p>
+</article>
+<article>
+<h3><span>Takharruj — Graduation Project Management Platform</span><span class="y">2023 – 2026</span></h3>
+<p class="st">Blade · Bootstrap 5 · Yajra DataTables · Laravel Excel · Next.js 14 marketing site</p>
+<ul>
+<li>Built separate student, supervisor and admin spaces with their own auth guards, routes and permissions; grades lock on approval and reopen only with a reason in the audit log.</li>
+<li>Added server-side data tables and Excel import/export of student cohorts; 481 PHPUnit tests. Started in 2023 and upgraded to current framework versions in 2026.</li>
+</ul>
+<p>Code: <a href="https://github.com/ahmedalhawajri89/takharruj">github.com/ahmedalhawajri89/takharruj</a> &nbsp;·&nbsp; Demo: <a href="https://takharruj.vercel.app/">takharruj.vercel.app</a></p>
+</article>
+<h2>EDUCATION</h2>
+<p class="ed"><span><b>BSc, Applied Information Technology</b> — Al-Aqsa University, Gaza, Palestine</span><span>2018 – 2022</span></p>
+<h2>LANGUAGES</h2>
+<p>Arabic: Native &nbsp;|&nbsp; English: Intermediate (reads technical documentation)</p>
+</body></html>

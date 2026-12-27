@@ -17,7 +17,7 @@ export const BRIEFS = {
       },
       {
         shot: 'product',
-        ar: { h: 'هل تتّسع، ولماذا', b: 'صفحة القطعة تقول هل تتّسع ولماذا، ومعها رسم بالمقياس بجانب شخص طوله ١٧٥ سم، فيرى الزبون حجمها الحقيقي.' },
+        ar: { h: 'هل تتّسع، ولماذا', b: 'صفحة القطعة تقول هل تتّسع ولماذا، ومعها رسم بالمقياس بجانب شخص طوله 175 سم، فيرى الزبون حجمها الحقيقي.' },
         en: { h: 'Does it fit, and why', b: 'The product page says whether it fits and why. A scale drawing puts it next to a 175 cm person, so the customer can see the real size.' },
       },
       {
@@ -53,12 +53,12 @@ export const BRIEFS = {
       delivered: [
         'متجر حيّ، ولوحة إدارة يمكن دخولها بحساب تجريبي يرى كل شيء ولا يغيّر شيئاً.',
         'بالعربية والإنجليزية. لكل صفحة رابطان، والعربية هي الافتراضية.',
-        '٥١٠ اختبارات آلية تعمل مع كل رفع للكود، ولا يُنشر الموقع إلا بعد نجاحها.',
-        'فاتورة ZATCA بمرحلتها الأولى (رمز QR). المرحلة الثانية لم تُنجز بعد، وهذا مذكور بوضوح.',
+        '510 اختبارات آلية تعمل مع كل تعديل، ولا يُنشر الموقع إلا بعد نجاحها.',
+        'فاتورة ضريبية برمز QR حسب المرحلة الأولى من متطلبات ZATCA. المرحلة الثانية لم تُنجز بعد.',
       ],
       context: 'في متاجر الأثاث على الإنترنت يرى الزبون صورة على خلفية بيضاء، ورقماً بالسنتيمتر لا يعرف ماذا يعني لغرفته. يطلب الكنبة، فتصل ولا تدخل من الباب، أو تعلق في المصعد أو عند منعطف الدرج.',
       pains: [
-        { h: 'الرقم وحده لا يكفي', b: 'لا أحد يتخيّل ٢٤٠ سم داخل غرفته.' },
+        { h: 'الرقم وحده لا يكفي', b: 'لا أحد يتخيّل 240 سم داخل غرفته.' },
         { h: 'الغرفة ليست كل شيء', b: 'قد تتّسع القطعة للغرفة ولا تصل إليها، فالباب والمصعد والدرج لها حساب أيضاً.' },
         { h: 'وعود قبل الحساب', b: 'متاجر تعد برسوم التوصيل وموعده وبفاتورة ضريبية قبل أن تعرفها.' },
       ],
@@ -75,8 +75,8 @@ export const BRIEFS = {
       delivered: [
         'A live shop. The admin panel is open through a demo account that can see everything but can’t save anything.',
         'Arabic and English. Every page has two addresses, and Arabic is the default.',
-        '510 automated tests run on every push, and the site only deploys once they pass.',
-        'The phase-one ZATCA invoice (QR code). Phase two isn’t done yet, and that’s stated clearly.',
+        '510 automated tests run on every change, and the site only deploys once they pass.',
+        'A tax invoice with a QR code, following phase one of ZATCA’s requirements. Phase two isn’t done yet.',
       ],
       context: 'In an online furniture store the buyer sees a photo on a white background and a size in centimetres that means nothing for their room. They order the sofa, it arrives, and it won’t go through the door, or it gets stuck in the lift or at the turn of the stairs.',
       pains: [
@@ -108,7 +108,7 @@ export const BRIEFS = {
       },
       {
         shot: 'guard',
-        ar: { h: 'مساعد الحضور', b: 'يذكّر العميل بموعده، فيردّ ١ للتأكيد أو ٢ للإلغاء أو ٣ للتأجيل. وإذا أُلغي موعد، يُعرض على قائمة الانتظار.' },
+        ar: { h: 'مساعد الحضور', b: 'يذكّر العميل بموعده، فيردّ 1 للتأكيد أو 2 للإلغاء أو 3 للتأجيل. وإذا أُلغي موعد، يُعرض على قائمة الانتظار.' },
         en: { h: 'The appointment guard', b: 'It reminds the customer, who replies 1 to confirm, 2 to cancel or 3 to move. If a slot is cancelled, it’s offered to the waitlist.' },
       },
       {
@@ -133,9 +133,9 @@ export const BRIEFS = {
       does: 'لكل منشأة صفحة حجز خاصة بها، ولوحة يُدار منها اليوم كله. ومساعد الحضور يذكّر العميل ويطلب تأكيده، وإذا أُلغي موعد أعطاه لمن ينتظر.',
       delivered: [
         'تجربة حيّة دون تسجيل، وزرّ واحد يدخلك لوحة التحكم بحساب تجريبي.',
-        '٢١٧ اختبار PHPUnit على قاعدة MySQL حقيقية، و١٩٧ اختبار Vitest، وجولة Playwright تمرّ على كل شاشة.',
+        '217 اختباراً آلياً للخادم و197 للواجهة، وجولة آلية تمرّ على كل شاشة.',
         'ستة قطاعات جاهزة. وحجب أوقات الصلاة في عشرين مدينة، وساعات رمضان بتقويم أم القرى.',
-        'باقات مجانية وأساسية واحترافية، مع تجربة ١٤ يوماً.',
+        'باقات مجانية وأساسية واحترافية، مع تجربة 14 يوماً.',
       ],
       context: 'ما تخسره العيادة أو الصالون فعلاً هو الموعد الذي يُحجز ثم يبقى فارغاً لأن العميل لم يأتِ. والعميل لا يريد أن ينشئ حساباً ليحجز موعداً واحداً. ويوم العمل في المنطقة له قواعده الخاصة: دوام يمتدّ بعد منتصف الليل، وساعات رمضان، وأوقات الصلاة.',
       pains: [
@@ -155,7 +155,7 @@ export const BRIEFS = {
       does: 'Each business gets its own booking page and a console to run the whole day from. The appointment guard reminds customers and asks them to confirm. When someone cancels, it gives the slot to whoever is waiting.',
       delivered: [
         'A live demo with no sign-up, and one button that takes you into the console on a demo account.',
-        '217 PHPUnit tests on a real MySQL database, 197 Vitest tests, and a Playwright run through every screen.',
+        '217 automated tests for the server and 197 for the interface, plus an automated run through every screen.',
         'Six ready-made sectors. Prayer pauses for 20 cities, and Ramadan hours dated by Umm al-Qura.',
         'Free, Basic and Pro plans, with a 14-day trial.',
       ],
@@ -214,7 +214,7 @@ export const BRIEFS = {
       does: 'منصة واحدة فيها ثلاث مساحات منفصلة، بالعربية والإنجليزية. يمرّ فيها المشروع من الاقتراح إلى المراحل والتسليمات، ثم المناقشة والدرجة.',
       delivered: [
         'تجربة حيّة بلا حساب: «جرّب كطالب أو مشرف أو مسؤول». والبيانات تعود كما كانت كل ليلة.',
-        '٤٨١ اختباراً آلياً في ٦٥ ملفاً.',
+        '481 اختباراً آلياً للأدوار والصلاحيات والمناقشات.',
         'بالعربية والإنجليزية، والعربية أولاً من اليمين إلى اليسار.',
         'استيراد الطلبة من إكسل وتصديرهم، ومحضر مناقشة جاهز للطباعة.',
       ],
@@ -236,7 +236,7 @@ export const BRIEFS = {
       does: 'One platform with three separate spaces, in Arabic and English. A project moves through it from proposal to milestones and submissions, then the defense and the grade.',
       delivered: [
         'A live demo with no account. You can try it as a student, supervisor or admin, and the data resets every night.',
-        '481 automated tests across 65 files.',
+        '481 automated tests covering roles, permissions and defenses.',
         'Arabic and English, with Arabic first and right to left.',
         'Student import and export through Excel, and printable defense minutes.',
       ],
@@ -291,19 +291,19 @@ export const BRIEFS = {
         'الزائر: يتصفّح الأطفال والبرامج ويقرأ صفحة الشفافية قبل أن يقرّر.',
         'فريق الجمعية: مدير يرى كل شيء، ومحاسب يدير التحويلات، ومشرف ميداني يرى أسر بلده فقط.',
       ],
-      problem: 'معظم مواقع التبرّع تطلب ثقتك. تتبرّع لجهة لا تعرفها، ولا ترى ما وصل منه وما صُرف.',
+      problem: 'في معظم مواقع التبرّع تدفع لجهة لا تعرفها، ولا ترى كم وصل من مالك وأين صُرف.',
       does: 'تكفل طفلاً معروفاً عبر جمعية محلية موثّقة، وتصلك عنه تقارير ميدانية. وكل رقم منشور على الموقع محسوب من قاعدة البيانات.',
       delivered: [
         'موقع حيّ بحسابات تجريبية لأربعة أدوار. الدفع فيه تجريبي، فلا يتحرّك أي مال.',
-        'العربية أولاً والإنجليزية كاملة. وأكثر من ألف نصّ مترجم يتحقّق منها اختبار.',
-        '٣٣١ اختبار Pest و٥٣ اختبار متصفّح Playwright.',
-        'لوحة إدارة من ٢٣ شاشة، يرى فيها كل دور ما يخصّه فقط.',
+        'العربية أولاً، والإنجليزية كاملة.',
+        '331 اختباراً آلياً للخادم، و53 تجري في المتصفّح كما يستعمله الزائر.',
+        'لوحة إدارة من 23 شاشة، يرى فيها كل دور ما يخصّه فقط.',
       ],
-      context: 'معظم مواقع التبرّع تطلب ثقتك. تتبرّع لجهة لا تعرفها، ولا تعرف ما وصل وما اقتُطع وما صُرف. في لمّة لا تحتاج إلى هذه الثقة. تكفل طفلاً يعيش مع أسرته عبر جمعية محلية موثّقة، وترى أين ذهب مالك بنداً بنداً.',
+      context: 'حين تتبرّع على الإنترنت، نادراً ما تعرف كم وصل من مالك وكم اقتُطع منه. بعض المواقع تكتب نسبة على الصفحة، ولا أحد يستطيع أن يتحقّق منها. في لمّة تكفل طفلاً يعيش مع أسرته عبر جمعية محلية موثّقة، وترى أين ذهب مالك بنداً بنداً.',
       pains: [
         { h: 'أرقام تسويقية', b: 'نسبة مكتوبة في الصفحة لا يستطيع أحد التحقّق منها.' },
         { h: 'لمن ذهب المال؟', b: 'لا يعرف المتبرّع لمن ذهب ماله.' },
-        { h: 'خصم مكرّر', b: 'ضغطة «ادفع» مرّتين، أو إشعار يُرسل مرّة ثانية، قد يخصم المبلغ مرّتين.' },
+        { h: 'خصم مكرّر', b: 'ضغطة «ادفع» مرّتين قد تخصم المبلغ مرّتين.' },
       ],
     },
     en: {
@@ -313,19 +313,19 @@ export const BRIEFS = {
         'The visitor: browses children and programmes and reads the transparency page before deciding.',
         'The association’s staff: an administrator who sees everything, an accountant who runs transfers, and a field supervisor who sees only their own country’s families.',
       ],
-      problem: 'Most donation sites just ask for your trust. You give to a cause you don’t know and never see what arrived or what was spent.',
+      problem: 'On most donation sites you give to a cause you don’t know, and never see how much arrived or where it was spent.',
       does: 'You sponsor a named child through a verified local association, and field reports come to you. Every figure published on the site is calculated from the database.',
       delivered: [
         'A live site with demo accounts for four roles. Payments go through a demo gateway, so no money moves.',
-        'Arabic first and full English. Over a thousand translated strings, checked by a test.',
-        '331 Pest tests and 53 Playwright browser tests.',
+        'Arabic first, with full English.',
+        '331 automated tests for the server, and 53 that run in the browser the way a visitor would.',
         'A 23-screen admin console where each role sees only its own part.',
       ],
-      context: 'Most donation sites ask for your trust. You give to a cause you don’t know, and you never find out what arrived, what was deducted and what was spent. With Lamma you don’t need that trust. You sponsor a child who lives with their family, through a verified local association, and you can see where your money went, item by item.',
+      context: 'When you donate online, you rarely find out how much of your money arrived and how much was deducted. Some sites put a percentage on the page, and nobody can check it. With Lamma you sponsor a child who lives with their family, through a verified local association, and you can see where your money went, item by item.',
       pains: [
         { h: 'Marketing figures', b: 'A percentage typed into the page that nobody can check.' },
         { h: 'Where did it go?', b: 'The donor never learns where the money went.' },
-        { h: 'Double charges', b: 'Tapping Pay twice, or a webhook sent a second time, can charge twice.' },
+        { h: 'Double charges', b: 'Tapping Pay twice can charge you twice.' },
       ],
     },
   },
@@ -337,8 +337,8 @@ export const BRIEFS = {
     journey: [
       {
         shot: 'landing',
-        ar: { h: 'الصفحة العامة', b: 'تأخذ الصفحة طلباً حقيقياً بمئتي ريال وتفكّكه وأنت تنزل فيها. البضاعة ورسوم تمارا وعمولة سلة والشحن والإيجار تتطاير مثل القش، ويبقى منه ٣٠٫٩٠ ريالاً ربحاً.' },
-        en: { h: 'The public page', b: 'The page takes a real 200-riyal order and breaks it apart as you scroll. The goods, Tamara’s fee, Salla’s commission, shipping and rent blow away like chaff, and 30.90 riyals of profit is left.' },
+        ar: { h: 'الصفحة العامة', b: 'تأخذ الصفحة طلباً حقيقياً بمئتي ريال، وتطرح منه التكاليف واحدة بعد الأخرى وأنت تنزل: البضاعة ورسوم تمارا وعمولة سلة والشحن والإيجار. ويبقى 30.90 ريالاً ربحاً.' },
+        en: { h: 'The public page', b: 'The page takes a real 200-riyal order and removes the costs one by one as you scroll: the goods, Tamara’s fee, Salla’s commission, shipping and rent. What’s left is 30.90 riyals of profit.' },
       },
       {
         shot: 'dashboard',
@@ -379,8 +379,8 @@ export const BRIEFS = {
       delivered: [
         'نسخة حيّة بحسابات تجريبية لأربعة أدوار وشركة ثانية، وتعود كما كانت كل ليلة. ومعها صفحة عامة وصفحة أسعار.',
         'ربط مع سلة وزد وشوبيفاي وووكومرس، واستيراد من Excel، وAPI عام.',
-        '١٬٠٠٨ اختبارات Pest و٣٤٦ اختبار Vitest و٧٣ اختبار متصفّح Playwright، وPHPStan بالمستوى السادس في كل دفعة.',
-        '٤٥ قراراً معمارياً مكتوبة مع أسبابها، وعشر قواعد للتنبيهات، وسجلّ نشاط يحفظ من غيّر ماذا.',
+        '1,008 اختبارات آلية للخادم و346 للواجهة و73 في المتصفّح، تعمل مع كل تعديل.',
+        'عشرة أنواع من التنبيهات، وسجلّ نشاط يحفظ من غيّر ماذا.',
       ],
       context: 'منصّات التجارة الإلكترونية في الخليج تعرض للتاجر مبيعاته فقط. رسوم تابي وتمارا أعلى بكثير من رسوم البطاقة، والشحن المجاني يدفعه التاجر. والعمولة تُقتطع قبل التحويل. أما الإيجار والرواتب فلا تظهر في المتجر أصلاً. لذلك قد لا يبقى من طلب بمئتي ريال إلا ثلاثون، والتاجر لا يعرف.',
       pains: [
@@ -402,8 +402,8 @@ export const BRIEFS = {
       delivered: [
         'A live copy with demo accounts for four roles and a second company, reset every night. There’s also a public page and a pricing page.',
         'Connections to Salla, Zid, Shopify and WooCommerce, plus Excel import and a public API.',
-        '1,008 Pest tests, 346 Vitest tests and 73 Playwright browser tests, with PHPStan at level 6 on every push.',
-        '45 architecture decisions written down with their reasons, ten insight rules, and an activity log of who changed what.',
+        '1,008 automated tests for the server, 346 for the interface and 73 in the browser, run on every change.',
+        'Ten kinds of alert, and an activity log of who changed what.',
       ],
       context: 'Gulf e-commerce platforms show a merchant their sales and stop there. Tabby and Tamara cost far more than a card, and the merchant pays for free shipping. Commission comes off before the payout. Rent and salaries don’t appear in the store at all. So a 200-riyal order can leave thirty, and the merchant has no idea.',
       pains: [
