@@ -282,7 +282,13 @@ export const PROJECTS = {
   /* ----------------------------------------------------------- kafala */
   lamma: {
     base: 'https://lamma-sponsorship.vercel.app',
-    locales: ['ar'],
+    locales: ['ar', 'en'],
+    // The site's English pages live under /en; the admin keeps one address and
+    // reads its language from the browser.
+    pathOf: (path, l) => (l === 'ar' || path.startsWith('/admin') ? path : `/${l}${path === '/' ? '' : path}`),
+    setLocale: async (page, base, l) => {
+      await page.addInitScript((k) => { try { localStorage.setItem('lamma.admin.locale', k); } catch {} }, l);
+    },
     roles: {
       // The public site logs in through the API and redirects to the portal.
       sponsor: { path: '/login', email: '#email', password: '#password', user: 'sponsor@lamma.org', pass: PW, waitFor: '**/dashboard**' },

@@ -3,10 +3,11 @@
 // 1600 px wide, so a 960 px copy serves a normal-density screen and the
 // browser still picks the original on a high-density one (srcset + sizes in
 // app/[lang]/work/[slug]/page.jsx). The originals are never touched; copies
-// sit beside them as <name>-md.webp and are made only when missing.
+// sit beside them as <name>-md.webp and are made when missing or older than
+// their original.
 //
 //   node scripts/shots-md.mjs
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { PROJECTS } from '../content/projects.js';
@@ -33,7 +34,7 @@ for (const p of PROJECTS) {
       if (!sh || sh.device !== 'desktop' || sh.w <= MD_WIDTH) continue;
       const from = join('public', 'shots', p.shots, sh.file);
       const to = from.replace(/\.webp$/, '-md.webp');
-      if (existsSync(to)) { kept.push(to); continue; }
+      if (existsSync(to) && statSync(to).mtimeMs >= statSync(from).mtimeMs) { kept.push(to); continue; }
       const info = await sharp(from).resize({ width: MD_WIDTH }).webp({ quality: 82, effort: 6 }).toFile(to);
       made.push(`${to} ${Math.round(info.size / 1024)}KB`);
     }
