@@ -51,11 +51,26 @@ export default function Process({ steps, x, labels }) {
   const [s, setS] = useState(0);
 
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) setS(Number(e.target.dataset.k));
-    }), { rootMargin: '-50% 0px -50% 0px' });
-    list.current.querySelectorAll('.pj-step').forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // The step nearest the middle of the screen is the one being read. An
+    // observer on that line could miss a step after a fast scroll.
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      if (!list.current) return;
+      const m = innerHeight / 2;
+      let best = 0, d = Infinity;
+      list.current.querySelectorAll('.pj-step').forEach((el, k) => {
+        const r = el.getBoundingClientRect();
+        const x = Math.max(r.top - m, m - r.bottom, 0);
+        if (x < d) { d = x; best = k; }
+      });
+      setS(best);
+    };
+    const on = () => { raf ||= requestAnimationFrame(read); };
+    read();
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', on); removeEventListener('resize', on); };
   }, []);
 
   return (

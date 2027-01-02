@@ -3648,5 +3648,5 @@ html[lang="en"] .wx-hook{font-family:inherit;font-size:15px;line-height:1.6}
 }
 @media (min-width:768px){
   #why{padding-block:clamp(72px,7.6vw,120px) clamp(48px,5vw,72px)}
-  #contact{padding-block:clamp(72px,6.6vw,96px)}
+  #contact{margin-top:clamp(64px,6vw,88px);padding-block:12px clamp(72px,6.6vw,96px)}
 }
