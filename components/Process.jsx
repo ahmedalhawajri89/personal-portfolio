@@ -66,11 +66,21 @@ export default function Process({ steps, x, labels }) {
       });
       setS(best);
     };
-    const on = () => { raf ||= requestAnimationFrame(read); };
+    // Scroll-linked motion settles for up to a second after the last scroll
+    // event, so the steps are read again once it has.
+    let soon = 0, later = 0;
+    const on = () => {
+      raf ||= requestAnimationFrame(read);
+      clearTimeout(soon); clearTimeout(later);
+      soon = setTimeout(read, 250); later = setTimeout(read, 1000);
+    };
     read();
     addEventListener('scroll', on, { passive: true });
     addEventListener('resize', on);
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', on); removeEventListener('resize', on); };
+    // The sections above can still change height once scrolling has stopped.
+    const ro = new ResizeObserver(on);
+    ro.observe(document.body);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); clearTimeout(soon); clearTimeout(later); removeEventListener('scroll', on); removeEventListener('resize', on); };
   }, []);
 
   return (
