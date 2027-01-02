@@ -449,7 +449,7 @@
    "labelEn": "Stage plan",
    "path": "/supervisor/plan",
    "w": 1600,
-   "h": 1000,
+   "h": 1556,
    "tw": 960,
    "th": 600,
    "full": true
@@ -465,7 +465,7 @@
    "labelEn": "Stage plan",
    "path": "/supervisor/plan",
    "w": 1600,
-   "h": 1000,
+   "h": 1556,
    "tw": 960,
    "th": 600,
    "full": true

@@ -218,6 +218,8 @@ export const PROJECTS = {
       admin: { path: '/login', email: '#identify', password: '#password', user: 'admin@admin.com', pass: 'adminadmin' },
       // A supervisor with a completed group, a scheduled defense and an active discussion.
       supervisor: { path: '/login', email: '#identify', password: '#password', user: 'heba.alshawa.205@supervisor.com', pass: 'adminadmin' },
+      // A supervisor with a stage plan under way and requests waiting.
+      planner: { path: '/login', email: '#identify', password: '#password', user: 'sara.baraka.251@supervisor.com', pass: 'adminadmin' },
       // A student mid-project: the rail has the team, the supervisor and the committee on it.
       student: { path: '/login', email: '#identify', password: '#password', user: 'reham.alkhateeb.238@student.com', pass: 'adminadmin' },
       // The same student on a first visit, for the welcome tour.
@@ -245,10 +247,10 @@ export const PROJECTS = {
 
       { key: 'sup-dash', path: '/supervisor/dashboard', ar: 'مجموعاتي', en: 'My groups', group: 'supervisor', as: 'supervisor', full: true, mobile: true },
       { key: 'sup-project', path: '/supervisor/projects/10', ar: 'إدارة مشروع', en: 'Project management', group: 'supervisor', as: 'supervisor', full: true },
-      { key: 'sup-plan', path: '/supervisor/plan', ar: 'خطة المراحل', en: 'Stage plan', group: 'supervisor', as: 'supervisor', full: true },
+      { key: 'sup-plan', path: '/supervisor/plan', ar: 'خطة المراحل', en: 'Stage plan', group: 'supervisor', as: 'planner', full: true },
       { key: 'sup-discussion', path: '/supervisor/discussion/10', ar: 'النقاش الحيّ', en: 'Live discussion', group: 'supervisor', as: 'supervisor' },
       { key: 'sup-defenses', path: '/supervisor/defenses', ar: 'مناقشاتي', en: 'My defenses', group: 'supervisor', as: 'supervisor' },
-      { key: 'sup-requests', path: '/supervisor/dashboard/projects/request', ar: 'طلبات الإشراف', en: 'Supervision requests', group: 'supervisor', as: 'supervisor' },
+      { key: 'sup-requests', path: '/supervisor/dashboard/projects/request', ar: 'طلبات الإشراف', en: 'Supervision requests', group: 'supervisor', as: 'planner' },
       { key: 'sup-archive', path: '/supervisor/projects/archive', ar: 'الأرشيف', en: 'Archive', group: 'supervisor', as: 'supervisor' },
 
       { key: 'dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true },
@@ -281,7 +283,7 @@ export const PROJECTS = {
 
   /* ----------------------------------------------------------- kafala */
   lamma: {
-    base: 'https://lamma-sponsorship.vercel.app',
+    base: process.env.LAMMA_BASE || 'https://lamma-sponsorship.vercel.app',
     locales: ['ar', 'en'],
     // The site's English pages live under /en; the admin keeps one address and
     // reads its language from the browser.
@@ -317,7 +319,11 @@ export const PROJECTS = {
       { key: 'notfound', path: '/this-page-does-not-exist', ar: 'صفحة 404', en: '404 page', group: 'public' },
       { key: 'portal', path: '/dashboard', ar: 'بوابة الكافل', en: 'Sponsor portal', group: 'portal', as: 'sponsor', full: true, mobile: true },
       { key: 'adm-login', path: '/admin/login', ar: 'دخول الإدارة', en: 'Admin sign in', group: 'admin' },
-      { key: 'adm-dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true },
+      { key: 'adm-dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true,
+        // The chart draws itself over half a second and again when the page is
+        // measured for a full shot; with reduced motion it is simply there.
+        // SHOTS_DATE: early in a month its totals are still zero.
+        prep: async (page) => { await page.emulateMedia({ reducedMotion: 'reduce' }); if (process.env.SHOTS_DATE) await page.clock.setFixedTime(new Date(process.env.SHOTS_DATE)); await page.reload({ waitUntil: 'networkidle' }); await page.waitForTimeout(1200); } },
       { key: 'adm-orphans', path: '/admin/orphans', ar: 'الأيتام', en: 'Orphans', group: 'admin', as: 'admin', mobile: true },
       { key: 'adm-orphan', path: '/admin/orphans/1', ar: 'ملف يتيم', en: 'Orphan file', group: 'admin', as: 'admin', full: true },
       { key: 'adm-families', path: '/admin/families', ar: 'الأسر', en: 'Families', group: 'admin', as: 'admin' },

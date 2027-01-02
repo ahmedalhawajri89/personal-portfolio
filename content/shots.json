@@ -2210,7 +2210,7 @@
     "labelEn": "Stage plan",
     "path": "/supervisor/plan",
     "w": 1600,
-    "h": 1000,
+    "h": 1556,
     "tw": 960,
     "th": 600,
     "full": true
@@ -2226,7 +2226,7 @@
     "labelEn": "Stage plan",
     "path": "/supervisor/plan",
     "w": 1600,
-    "h": 1000,
+    "h": 1556,
     "tw": 960,
     "th": 600,
     "full": true
@@ -3540,7 +3540,7 @@
     "labelEn": "Overview",
     "path": "/admin/dashboard",
     "w": 1600,
-    "h": 1530,
+    "h": 1550,
     "tw": 960,
     "th": 600,
     "full": true
@@ -3556,7 +3556,7 @@
     "labelEn": "Overview",
     "path": "/admin/dashboard",
     "w": 780,
-    "h": 5938,
+    "h": 5974,
     "tw": 480,
     "th": 1040,
     "full": true
