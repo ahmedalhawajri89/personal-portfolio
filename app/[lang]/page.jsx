@@ -187,7 +187,7 @@ export default async function Home({ params }) {
             staff would work in sits above its row.
             Diwan opens the list because its idea is the one a client grasps
             in a line. */}
-        <section id="work" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="work" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead word={BIG.work} rtl={ar}><SectionHead eyebrow={t.work.eyebrow} h={t.work.h} lede={t.work.lede} hue="var(--accent)" /></BigHead>
           <ol className="wx-list">
             {live.map((p, i) => {
@@ -232,7 +232,7 @@ export default async function Home({ params }) {
             small moving mark of what it makes and the project that already
             does it. A service with a case study behind it is a claim
             somebody can check. */}
-        <section id="services" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="services" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead word={BIG.services} rtl={ar}><SectionHead eyebrow={t.services.eyebrow} h={t.services.h} lede={t.services.lede} hue="var(--h-ui)" /></BigHead>
           <ul className="sv-list">
             {SERVICES.filter((sv) => sv.tier === 'core').map((sv) => {
@@ -276,7 +276,7 @@ export default async function Home({ params }) {
         {/* ------------------------------------------------------ problems */}
         {/* Real situations from the projects, each drawn as it went wrong and
             as it works now (components/Problems.jsx). */}
-        <section id="problems" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="problems" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead word={BIG.problems} rtl={ar}><SectionHead eyebrow={t.problems.eyebrow} h={t.problems.h} lede={t.problems.lede} hue="var(--h-test)" /></BigHead>
           <Problems
             lang={lang}
@@ -290,7 +290,7 @@ export default async function Home({ params }) {
         {/* --------------------------------------------------- behind the screen */}
         {/* Two customers and the last chair: the system on one board, a step
             at a time (components/BehindScreen.jsx). */}
-        <section id="proof" className="scroll-mt-24 pt-28 sm:pt-36">
+        <section id="proof" className="scroll-mt-24 pt-20 sm:pt-24">
           <div className="wrap bs-head">
             <BigHead word={BIG.proof} rtl={ar}><SectionHead eyebrow={t.proof.eyebrow} h={t.proof.h} lede={t.proof.lede} hue="var(--h-test)" /></BigHead>
           </div>
@@ -305,7 +305,7 @@ export default async function Home({ params }) {
         {/* --------------------------------------------------------- rules */}
         {/* Six rules, each with a small example the reader can try to break
             (components/Rules.jsx). */}
-        <section id="rules" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="rules" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead word={BIG.rules} rtl={ar}><SectionHead eyebrow={t.rules.eyebrow} h={t.rules.h} lede={t.rules.lede} hue="var(--h-api)" /></BigHead>
           <Fold more={t.nav.more} less={t.nav.less}><Rules lang={lang} rules={PROCESS[lang]} play={t.rules.play} origins={ORIGINS} fromLabel={t.rules.from} /></Fold>
         </section>
@@ -316,7 +316,7 @@ export default async function Home({ params }) {
             colour, lit where the tool is actually used: a fact about the
             work, not a rating of the person. Practices that are not a
             package sit under their group's name. */}
-        <section id="skills" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="skills" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead word={BIG.skills} rtl={ar}><SectionHead eyebrow={t.skills.eyebrow} h={t.skills.h} lede={t.skills.lede} hue="var(--h-db)" /></BigHead>
           <ToolMap
             label={t.skills.h} notUsed={t.skills.notUsed} onRequest={t.skills.onRequest}
@@ -339,7 +339,7 @@ export default async function Home({ params }) {
             above are how the work is done; this is how working together goes. */}
         {/* Told on one example, with one sheet that turns from the message
             into the working app (components/Process.jsx). */}
-        <section id="process" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="process" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead word={BIG.process} rtl={ar}><SectionHead eyebrow={t.process.eyebrow} h={t.process.h} lede={t.process.lede} hue="var(--accent)" /></BigHead>
           <Process steps={t.process.steps} x={t.process.example} labels={t.process.labels} />
           <a href="#contact" className="pill wf-cta">{t.hero.cta2} <Icon name={arrow} size={15} /></a>
@@ -350,7 +350,7 @@ export default async function Home({ params }) {
             the name, the one line he works by lit as it is read, how he got
             here in his own words, and four figures the rest of the page
             already proves. */}
-        <section id="about" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="about" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead
             word={BIG.about} rtl={ar} className="bh-about"
             art={(
@@ -417,7 +417,7 @@ export default async function Home({ params }) {
 
         {/* ---------------------------------------------- working together */}
         {/* The price, the payments, and what a client asks before writing. */}
-        <section id="together" className="wrap scroll-mt-24 pt-28 sm:pt-36">
+        <section id="together" className="wrap scroll-mt-24 pt-20 sm:pt-24">
           <BigHead word={BIG.together} rtl={ar}><SectionHead eyebrow={t.together.eyebrow} h={t.together.h} lede={t.together.lede} hue="var(--accent)" /></BigHead>
           <Together t={t.together} whatsapp={PROFILE.links.whatsapp} rtl={ar} />
         </section>

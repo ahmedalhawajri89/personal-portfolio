@@ -1,5 +1,6 @@
 'use client';
 
+import Year from './Year';
 import { useEffect, useRef } from 'react';
 
 /* The loader that opens a visit. The first home page of a session starts
@@ -140,7 +141,7 @@ export default function Intro({ name, role, word, line, rtl }) {
           </svg>
           {name}
         </span></p>
-        <p className="ip-mask"><span className="ip-line lat">©{new Date().getFullYear()}</span></p>
+        <p className="ip-mask"><span className="ip-line lat">©<Year /></span></p>
       </div>
 
       <div className="ik-stage">

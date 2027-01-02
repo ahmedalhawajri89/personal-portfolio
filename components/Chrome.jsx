@@ -1,5 +1,6 @@
 'use client';
 
+import Year from './Year';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { T, other } from '../lib/i18n';
 import { PROFILE, PROJECTS } from '../content/projects';
@@ -1019,7 +1020,7 @@ export function Footer({ lang, links, home = false }) {
         </div>
         <FootName lang={lang} label={PROFILE.name[lang]} />
         <div className="foot-base-row">
-          <p className="lat">© {new Date().getFullYear()} Ahmed Al-Hawajri</p>
+          <p className="lat">© <Year /> Ahmed Al-Hawajri</p>
           <p>{t.footer}</p>
         </div>
       </div>
