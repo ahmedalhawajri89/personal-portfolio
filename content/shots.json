@@ -7597,6 +7597,22 @@
    },
    {
     "key": "settings",
+    "locale": "ar",
+    "device": "mobile",
+    "group": "admin",
+    "file": "settings-ar-m.webp",
+    "thumb": "settings-ar-m-t.webp",
+    "labelAr": "إعدادات الشركة: تكاليف البيع والباقة",
+    "labelEn": "Company settings: selling costs and the plan",
+    "path": "/settings",
+    "w": 780,
+    "h": 8000,
+    "tw": 480,
+    "th": 1040,
+    "full": true
+   },
+   {
+    "key": "settings",
     "locale": "en",
     "device": "desktop",
     "group": "admin",
@@ -7609,6 +7625,22 @@
     "h": 3442,
     "tw": 960,
     "th": 600,
+    "full": true
+   },
+   {
+    "key": "settings",
+    "locale": "en",
+    "device": "mobile",
+    "group": "admin",
+    "file": "settings-en-m.webp",
+    "thumb": "settings-en-m-t.webp",
+    "labelAr": "إعدادات الشركة: تكاليف البيع والباقة",
+    "labelEn": "Company settings: selling costs and the plan",
+    "path": "/settings",
+    "w": 780,
+    "h": 8000,
+    "tw": 480,
+    "th": 1040,
     "full": true
    }
   ]

@@ -455,8 +455,7 @@ export const PROJECTS = {
       { key: 'activity', path: '/activity', ar: 'سجل النشاط', en: 'Activity log', group: 'admin', as: 'owner' },
       { key: 'users', path: '/settings/users', ar: 'المستخدمون وأدوارهم', en: 'Users and their roles', group: 'admin', as: 'owner' },
       { key: 'integrations', path: '/settings/integrations', ar: 'المتاجر المرتبطة', en: 'Connected stores', group: 'admin', as: 'owner', full: true },
-      // Its fees table is wider than a phone, so there is no phone picture.
-      { key: 'settings', path: '/settings', ar: 'إعدادات الشركة: تكاليف البيع والباقة', en: 'Company settings: selling costs and the plan', group: 'admin', as: 'owner', full: true, mobile: false },
+      { key: 'settings', path: '/settings', ar: 'إعدادات الشركة: تكاليف البيع والباقة', en: 'Company settings: selling costs and the plan', group: 'admin', as: 'owner', full: true },
     ],
   },
 };
