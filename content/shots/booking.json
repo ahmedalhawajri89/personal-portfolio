@@ -156,6 +156,22 @@
   },
   {
    "key": "login",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "public",
+   "file": "login-ar-m.webp",
+   "thumb": "login-ar-m-t.webp",
+   "labelAr": "الدخول: يومك يترتّب أمامك",
+   "labelEn": "Sign in: the day settles itself",
+   "path": "/login",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
+   "full": false
+  },
+  {
+   "key": "login",
    "locale": "en",
    "device": "desktop",
    "group": "public",
@@ -168,6 +184,22 @@
    "h": 1000,
    "tw": 960,
    "th": 600,
+   "full": false
+  },
+  {
+   "key": "login",
+   "locale": "en",
+   "device": "mobile",
+   "group": "public",
+   "file": "login-en-m.webp",
+   "thumb": "login-en-m-t.webp",
+   "labelAr": "الدخول: يومك يترتّب أمامك",
+   "labelEn": "Sign in: the day settles itself",
+   "path": "/login",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
    "full": false
   },
   {
@@ -316,6 +348,22 @@
   },
   {
    "key": "guard",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "app",
+   "file": "guard-ar-m.webp",
+   "thumb": "guard-ar-m-t.webp",
+   "labelAr": "مساعد الحضور",
+   "labelEn": "The appointment guard",
+   "path": "/app/guard",
+   "w": 780,
+   "h": 6132,
+   "tw": 480,
+   "th": 1040,
+   "full": true
+  },
+  {
+   "key": "guard",
    "locale": "en",
    "device": "desktop",
    "group": "app",
@@ -328,6 +376,22 @@
    "h": 2619,
    "tw": 960,
    "th": 600,
+   "full": true
+  },
+  {
+   "key": "guard",
+   "locale": "en",
+   "device": "mobile",
+   "group": "app",
+   "file": "guard-en-m.webp",
+   "thumb": "guard-en-m-t.webp",
+   "labelAr": "مساعد الحضور",
+   "labelEn": "The appointment guard",
+   "path": "/app/guard",
+   "w": 780,
+   "h": 6592,
+   "tw": 480,
+   "th": 1040,
    "full": true
   },
   {
@@ -348,6 +412,22 @@
   },
   {
    "key": "calendar",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "app",
+   "file": "calendar-ar-m.webp",
+   "thumb": "calendar-ar-m-t.webp",
+   "labelAr": "التقويم",
+   "labelEn": "Calendar",
+   "path": "/app/calendar",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
+   "full": false
+  },
+  {
+   "key": "calendar",
    "locale": "en",
    "device": "desktop",
    "group": "app",
@@ -360,6 +440,22 @@
    "h": 1000,
    "tw": 960,
    "th": 600,
+   "full": false
+  },
+  {
+   "key": "calendar",
+   "locale": "en",
+   "device": "mobile",
+   "group": "app",
+   "file": "calendar-en-m.webp",
+   "thumb": "calendar-en-m-t.webp",
+   "labelAr": "التقويم",
+   "labelEn": "Calendar",
+   "path": "/app/calendar",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
    "full": false
   },
   {
@@ -444,6 +540,22 @@
   },
   {
    "key": "customers",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "app",
+   "file": "customers-ar-m.webp",
+   "thumb": "customers-ar-m-t.webp",
+   "labelAr": "العملاء",
+   "labelEn": "Customers",
+   "path": "/app/customers",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
+   "full": false
+  },
+  {
+   "key": "customers",
    "locale": "en",
    "device": "desktop",
    "group": "app",
@@ -456,6 +568,22 @@
    "h": 1000,
    "tw": 960,
    "th": 600,
+   "full": false
+  },
+  {
+   "key": "customers",
+   "locale": "en",
+   "device": "mobile",
+   "group": "app",
+   "file": "customers-en-m.webp",
+   "thumb": "customers-en-m-t.webp",
+   "labelAr": "العملاء",
+   "labelEn": "Customers",
+   "path": "/app/customers",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
    "full": false
   },
   {
@@ -476,6 +604,22 @@
   },
   {
    "key": "analytics",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "app",
+   "file": "analytics-ar-m.webp",
+   "thumb": "analytics-ar-m-t.webp",
+   "labelAr": "التحليلات",
+   "labelEn": "Analytics",
+   "path": "/app/analytics",
+   "w": 780,
+   "h": 6260,
+   "tw": 480,
+   "th": 1040,
+   "full": true
+  },
+  {
+   "key": "analytics",
    "locale": "en",
    "device": "desktop",
    "group": "app",
@@ -488,6 +632,22 @@
    "h": 1988,
    "tw": 960,
    "th": 600,
+   "full": true
+  },
+  {
+   "key": "analytics",
+   "locale": "en",
+   "device": "mobile",
+   "group": "app",
+   "file": "analytics-en-m.webp",
+   "thumb": "analytics-en-m-t.webp",
+   "labelAr": "التحليلات",
+   "labelEn": "Analytics",
+   "path": "/app/analytics",
+   "w": 780,
+   "h": 6332,
+   "tw": 480,
+   "th": 1040,
    "full": true
   },
   {
@@ -508,6 +668,22 @@
   },
   {
    "key": "settings",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "app",
+   "file": "settings-ar-m.webp",
+   "thumb": "settings-ar-m-t.webp",
+   "labelAr": "الإعدادات",
+   "labelEn": "Settings",
+   "path": "/app/settings",
+   "w": 780,
+   "h": 1722,
+   "tw": 480,
+   "th": 1040,
+   "full": true
+  },
+  {
+   "key": "settings",
    "locale": "en",
    "device": "desktop",
    "group": "app",
@@ -520,6 +696,22 @@
    "h": 1000,
    "tw": 960,
    "th": 600,
+   "full": true
+  },
+  {
+   "key": "settings",
+   "locale": "en",
+   "device": "mobile",
+   "group": "app",
+   "file": "settings-en-m.webp",
+   "thumb": "settings-en-m-t.webp",
+   "labelAr": "الإعدادات",
+   "labelEn": "Settings",
+   "path": "/app/settings",
+   "w": 780,
+   "h": 1826,
+   "tw": 480,
+   "th": 1040,
    "full": true
   },
   {
@@ -540,6 +732,22 @@
   },
   {
    "key": "board-dark",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "app",
+   "file": "board-dark-ar-m.webp",
+   "thumb": "board-dark-ar-m-t.webp",
+   "labelAr": "لوحة اليوم بالوضع الليلي",
+   "labelEn": "Day board, dark theme",
+   "path": "/app",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
+   "full": false
+  },
+  {
+   "key": "board-dark",
    "locale": "en",
    "device": "desktop",
    "group": "app",
@@ -552,6 +760,22 @@
    "h": 1000,
    "tw": 960,
    "th": 600,
+   "full": false
+  },
+  {
+   "key": "board-dark",
+   "locale": "en",
+   "device": "mobile",
+   "group": "app",
+   "file": "board-dark-en-m.webp",
+   "thumb": "board-dark-en-m-t.webp",
+   "labelAr": "لوحة اليوم بالوضع الليلي",
+   "labelEn": "Day board, dark theme",
+   "path": "/app",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
    "full": false
   }
  ]

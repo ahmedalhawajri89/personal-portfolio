@@ -6,7 +6,7 @@
 //   ar/en   caption in each language
 //   group   which part of the product this page belongs to (see GROUPS)
 //   full    capture the full page (default: viewport only)
-//   mobile  also capture at phone width
+//   mobile  false: no phone picture (every page has one otherwise)
 //   as      log in as this role first (see `roles`)
 //   prep    async (page) => {} run after navigation, before the shot
 //   animations  'allow' to photograph a page mid-animation (default: 'disabled')
@@ -67,12 +67,12 @@ export const PROJECTS = {
       admin: { ar: 'لوحة الإدارة', en: 'Admin dashboard' },
     },
     pages: [
-      { key: 'home', path: '/{l}', ar: 'الصفحة الرئيسية', en: 'Home', group: 'shop', full: true, mobile: true },
-      { key: 'catalogue', path: '/{l}/products', ar: 'المجموعة، بحكمٍ على غرفة الزبون', en: "Catalogue, judged against the customer's room", group: 'shop', as: 'customer', full: true, mobile: true },
+      { key: 'home', path: '/{l}', ar: 'الصفحة الرئيسية', en: 'Home', group: 'shop', full: true },
+      { key: 'catalogue', path: '/{l}/products', ar: 'المجموعة، بحكمٍ على غرفة الزبون', en: "Catalogue, judged against the customer's room", group: 'shop', as: 'customer', full: true },
       { key: 'category', path: '/{l}/category/living-room', ar: 'تصنيف: غرفة المعيشة', en: 'Category: living room', group: 'shop', full: true },
-      { key: 'product', path: '/{l}/product/luxury-sofa', ar: 'صفحة المنتج: هل تتّسع لها الغرفة، وهل تصل إليها', en: 'Product page: does it fit the room, and does it get there', group: 'shop', as: 'customer', full: true, mobile: true },
+      { key: 'product', path: '/{l}/product/luxury-sofa', ar: 'صفحة المنتج: هل تتّسع لها الغرفة، وهل تصل إليها', en: 'Product page: does it fit the room, and does it get there', group: 'shop', as: 'customer', full: true },
       // The way in: door, lift or stairs, a villa's inner stairs, a balcony.
-      { key: 'way-in', path: '/{l}/product/luxury-sofa', ar: 'طريق القطعة لبيتك', en: 'The way in', group: 'shop', as: 'customer', mobile: true,
+      { key: 'way-in', path: '/{l}/product/luxury-sofa', ar: 'طريق القطعة لبيتك', en: 'The way in', group: 'shop', as: 'customer',
         prep: async (page) => {
           await page.evaluate(() => document.getElementById('routeModal')?.showModal());
           await page.waitForTimeout(500);
@@ -80,13 +80,13 @@ export const PROJECTS = {
       { key: 'lookbook', path: '/{l}/lookbook', ar: 'دفتر الإلهام', en: 'Lookbook', group: 'shop', full: true },
       { key: 'about', path: '/{l}/about', ar: 'من نحن', en: 'About', group: 'shop', full: true },
       { key: 'contact', path: '/{l}/contact', ar: 'تواصل', en: 'Contact', group: 'shop' },
-      { key: 'login', path: '/login', ar: 'تسجيل الدخول', en: 'Sign in', group: 'shop', mobile: true },
+      { key: 'login', path: '/login', ar: 'تسجيل الدخول', en: 'Sign in', group: 'shop' },
       // Signed in as a customer: put one piece in the bag so the cart and
       // checkout are photographed with something in them.
-      { key: 'cart', path: '/{l}/product/modern-sofa', ar: 'السلة', en: 'Cart', group: 'account', as: 'customer', mobile: true,
+      { key: 'cart', path: '/{l}/product/modern-sofa', ar: 'السلة', en: 'Cart', group: 'account', as: 'customer',
         prep: (page) => fillBag(page) },
       // The city sets the delivery fee; the day is booked from the shop's own delivery days.
-      { key: 'checkout', path: '/checkout', ar: 'إتمام الطلب: المدينة ورسومها وموعد التوصيل', en: 'Checkout: city, fee and delivery day', group: 'account', as: 'customer', full: true, mobile: true,
+      { key: 'checkout', path: '/checkout', ar: 'إتمام الطلب: المدينة ورسومها وموعد التوصيل', en: 'Checkout: city, fee and delivery day', group: 'account', as: 'customer', full: true,
         prep: async (page) => {
           await fillBag(page);
           await page.goto(new URL('/checkout', page.url()).href, { waitUntil: 'networkidle' });
@@ -96,10 +96,10 @@ export const PROJECTS = {
         } },
       { key: 'orders', path: '/orders', ar: 'طلباتي', en: 'My orders', group: 'account', as: 'customer' },
       { key: 'order', path: '/orders/4', ar: 'طلب مُسلَّم، ومنه يُطلب الإرجاع', en: 'A delivered order, where a return is asked for', group: 'account', as: 'customer', full: true },
-      { key: 'invoice', path: '/orders/4/invoice', ar: 'فاتورة ضريبية مبسّطة برمز ZATCA', en: 'Simplified tax invoice with its ZATCA QR', group: 'account', as: 'customer', full: true, mobile: true },
+      { key: 'invoice', path: '/orders/4/invoice', ar: 'فاتورة ضريبية مبسّطة برمز ZATCA', en: 'Simplified tax invoice with its ZATCA QR', group: 'account', as: 'customer', full: true },
       { key: 'rooms', path: '/wishlist', ar: 'غرفي والمفضّلة', en: 'Rooms & wishlist', group: 'account', as: 'customer', full: true },
-      { key: 'adm-dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true },
-      { key: 'adm-products', path: '/admin/products', ar: 'المنتجات', en: 'Products', group: 'admin', as: 'admin', mobile: true },
+      { key: 'adm-dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true },
+      { key: 'adm-products', path: '/admin/products', ar: 'المنتجات', en: 'Products', group: 'admin', as: 'admin' },
       { key: 'adm-create', path: '/admin/products/create', ar: 'إضافة منتج: الأبعاد وطريقة الوصول', en: 'New product: dimensions and how it arrives', group: 'admin', as: 'admin', full: true },
       { key: 'adm-orders', path: '/admin/orders', ar: 'الطلبات', en: 'Orders', group: 'admin', as: 'admin' },
       { key: 'adm-order', path: '/admin/orders/4', ar: 'طلب: سجلّه وطريق القطعة لبيت الزبون', en: "An order: its history and the customer's way in", group: 'admin', as: 'admin', full: true },
@@ -139,9 +139,9 @@ export const PROJECTS = {
       app: { ar: 'لوحة التحكم', en: 'Operator console' },
     },
     pages: [
-      { key: 'home', path: '/', ar: 'الصفحة الرئيسية: القطاعات والحاسبة والباقات', en: 'Home: sectors, calculator and plans', group: 'public', full: true, mobile: true },
+      { key: 'home', path: '/', ar: 'الصفحة الرئيسية: القطاعات والحاسبة والباقات', en: 'Home: sectors, calculator and plans', group: 'public', full: true },
       // A service, a day and a time chosen, so the whole booking path shows.
-      { key: 'book', path: '/b/alrayhan', ar: 'صفحة حجز المنشأة', en: 'A business booking page', group: 'public', full: true, mobile: true,
+      { key: 'book', path: '/b/alrayhan', ar: 'صفحة حجز المنشأة', en: 'A business booking page', group: 'public', full: true,
         prep: async (page) => {
           await page.getByText(/تنظيف بشرة عميق|Deep facial cleansing/).first().click();
           await page.waitForTimeout(300);
@@ -153,7 +153,7 @@ export const PROJECTS = {
       { key: 'login', path: '/login', ar: 'الدخول: يومك يترتّب أمامك', en: 'Sign in: the day settles itself', group: 'public', animations: 'allow',
         prep: async (page) => { await page.waitForTimeout(7000); } },
       // The preview builds the page and takes its first booking.
-      { key: 'register', path: '/register', ar: 'التسجيل: الصفحة تُبنى أمامك', en: 'Sign up: the page builds itself', group: 'public', animations: 'allow', mobile: true,
+      { key: 'register', path: '/register', ar: 'التسجيل: الصفحة تُبنى أمامك', en: 'Sign up: the page builds itself', group: 'public', animations: 'allow',
         prep: async (page) => {
           if (page.viewportSize().width > 500) return page.waitForTimeout(9700);
           // A phone has no preview beside the form, so it shows the step
@@ -165,10 +165,10 @@ export const PROJECTS = {
           await page.waitForTimeout(900);
         } },
 
-      { key: 'board', path: '/app', ar: 'لوحة اليوم', en: 'Day board', group: 'app', as: 'operator', mobile: true },
+      { key: 'board', path: '/app', ar: 'لوحة اليوم', en: 'Day board', group: 'app', as: 'operator' },
       { key: 'guard', path: '/app/guard', ar: 'مساعد الحضور', en: 'The appointment guard', group: 'app', as: 'operator', full: true },
       { key: 'calendar', path: '/app/calendar?view=week', ar: 'التقويم', en: 'Calendar', group: 'app', as: 'operator' },
-      { key: 'bookings', path: '/app/bookings', ar: 'الحجوزات', en: 'Bookings', group: 'app', as: 'operator', mobile: true },
+      { key: 'bookings', path: '/app/bookings', ar: 'الحجوزات', en: 'Bookings', group: 'app', as: 'operator' },
       { key: 'customers', path: '/app/customers', ar: 'العملاء', en: 'Customers', group: 'app', as: 'operator' },
       // Chart.js times its draw-in against the clock, and the clock here is
       // pinned, so the lines would stay at zero. With reduced motion the app
@@ -244,27 +244,27 @@ export const PROJECTS = {
       moments: { ar: 'لحظات التجربة', en: 'Moments' },
     },
     pages: [
-      { key: 'home', path: '/', ar: 'الصفحة الرئيسية ورحلة المشروع', en: 'Home and the project journey', group: 'site', full: true, mobile: true },
+      { key: 'home', path: '/', ar: 'الصفحة الرئيسية ورحلة المشروع', en: 'Home and the project journey', group: 'site', full: true },
       // The team walks the path to the supervisor first; photograph it arrived.
-      { key: 'login', path: '/login', ar: 'تسجيل الدخول', en: 'Sign in', group: 'site', mobile: true,
+      { key: 'login', path: '/login', ar: 'تسجيل الدخول', en: 'Sign in', group: 'site',
         prep: async (page) => { await page.waitForTimeout(4600); } },
 
-      { key: 'stu-dash', path: '/student/dashboard', ar: 'مشروعي ومساره', en: 'My project and its path', group: 'student', as: 'student', full: true, mobile: true },
-      { key: 'stu-discussion', path: '/student/discussion?tab=team', ar: 'نقاش الفريق', en: 'Team discussion', group: 'student', as: 'student', mobile: true },
+      { key: 'stu-dash', path: '/student/dashboard', ar: 'مشروعي ومساره', en: 'My project and its path', group: 'student', as: 'student', full: true },
+      { key: 'stu-discussion', path: '/student/discussion?tab=team', ar: 'نقاش الفريق', en: 'Team discussion', group: 'student', as: 'student' },
       { key: 'stu-team', path: '/student/team', ar: 'الفريق والأدوار', en: 'Team and roles', group: 'student', as: 'student' },
       { key: 'stu-explore', path: '/student/projects/explore', ar: 'مشاريع منجزة', en: 'Past projects', group: 'student', as: 'student' },
 
-      { key: 'sup-dash', path: '/supervisor/dashboard', ar: 'مجموعاتي', en: 'My groups', group: 'supervisor', as: 'supervisor', full: true, mobile: true },
+      { key: 'sup-dash', path: '/supervisor/dashboard', ar: 'مجموعاتي', en: 'My groups', group: 'supervisor', as: 'supervisor', full: true },
       { key: 'sup-project', path: '/supervisor/projects/10', ar: 'إدارة مشروع', en: 'Project management', group: 'supervisor', as: 'supervisor', full: true },
-      { key: 'sup-plan', path: '/supervisor/plan', ar: 'خطة المراحل', en: 'Stage plan', group: 'supervisor', as: 'planner', full: true, mobile: true },
+      { key: 'sup-plan', path: '/supervisor/plan', ar: 'خطة المراحل', en: 'Stage plan', group: 'supervisor', as: 'planner', full: true },
       { key: 'sup-discussion', path: '/supervisor/discussion/10', ar: 'النقاش الحيّ', en: 'Live discussion', group: 'supervisor', as: 'supervisor' },
       { key: 'sup-defenses', path: '/supervisor/defenses', ar: 'مناقشاتي', en: 'My defenses', group: 'supervisor', as: 'supervisor' },
-      { key: 'sup-requests', path: '/supervisor/dashboard/projects/request', ar: 'طلبات الإشراف', en: 'Supervision requests', group: 'supervisor', as: 'planner', mobile: true },
+      { key: 'sup-requests', path: '/supervisor/dashboard/projects/request', ar: 'طلبات الإشراف', en: 'Supervision requests', group: 'supervisor', as: 'planner' },
       { key: 'sup-archive', path: '/supervisor/projects/archive', ar: 'الأرشيف', en: 'Archive', group: 'supervisor', as: 'supervisor' },
 
-      { key: 'dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true },
+      { key: 'dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true },
       { key: 'defenses', path: '/admin/defenses?week=2026-10-11', ar: 'مخطِّط المناقشات واللجان', en: 'Defense planner and committees', group: 'admin', as: 'admin', full: true },
-      { key: 'students', path: '/admin/students', ar: 'الطلبة', en: 'Students', group: 'admin', as: 'admin', mobile: true },
+      { key: 'students', path: '/admin/students', ar: 'الطلبة', en: 'Students', group: 'admin', as: 'admin' },
       { key: 'groups', path: '/admin/groups/index', ar: 'المجموعات', en: 'Groups', group: 'admin', as: 'admin' },
       { key: 'group', path: '/admin/groups/33/show', ar: 'تفاصيل مجموعة', en: 'Group detail', group: 'admin', as: 'admin', full: true },
       { key: 'audit', path: '/admin/audit', ar: 'سجلّ التدقيق', en: 'Audit log', group: 'admin', as: 'admin' },
@@ -272,7 +272,7 @@ export const PROJECTS = {
       { key: 'specialize', path: '/admin/specialize', ar: 'التخصصات', en: 'Specialisations', group: 'admin', as: 'admin' },
 
       // One-time moments, caught mid-flight.
-      { key: 'stu-grade', path: '/student/dashboard', ar: 'لحظة التخرّج', en: 'The graduation moment', group: 'moments', as: 'graduate', animations: 'allow', mobile: true,
+      { key: 'stu-grade', path: '/student/dashboard', ar: 'لحظة التخرّج', en: 'The graduation moment', group: 'moments', as: 'graduate', animations: 'allow',
         prep: async (page) => { await page.waitForSelector('dialog.celebrate[open]', { timeout: 8000 }); await page.waitForTimeout(400); } },
       { key: 'stu-tour', path: '/student/dashboard', ar: 'الجولة التعريفية', en: 'The welcome tour', group: 'moments', as: 'fresh',
         prep: async (page) => {
@@ -312,28 +312,28 @@ export const PROJECTS = {
     },
     pages: [
       // The cover: the site as a visitor first meets it, captured in high definition.
-      { key: 'home', path: '/', ar: 'الصفحة الرئيسية', en: 'Home', group: 'public', full: true, mobile: true, hd: true },
-      { key: 'orphans', path: '/orphans', ar: 'الأيتام', en: 'Orphans', group: 'public', full: true, mobile: true },
-      { key: 'orphan', path: '/orphan?id=KFL-1045', ar: 'ملف يتيم', en: 'Orphan profile', group: 'public', full: true, mobile: true },
+      { key: 'home', path: '/', ar: 'الصفحة الرئيسية', en: 'Home', group: 'public', full: true, hd: true },
+      { key: 'orphans', path: '/orphans', ar: 'الأيتام', en: 'Orphans', group: 'public', full: true },
+      { key: 'orphan', path: '/orphan?id=KFL-1045', ar: 'ملف يتيم', en: 'Orphan profile', group: 'public', full: true },
       { key: 'programs', path: '/programs', ar: 'البرامج', en: 'Programs', group: 'public', full: true },
-      { key: 'transparency', path: '/transparency', ar: 'الشفافية', en: 'Transparency', group: 'public', full: true, mobile: true },
+      { key: 'transparency', path: '/transparency', ar: 'الشفافية', en: 'Transparency', group: 'public', full: true },
       { key: 'about', path: '/about', ar: 'عن لمّة', en: 'About', group: 'public', full: true },
       { key: 'blog', path: '/blog', ar: 'المدوّنة', en: 'Blog', group: 'public', full: true },
       { key: 'post', path: '/post?slug=%D9%83%D9%8A%D9%81-%D9%86%D8%AA%D8%AD%D9%82%D9%82-%D9%85%D9%86-%D9%83%D9%84-%D8%AD%D8%A7%D9%84%D8%A9', ar: 'مقال', en: 'Article', group: 'public', full: true },
       { key: 'faq', path: '/faq', ar: 'الأسئلة الشائعة', en: 'FAQ', group: 'public' },
       { key: 'contact', path: '/contact', ar: 'تواصل', en: 'Contact', group: 'public' },
-      { key: 'checkout', path: '/checkout?id=KFL-1045', ar: 'بدء كفالة', en: 'Start a sponsorship', group: 'public', full: true, mobile: true },
+      { key: 'checkout', path: '/checkout?id=KFL-1045', ar: 'بدء كفالة', en: 'Start a sponsorship', group: 'public', full: true },
       { key: 'login', path: '/login', ar: 'تسجيل الدخول', en: 'Sign in', group: 'public' },
       { key: 'register', path: '/register', ar: 'إنشاء حساب', en: 'Register', group: 'public' },
       { key: 'notfound', path: '/this-page-does-not-exist', ar: 'صفحة 404', en: '404 page', group: 'public' },
-      { key: 'portal', path: '/dashboard', ar: 'بوابة الكافل', en: 'Sponsor portal', group: 'portal', as: 'sponsor', full: true, mobile: true },
+      { key: 'portal', path: '/dashboard', ar: 'بوابة الكافل', en: 'Sponsor portal', group: 'portal', as: 'sponsor', full: true },
       { key: 'adm-login', path: '/admin/login', ar: 'دخول الإدارة', en: 'Admin sign in', group: 'admin' },
-      { key: 'adm-dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true,
+      { key: 'adm-dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true,
         // The chart draws itself over half a second and again when the page is
         // measured for a full shot; with reduced motion it is simply there.
         // SHOTS_DATE: early in a month its totals are still zero.
         prep: async (page) => { await page.emulateMedia({ reducedMotion: 'reduce' }); if (process.env.SHOTS_DATE) await page.clock.setFixedTime(new Date(process.env.SHOTS_DATE)); await page.reload({ waitUntil: 'networkidle' }); await page.waitForTimeout(1200); } },
-      { key: 'adm-orphans', path: '/admin/orphans', ar: 'الأيتام', en: 'Orphans', group: 'admin', as: 'admin', mobile: true },
+      { key: 'adm-orphans', path: '/admin/orphans', ar: 'الأيتام', en: 'Orphans', group: 'admin', as: 'admin' },
       { key: 'adm-orphan', path: '/admin/orphans/1', ar: 'ملف يتيم', en: 'Orphan file', group: 'admin', as: 'admin', full: true },
       { key: 'adm-families', path: '/admin/families', ar: 'الأسر', en: 'Families', group: 'admin', as: 'admin' },
       { key: 'adm-sponsors', path: '/admin/sponsors', ar: 'الكفلاء', en: 'Sponsors', group: 'admin', as: 'admin' },
@@ -382,6 +382,10 @@ export const PROJECTS = {
       document.querySelectorAll('[role="status"]').forEach((el) => {
         if (/@[a-z]+\.test/.test(el.textContent || '')) el.remove();
       });
+      // The opening screen, still sliding away when the page is quick to load.
+      document.querySelectorAll('.fixed.inset-0').forEach((el) => {
+        if (el.className.includes('sidebar-ground')) el.remove();
+      });
     },
     // The focus-mode hint and the install invitation are one-time; mark them seen.
     init: () => {
@@ -402,12 +406,12 @@ export const PROJECTS = {
     pages: [
       // The public front page: the hero only, as the threshing below it is
       // pinned to the scroll and a full-page capture would cut it apart.
-      { key: 'landing', path: '/', ar: 'الصفحة العامة: متجرك يخبرك كم بعت، وبيدر يخبرك هل ربحت', en: 'The public page: your store tells you what you sold, Baydar whether you made money', group: 'insight', mobile: true,
+      { key: 'landing', path: '/', ar: 'الصفحة العامة: متجرك يخبرك كم بعت، وبيدر يخبرك هل ربحت', en: 'The public page: your store tells you what you sold, Baydar whether you made money', group: 'insight',
         prep: async (page) => { await page.waitForTimeout(2500); } },
       { key: 'pricing', path: '/pricing', ar: 'الأسعار: أربع باقات في جدول واحد', en: 'Pricing: four plans in one table', group: 'admin', full: true },
-      { key: 'login', path: '/login', ar: 'الدخول بحساب تجريبي لكل دور', en: 'Sign in with a demo account per role', group: 'insight', mobile: true },
+      { key: 'login', path: '/login', ar: 'الدخول بحساب تجريبي لكل دور', en: 'Sign in with a demo account per role', group: 'insight' },
       // The cover: the owner's dashboard, captured in high definition.
-      { key: 'dashboard', path: '/dashboard', ar: 'لوحة المالك: صافي الربح بعد كل المصاريف أولاً', en: "The owner's dashboard: net profit after every expense, first", group: 'insight', as: 'owner', full: true, mobile: true, hd: true },
+      { key: 'dashboard', path: '/dashboard', ar: 'لوحة المالك: صافي الربح بعد كل المصاريف أولاً', en: "The owner's dashboard: net profit after every expense, first", group: 'insight', as: 'owner', full: true, hd: true },
       { key: 'cash', path: '/forecasts', ar: 'النقد ثلاثة عشر أسبوعاً، وحد الأمان', en: 'Cash thirteen weeks out, against the safety line', group: 'insight', as: 'owner', full: true,
         prep: async (page) => {
           await page.getByRole('tab', { name: /النقد|Cash/ }).first().click();
@@ -415,15 +419,15 @@ export const PROJECTS = {
           await page.waitForTimeout(1500);
         } },
       { key: 'stock', path: '/forecasts', ar: 'متى ينفد كل منتج، ومتى يُطلب', en: 'When each product runs out, and when to reorder', group: 'insight', as: 'owner', full: true },
-      { key: 'analytics', path: '/analytics', ar: 'التحليلات والمقارنات', en: 'Analytics and comparisons', group: 'insight', as: 'owner', full: true, mobile: true },
+      { key: 'analytics', path: '/analytics', ar: 'التحليلات والمقارنات', en: 'Analytics and comparisons', group: 'insight', as: 'owner', full: true },
       { key: 'staff-dash', path: '/dashboard', ar: 'لوحة الموظف: بلا تكلفة ولا ربح', en: "The staff dashboard: no cost, no profit", group: 'admin', as: 'staff', full: true },
       // Its orders rather than its dashboard: a dozen orders, all this month, make
       // every comparison a jump of hundreds of percent. The list shows the point,
       // dinars and numbering of its own, without the noise.
       { key: 'alnoor', path: '/orders', ar: 'شركة ثانية بالدينار الكويتي، بطلباتها وترقيمها، معزولة عن الأولى', en: 'A second company in Kuwaiti dinars, with its own orders and numbering, isolated from the first', group: 'admin', as: 'alnoor' },
-      { key: 'orders', path: '/orders', ar: 'الطلبات', en: 'Orders', group: 'ops', as: 'owner', mobile: true },
+      { key: 'orders', path: '/orders', ar: 'الطلبات', en: 'Orders', group: 'ops', as: 'owner' },
       // The newest order: its lines, payments and history.
-      { key: 'order', path: '/orders', ar: 'طلب: بنوده وتكاليف بيعه وربحه', en: 'An order: its lines, its selling costs and its profit', group: 'ops', as: 'owner', full: true, mobile: true,
+      { key: 'order', path: '/orders', ar: 'طلب: بنوده وتكاليف بيعه وربحه', en: 'An order: its lines, its selling costs and its profit', group: 'ops', as: 'owner', full: true,
         // Opened by its id from the API: the desktop table opens a row on a
         // click handler, so there is no link to follow.
         prep: async (page) => {
@@ -438,7 +442,7 @@ export const PROJECTS = {
           await page.goto(`${new URL(page.url()).origin}/customers/${id}`, { waitUntil: 'networkidle' });
         } },
       { key: 'products', path: '/products', ar: 'المنتجات بتكلفتها', en: 'Products with their cost', group: 'ops', as: 'owner' },
-      { key: 'inventory', path: '/inventory', ar: 'المخزون', en: 'Inventory', group: 'ops', as: 'owner', mobile: true },
+      { key: 'inventory', path: '/inventory', ar: 'المخزون', en: 'Inventory', group: 'ops', as: 'owner' },
       { key: 'expenses', path: '/expenses', ar: 'المصاريف، ومنها ما يتكرّر كل شهر', en: 'Expenses, the monthly ones included', group: 'ops', as: 'owner' },
       // Ctrl+K: one search across what the role may see.
       { key: 'search', path: '/dashboard', ar: 'البحث الشامل', en: 'Global search', group: 'ops', as: 'owner',
@@ -451,7 +455,8 @@ export const PROJECTS = {
       { key: 'activity', path: '/activity', ar: 'سجل النشاط', en: 'Activity log', group: 'admin', as: 'owner' },
       { key: 'users', path: '/settings/users', ar: 'المستخدمون وأدوارهم', en: 'Users and their roles', group: 'admin', as: 'owner' },
       { key: 'integrations', path: '/settings/integrations', ar: 'المتاجر المرتبطة', en: 'Connected stores', group: 'admin', as: 'owner', full: true },
-      { key: 'settings', path: '/settings', ar: 'إعدادات الشركة: تكاليف البيع والباقة', en: 'Company settings: selling costs and the plan', group: 'admin', as: 'owner', full: true },
+      // Its fees table is wider than a phone, so there is no phone picture.
+      { key: 'settings', path: '/settings', ar: 'إعدادات الشركة: تكاليف البيع والباقة', en: 'Company settings: selling costs and the plan', group: 'admin', as: 'owner', full: true, mobile: false },
     ],
   },
 };

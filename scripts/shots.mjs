@@ -70,7 +70,7 @@ for (const name of names) {
 
   for (const locale of P.locales) {
     for (const device of devices) {
-      const pages = P.pages.filter((pg) => (device === 'desktop' || pg.mobile) && (!onlyKeys.length || onlyKeys.includes(pg.key)));
+      const pages = P.pages.filter((pg) => (device === 'desktop' || pg.mobile !== false) && (!onlyKeys.length || onlyKeys.includes(pg.key)));
       if (!pages.length) continue;
 
       // One context per role so sessions never bleed into each other.
