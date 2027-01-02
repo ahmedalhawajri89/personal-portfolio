@@ -456,6 +456,22 @@
   },
   {
    "key": "sup-plan",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "supervisor",
+   "file": "sup-plan-ar-m.webp",
+   "thumb": "sup-plan-ar-m-t.webp",
+   "labelAr": "خطة المراحل",
+   "labelEn": "Stage plan",
+   "path": "/supervisor/plan",
+   "w": 780,
+   "h": 3246,
+   "tw": 480,
+   "th": 1040,
+   "full": true
+  },
+  {
+   "key": "sup-plan",
    "locale": "en",
    "device": "desktop",
    "group": "supervisor",
@@ -468,6 +484,22 @@
    "h": 1556,
    "tw": 960,
    "th": 600,
+   "full": true
+  },
+  {
+   "key": "sup-plan",
+   "locale": "en",
+   "device": "mobile",
+   "group": "supervisor",
+   "file": "sup-plan-en-m.webp",
+   "thumb": "sup-plan-en-m-t.webp",
+   "labelAr": "خطة المراحل",
+   "labelEn": "Stage plan",
+   "path": "/supervisor/plan",
+   "w": 780,
+   "h": 3246,
+   "tw": 480,
+   "th": 1040,
    "full": true
   },
   {
@@ -552,6 +584,22 @@
   },
   {
    "key": "sup-requests",
+   "locale": "ar",
+   "device": "mobile",
+   "group": "supervisor",
+   "file": "sup-requests-ar-m.webp",
+   "thumb": "sup-requests-ar-m-t.webp",
+   "labelAr": "طلبات الإشراف",
+   "labelEn": "Supervision requests",
+   "path": "/supervisor/dashboard/projects/request",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
+   "full": false
+  },
+  {
+   "key": "sup-requests",
    "locale": "en",
    "device": "desktop",
    "group": "supervisor",
@@ -564,6 +612,22 @@
    "h": 1000,
    "tw": 960,
    "th": 600,
+   "full": false
+  },
+  {
+   "key": "sup-requests",
+   "locale": "en",
+   "device": "mobile",
+   "group": "supervisor",
+   "file": "sup-requests-en-m.webp",
+   "thumb": "sup-requests-en-m-t.webp",
+   "labelAr": "طلبات الإشراف",
+   "labelEn": "Supervision requests",
+   "path": "/supervisor/dashboard/projects/request",
+   "w": 780,
+   "h": 1688,
+   "tw": 480,
+   "th": 1039,
    "full": false
   },
   {

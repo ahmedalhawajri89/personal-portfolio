@@ -34,8 +34,10 @@ const THUMB_H = { desktop: 600, mobile: 1040 };
 
 // `node scripts/shots.mjs lamma --only=adm-login,portal` re-captures just
 // those page keys and merges them into the project's existing manifest.
+// --device=mobile keeps the desktop pictures as they are.
 const args = process.argv.slice(2);
 const onlyKeys = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+const devices = ['desktop', 'mobile'].filter((d) => !args.some((a) => a.startsWith('--device=')) || args.includes(`--device=${d}`));
 const only = args.filter((a) => !a.startsWith('--'));
 const names = only.length ? only : Object.keys(PROJECTS);
 
@@ -58,15 +60,16 @@ for (const name of names) {
   if (!P) { console.error(`unknown project ${name}`); continue; }
   const dir = join(OUT, name);
   const partFile = join(PARTS, `${name}.json`);
+  if (!onlyKeys.length && devices.length < 2) { console.error('--device needs --only'); continue; }
   if (!onlyKeys.length) rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   // With --only, start from the previous manifest minus the keys being redone.
   const previous = onlyKeys.length && existsSync(partFile) ? JSON.parse(readFileSync(partFile, 'utf8')).shots : [];
-  const entries = previous.filter((e) => !(onlyKeys.includes(e.key) && P.locales.includes(e.locale)));
+  const entries = previous.filter((e) => !(onlyKeys.includes(e.key) && P.locales.includes(e.locale) && devices.includes(e.device)));
   console.log(`\n=== ${name} ===`);
 
   for (const locale of P.locales) {
-    for (const device of ['desktop', 'mobile']) {
+    for (const device of devices) {
       const pages = P.pages.filter((pg) => (device === 'desktop' || pg.mobile) && (!onlyKeys.length || onlyKeys.includes(pg.key)));
       if (!pages.length) continue;
 

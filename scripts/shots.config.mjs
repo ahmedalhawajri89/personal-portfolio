@@ -153,8 +153,17 @@ export const PROJECTS = {
       { key: 'login', path: '/login', ar: 'الدخول: يومك يترتّب أمامك', en: 'Sign in: the day settles itself', group: 'public', animations: 'allow',
         prep: async (page) => { await page.waitForTimeout(7000); } },
       // The preview builds the page and takes its first booking.
-      { key: 'register', path: '/register', ar: 'التسجيل: الصفحة تُبنى أمامك', en: 'Sign up: the page builds itself', group: 'public', animations: 'allow',
-        prep: async (page) => { await page.waitForTimeout(9700); } },
+      { key: 'register', path: '/register', ar: 'التسجيل: الصفحة تُبنى أمامك', en: 'Sign up: the page builds itself', group: 'public', animations: 'allow', mobile: true,
+        prep: async (page) => {
+          if (page.viewportSize().width > 500) return page.waitForTimeout(9700);
+          // A phone has no preview beside the form, so it shows the step
+          // where the sector is picked. No account is made before step 3.
+          await page.locator('form input').nth(0).fill('Ahmed');
+          await page.locator('form input[type=email]').fill('owner@example.com');
+          await page.locator('form input[type=password]').fill('sample-only-1');
+          await page.locator('form button[type=submit]').click();
+          await page.waitForTimeout(900);
+        } },
 
       { key: 'board', path: '/app', ar: 'لوحة اليوم', en: 'Day board', group: 'app', as: 'operator', mobile: true },
       { key: 'guard', path: '/app/guard', ar: 'مساعد الحضور', en: 'The appointment guard', group: 'app', as: 'operator', full: true },
@@ -247,10 +256,10 @@ export const PROJECTS = {
 
       { key: 'sup-dash', path: '/supervisor/dashboard', ar: 'مجموعاتي', en: 'My groups', group: 'supervisor', as: 'supervisor', full: true, mobile: true },
       { key: 'sup-project', path: '/supervisor/projects/10', ar: 'إدارة مشروع', en: 'Project management', group: 'supervisor', as: 'supervisor', full: true },
-      { key: 'sup-plan', path: '/supervisor/plan', ar: 'خطة المراحل', en: 'Stage plan', group: 'supervisor', as: 'planner', full: true },
+      { key: 'sup-plan', path: '/supervisor/plan', ar: 'خطة المراحل', en: 'Stage plan', group: 'supervisor', as: 'planner', full: true, mobile: true },
       { key: 'sup-discussion', path: '/supervisor/discussion/10', ar: 'النقاش الحيّ', en: 'Live discussion', group: 'supervisor', as: 'supervisor' },
       { key: 'sup-defenses', path: '/supervisor/defenses', ar: 'مناقشاتي', en: 'My defenses', group: 'supervisor', as: 'supervisor' },
-      { key: 'sup-requests', path: '/supervisor/dashboard/projects/request', ar: 'طلبات الإشراف', en: 'Supervision requests', group: 'supervisor', as: 'planner' },
+      { key: 'sup-requests', path: '/supervisor/dashboard/projects/request', ar: 'طلبات الإشراف', en: 'Supervision requests', group: 'supervisor', as: 'planner', mobile: true },
       { key: 'sup-archive', path: '/supervisor/projects/archive', ar: 'الأرشيف', en: 'Archive', group: 'supervisor', as: 'supervisor' },
 
       { key: 'dash', path: '/admin/dashboard', ar: 'نظرة عامة', en: 'Overview', group: 'admin', as: 'admin', full: true, mobile: true },
